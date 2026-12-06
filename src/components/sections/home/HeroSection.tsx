@@ -24,7 +24,9 @@ export function HeroSection() {
           alt="Home-style thali with dal, sabzi, rice and fresh phulkas at Student's Mess, Ranchi"
           fill
           priority
-          sizes="100vw"
+          quality={55}
+          // Phones see this under a dark overlay, so a smaller file looks the same and loads faster.
+          sizes="(max-width: 768px) 60vw, 100vw"
           className="object-cover object-[70%_center]"
         />
       </div>
@@ -41,11 +43,11 @@ export function HeroSection() {
               Family kitchen · Hindpiri, Ranchi
             </p>
 
-            <h1 className="text-display mt-4 max-w-[15ch] animate-fade-up text-ivory [animation-delay:80ms]">
+            <h1 className="text-display mt-4 max-w-[15ch] animate-rise text-ivory">
               Best Tiffin Service in Ranchi &amp; <em>ghar jaisa</em> mess
             </h1>
 
-            <p className="text-lead mt-5 max-w-xl animate-fade-up text-ivory/70 [animation-delay:160ms]">
+            <p className="text-lead mt-5 max-w-xl animate-rise text-ivory/70 [animation-delay:60ms]">
               Fresh, home-style breakfast, lunch and dinner for students, working professionals and teams — cooked
               every morning and evening in our own kitchen, the way it has been since 1999.
             </p>

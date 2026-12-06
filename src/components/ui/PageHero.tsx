@@ -39,7 +39,7 @@ export function PageHero({
         aria-hidden={imageAlt ? undefined : true}
         className="absolute inset-y-0 right-0 -z-10 w-full opacity-35 [mask-image:linear-gradient(to_left,black_10%,transparent_75%)] md:w-[60%] md:opacity-70"
       >
-        <Image src={image} alt={imageAlt} fill priority sizes="60vw" className="object-cover" />
+        <Image src={image} alt={imageAlt} fill priority quality={55} sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover" />
       </div>
       <div
         aria-hidden="true"
@@ -78,7 +78,7 @@ export function PageHero({
           </nav>
         )}
 
-        <div className="max-w-3xl animate-fade-up">
+        <div className="max-w-3xl animate-rise">
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           <h1 className="text-h1 text-ivory [&_span]:text-gold-300">{title}</h1>
           {subtitle && <p className="text-lead mt-4 max-w-2xl text-ivory/70">{subtitle}</p>}

@@ -24,6 +24,9 @@ const fraunces = Fraunces({
   display: 'swap',
   style: ['normal', 'italic'],
   axes: ['SOFT', 'opsz'],
+  // Large variable font (~250 KB with italics): don't preload it, so it can't hold up the first paint.
+  // Headings render in a size-matched fallback serif and swap in when it arrives.
+  preload: false,
 });
 
 export const metadata: Metadata = {

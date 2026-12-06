@@ -11,7 +11,7 @@ import { FOOTER_AREAS_LINKS, FOOTER_QUICK_LINKS, SERVICES_DROPDOWN } from '@/dat
 import { SITE_CONFIG } from '@/data/site';
 
 function FooterHeading({ children }: { children: ReactNode }) {
-  return <h3 className="eyebrow !text-ivory/45">{children}</h3>;
+  return <h3 className="eyebrow !text-ivory/60">{children}</h3>;
 }
 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
@@ -124,7 +124,7 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-white/10 pb-24 md:pb-0">
-        <Container className="flex flex-col gap-3 py-5 text-[0.8125rem] text-ivory/45 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="flex flex-col gap-3 py-5 text-[0.8125rem] text-ivory/60 sm:flex-row sm:items-center sm:justify-between">
           <p>
             &copy; {year} Student&apos;s Mess, Ranchi. Serving since 1999.
             <span className="mt-1 block sm:ml-3 sm:mt-0 sm:inline">FSSAI Reg. No. {SITE_CONFIG.fssaiNumber}</span>
