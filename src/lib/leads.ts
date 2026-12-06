@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { dataDir as resolveDataDir } from './data-dir';
 
 export function cleanInput(value: unknown): string {
   return String(value ?? '')
@@ -13,7 +14,7 @@ function csvEscape(value: string): string {
 }
 
 export async function appendLeadCsv(row: string[]) {
-  const dataDir = process.env.DATA_DIR || path.join(process.cwd(), 'data');
+  const dataDir = resolveDataDir();
   const leadsFile = path.join(dataDir, 'leads.csv');
   const header =
     'Date,Type,Name,Organization,Phone,Email,Order Frequency,Approx Meals,Diet Preference,Location,Message\n';

@@ -9,6 +9,20 @@ The site is a Next.js app with a small SQLite database (`data/crm.db`) for leads
 | Hostinger shared / PHP hosting | ❌ Can't run Next.js |
 | Vercel / Netlify | ❌ The database would be wiped on every deploy |
 
+## Temporary option: Vercel (for a few days)
+
+Vercel runs the site fine. The only difference is that its disk is temporary, so the lead database in `/admin` resets from time to time. **Every enquiry is still emailed** to info@studentsmessranchi.in, so treat the inbox as the record while on Vercel.
+
+1. Go to vercel.com and sign in with GitHub, then **Add New → Project** and import `KunalBose2772/mess`.
+2. **Branch:** set the production branch to `ui-revamp` (Settings → Git), or merge into `main` first. Framework: Next.js (auto-detected). Leave the build settings as they are.
+3. **Environment variables:** `JWT_SECRET`, `ADMIN_PASSWORD`, `SMTP_HOST=smtp.hostinger.com`, `SMTP_PORT=465`, `SMTP_USER=info@studentsmessranchi.in`, `SMTP_PASS`, `LEADS_TO=info@studentsmessranchi.in`. Don't set `DATA_DIR`: the app uses Vercel's temp folder automatically.
+4. Deploy, then submit a test enquiry and check the email arrives.
+5. **Domain:** Project → Settings → Domains → add `studentsmessranchi.in` and `www.studentsmessranchi.in`. Vercel shows the DNS records to set in Hostinger DNS (an A record `76.76.21.21` for the root and a CNAME `cname.vercel-dns.com` for www). Keep the **MX records** as they are, so your email keeps working.
+
+When moving back to Hostinger, point the DNS back and follow Option A. Any leads in the Vercel admin are temporary, but the emails have them all.
+
+---
+
 ## Option A: Hostinger Node.js web app (shared hosting)
 
 In hPanel go to **Websites → Add website → Node.js app** (or open the existing site's Node.js section) and:
