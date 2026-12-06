@@ -16,12 +16,8 @@ export const SITE_CONFIG = {
   mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Student%27s+Mess+Nizam+Nagar+Hindpiri+Ranchi',
   /** Official Google Business Profile (opens the listing with all reviews). */
   googleReviewsUrl: 'https://share.google/LUy3lG1RSVFTSj9K1',
-  /**
-   * Opens the 'write a review' box directly. Replace with the link from
-   * Google Business Profile > Ask for reviews (looks like https://g.page/r/XXXX/review).
-   * Until then it falls back to the profile, which has a Review button.
-   */
-  googleWriteReviewUrl: 'https://share.google/LUy3lG1RSVFTSj9K1',
+  /** Opens the Google "write a review" box directly (Business Profile > Ask for reviews). */
+  googleWriteReviewUrl: 'https://g.page/r/CaQYjEXCxJ2PEBM/review',
   defaultTitle: "Home Style Meals in Ranchi Since 1999 | Student's Mess",
   defaultDescription:
     "Family-run since 1999, Student's Mess serves fresh home style veg & non-veg meals, monthly tiffin plans, bulk orders & takeaway across Ranchi.",
