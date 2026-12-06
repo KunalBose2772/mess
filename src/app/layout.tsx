@@ -5,8 +5,9 @@ import '@/styles/globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { FloatingActions } from '@/components/layout/FloatingActions';
-import { QuickCallbackWidget } from '@/components/forms/QuickCallbackWidget';
 import { JsonLd } from '@/components/ui/JsonLd';
+import { RevealObserver } from '@/components/ui/RevealObserver';
+import { EnquiryModal } from '@/components/enquiry/EnquiryModal';
 import { LOCAL_BUSINESS_SCHEMA, SITE_CONFIG } from '@/data/site';
 
 /* Body + UI copy */
@@ -16,11 +17,13 @@ const figtree = Figtree({
   display: 'swap',
 });
 
-/* Headings: prestigious, warm editorial culinary serif */
+/* Headings: soft editorial serif with optical sizing and a true italic */
 const fraunces = Fraunces({
   subsets: ['latin'],
   variable: '--font-fraunces',
   display: 'swap',
+  style: ['normal', 'italic'],
+  axes: ['SOFT', 'opsz'],
 });
 
 export const metadata: Metadata = {
@@ -34,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0F2B18',
+  themeColor: '#0E2A1A',
   width: 'device-width',
   initialScale: 1,
 };
@@ -46,7 +49,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${figtree.variable} ${fraunces.variable}`}>
-      <body className="min-h-screen bg-[#FCFBF7] text-[#0F1E13] antialiased selection:bg-[#C59B27]/30 selection:text-[#0F2B18]">
+      <body className="min-h-screen bg-ivory text-ink antialiased">
         <JsonLd data={LOCAL_BUSINESS_SCHEMA} />
         <a
           href="#main-content"
@@ -58,7 +61,8 @@ export default function RootLayout({
         <main id="main-content">{children}</main>
         <Footer />
         <FloatingActions />
-        <QuickCallbackWidget />
+        <RevealObserver />
+        <EnquiryModal />
       </body>
     </html>
   );

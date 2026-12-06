@@ -1,406 +1,267 @@
+/**
+ * Plan detail pages (/monthly-meal-plans/[slug]).
+ * Prices come from ./pricing (the rate card) and menus from ./menu — never typed here.
+ */
+import {
+  KITCHEN_HOURS,
+  MEAL_TIMES,
+  MONTHLY_PRICES,
+  POLICY,
+  formatInr,
+  mealsPerMonth,
+  perMealPrice,
+  type Diet,
+  type MealsPerDay,
+} from './pricing';
+
+export type Meal = 'breakfast' | 'lunch' | 'dinner';
+
 export interface PlanDetail {
   slug: string;
   title: string;
+  /** Short name used in cards and the enquiry dialog. */
+  name: string;
   metaTitle: string;
   metaDescription: string;
-  targetKeywords: string;
   badge: string;
-  price: string;
-  perMealPrice: string;
-  mealsPerDay: string;
+  /** Monthly plans have a fixed price; group plans are quoted. */
+  meals?: MealsPerDay;
+  diets: Diet[];
   image: string;
   imageAlt: string;
   tagline: string;
   overview: string;
   suitableFor: string[];
   features: string[];
-  weeklyHighlights: Array<{ day: string; lunch: string; dinner: string }>;
+  menuMeals: Meal[];
   faqs: Array<{ question: string; answer: string }>;
-  waMessage: string;
 }
+
+const v = (meals: MealsPerDay) => formatInr(MONTHLY_PRICES.veg[meals]);
+const nv = (meals: MealsPerDay) => formatInr(MONTHLY_PRICES.nonveg[meals]);
+const pm = (diet: Diet, meals: MealsPerDay) => formatInr(perMealPrice(diet, meals));
+
+const PAUSE_FAQ = {
+  question: 'Can I pause my plan when I travel?',
+  answer: `Yes. Message us on WhatsApp at least ${POLICY.pauseNoticeHours} hours ahead (${POLICY.pauseCutoff}). You can pause up to ${POLICY.maxPauseDaysPerMonth} days a month, and your plan is extended by the days you paused.`,
+};
+
+const DELIVERY_FAQ = {
+  question: 'Is doorstep delivery included?',
+  answer: `Single subscriptions are self-pickup from our kitchen in Nizam Nagar, Hindpiri. Groups of ${POLICY.deliveryMinGroup} or more subscribers at the same address get doorstep delivery.`,
+};
 
 export const DEDICATED_PLANS: Record<string, PlanDetail> = {
   'veg-monthly-meal-plan': {
     slug: 'veg-monthly-meal-plan',
-    title: 'Standard Vegetarian Monthly Meal Plan',
-    metaTitle: 'Standard Veg Monthly Meal Plan Ranchi | ₹4,200/mo Tiffin Service',
-    metaDescription:
-      "Subscribe to Ranchi's best vegetarian monthly tiffin service. 2 meals daily (Lunch + Dinner) with daily rotating sabzis, Shahi Paneer, Veg Dum Biryani, and Dal Bhaat Chokha at ₹4,200/mo.",
-    targetKeywords:
-      'veg tiffin service ranchi, veg mess in ranchi, monthly veg meal plan ranchi, shahi paneer tiffin, veg tiffin near me, lunchbox ranchi',
-    badge: 'Most Popular Veg',
-    price: '₹4,200',
-    perMealPrice: '₹70',
-    mealsPerDay: '2 Meals Daily (Lunch & Dinner)',
+    title: 'Vegetarian monthly plan',
+    name: 'Vegetarian · Lunch + dinner',
+    metaTitle: `Veg Monthly Meal Plan Ranchi | ${v(2)}/month Tiffin Service`,
+    metaDescription: `Vegetarian monthly tiffin in Ranchi: lunch and dinner every day, a menu that changes daily, with Matar Paneer, Dal Bhaat Chokha, Veg Biryani and Shahi Paneer specials. ${v(2)}/month (${pm('veg', 2)} a meal).`,
+    badge: 'Pure veg',
+    meals: 2,
+    diets: ['veg'],
     image: '/images/veg_plan.png',
-    imageAlt: 'Vegetarian Monthly Meal Plan Thali Ranchi',
-    tagline: 'Wholesome, home-style vegetarian dining with rich weekend specialties.',
+    imageAlt: 'Vegetarian thali with dal, paneer, sabzi, rice and roti',
+    tagline: 'Home-style lunch and dinner every day, with a paneer or biryani special on non-veg days.',
     overview:
-      "Our Standard Vegetarian Monthly Plan is engineered for students, competitive exam aspirants, and working professionals in Ranchi who crave nutritious, homestyle vegetarian food. Featuring 2 meals every single day (hot midday lunch and comforting evening dinner), we use 100% RO-purified water, fresh daily-market sabzis, and zero artificial soda or palm oil. On non-veg rotation days, veg subscribers receive royal alternatives including Shahi Paneer, Veg Dum Biryani, and Matar Paneer.",
+      'Our most popular plan for students, exam aspirants and working professionals who want simple, nourishing vegetarian food without cooking. You get two fresh meals a day, 60 a month. Lunch is the classic Ranchi R.D.S.B (rice, dal, sabzi, bhujia) and dinner is roti, dal and a home-style sabzi. On the days non-veg subscribers get their specials, you get a vegetarian special instead.',
     suitableFor: [
-      'Competitive exam aspirants in Lalpur, Circular Road, and Hari Om Tower',
-      'College students living in PGs and private hostels across Ranchi',
-      'Working professionals seeking healthy daily lunch and dinner without cooking hassle',
-      'Pure vegetarians who demand strict separate utensils and hygienic prep',
+      'Students and exam aspirants in Lalpur, Circular Road and nearby',
+      'College students in PGs and private hostels',
+      'Working professionals who want lunch and dinner sorted',
+      'Pure vegetarians who want food cooked apart from non-veg',
     ],
     features: [
-      '2 Freshly Cooked Meals Daily (Midday Lunch + Evening Dinner)',
-      'Just ₹70 per meal — unmatched nutritional value in Ranchi',
-      'Traditional Ranchi R.D.S.B (Rice, Dal, Sabzi, Bhujia) lunch rotation',
-      'Rich Veg Substitutions: Shahi Paneer, Royal Veg Biryani, Matar Paneer, Dal Bhaat Chokha',
-      '100% RO purified drinking and cooking water used exclusively',
-      'Zero added food colors, artificial MSG, or reusable frying oils',
-      'Self-pickup at Nizam Nagar, Hindpiri; Doorstep delivery for groups of 5+',
+      `Lunch + dinner every day: ${mealsPerMonth(2)} meals a month`,
+      'Veg specials: Matar Paneer (Wed lunch), Dal Bhaat Chokha (Fri lunch), Veg Dum Biryani (Fri dinner), Shahi Paneer (Sun dinner)',
+      '4 rotis or phulkas, dal, rice, sabzi, bhujia and sides with every meal',
+      'RO-filtered water and sunflower oil; no soda or artificial colour',
+      'Veg food prepared on separate counters with separate utensils',
     ],
-    weeklyHighlights: [
-      {
-        day: 'Monday',
-        lunch: 'Seasonal Sabzi Fry + Arhar Dal Tadka + 4 Phulkas + Steamed Basmati Rice + Aloo Bhujia',
-        dinner: 'Homestyle Mix Veg Sabzi + Yellow Dal Fry + 4 Tawa Rotis + Rice + Salad',
-      },
-      {
-        day: 'Tuesday',
-        lunch: 'Seasonal Subzi (R.D.S.B) + Chana Dal Fry + 4 Phulkas + Rice + Bhujia + Papad',
-        dinner: 'Aloo Gobi Matar + Arhar Dal Tadka + 4 Rotis + Salad & Mint Chutney',
-      },
-      {
-        day: 'Wednesday',
-        lunch: 'Shahi Paneer Butter Masala + Jeera Rice + 4 Phulkas + Dal Fry + Papad',
-        dinner: 'Seasonal Sabzi + Yellow Dal Tadka + 4 Fresh Tawa Rotis + Chutney',
-      },
-      {
-        day: 'Thursday',
-        lunch: 'Green Peas Sabzi (R.D.S.B) + Masoor Dal Tadka + 4 Rotis + Rice + Bhujia',
-        dinner: 'Aloo Shimla Mirch + Moong Dal Tadka + 4 Rotis + Green Salad',
-      },
-      {
-        day: 'Friday',
-        lunch: 'Jharkhand Heritage Dal Bhaat Chokha with Desi Ghee Tadka + Crispy Bhujia',
-        dinner: 'Royal Veg Dum Biryani + Fresh Vegetable Raita + Salad + Chutney',
-      },
-      {
-        day: 'Saturday',
-        lunch: 'Weekend R.D.S.B + Dal Fry + Rice + 4 Phulkas + Crispy Bhujia + Papad',
-        dinner: 'Aloo Gajar Matar + Dal Tadka + 4 Chapatis + Chutney',
-      },
-      {
-        day: 'Sunday',
-        lunch: 'Special Mixed Veg (R.D.S.B) + Jeera Pulao + Dal Tadka + Bhujia + Salad',
-        dinner: 'Matar Paneer Masala + 4 Butter Rotis + Steamed Basmati Rice + Sweet',
-      },
-    ],
+    menuMeals: ['lunch', 'dinner'],
     faqs: [
       {
-        question: 'What is the price of the Veg Monthly Meal Plan in Ranchi?',
-        answer:
-          'The Standard Veg Plan is ₹4,200 per month for 2 meals daily (60 meals a month), working out to ₹70 per meal.',
+        question: 'How much is the vegetarian monthly plan?',
+        answer: `${v(2)} a month for lunch and dinner every day (60 meals), which works out to ${pm('veg', 2)} a meal.`,
       },
       {
         question: 'What do vegetarians get on non-veg days?',
         answer:
-          'On non-veg days (Wed, Fri, Sun), veg subscribers receive premium vegetarian specialties such as Shahi Paneer, Royal Veg Dum Biryani, and Matar Paneer.',
+          'On Wednesday, Friday and Sunday you get a vegetarian special: Matar Paneer (Wed lunch), Dal Bhaat Chokha (Fri lunch), Royal Veg Dum Biryani (Fri dinner) and Shahi Paneer with gulab jamun (Sun dinner).',
       },
-      {
-        question: 'Can I pause my meal plan if I travel home?',
-        answer:
-          'Yes. Notify our kitchen 24 hours in advance via WhatsApp. Your subscription validity will be paused and extended accordingly.',
-      },
-      {
-        question: 'Is doorstep delivery included?',
-        answer:
-          'Single subscriptions are self-pickup from our central kitchen in Nizam Nagar, Hindpiri. For clusters or groups of 5+ subscribers in the same building/hostel, we provide direct doorstep delivery.',
-      },
+      PAUSE_FAQ,
+      DELIVERY_FAQ,
     ],
-    waMessage:
-      "Hi Student's Mess, I want to subscribe to the Standard Veg Monthly Meal Plan (₹4,200/month for 2 Meals Daily).",
   },
 
   'non-veg-monthly-meal-plan': {
     slug: 'non-veg-monthly-meal-plan',
-    title: 'Standard Non-Vegetarian Monthly Meal Plan',
-    metaTitle: 'Standard Non-Veg Monthly Meal Plan Ranchi | ₹4,500/mo (4x Non-Veg/Wk)',
-    metaDescription:
-      "High-protein non-veg mess in Ranchi. 2 meals daily with 4 Non-Veg feasts every week (Chicken, Fish & Eggs) plus daily RDSB veg meals at ₹4,500/month.",
-    targetKeywords:
-      'non veg tiffin service ranchi, chicken biryani tiffin ranchi, fish curry mess ranchi, non veg mess ranchi, 4x non veg meal plan, student non veg tiffin',
-    badge: 'Most Loved High-Protein',
-    price: '₹4,500',
-    perMealPrice: '₹75',
-    mealsPerDay: '2 Meals Daily (Lunch & Dinner)',
+    title: 'Non-vegetarian monthly plan',
+    name: 'Non-vegetarian · Lunch + dinner',
+    metaTitle: `Non-Veg Monthly Meal Plan Ranchi | ${nv(2)}/month, 4 Non-Veg Meals a Week`,
+    metaDescription: `Non-veg monthly tiffin in Ranchi: lunch and dinner every day with fish curry, egg curry, chicken biryani and chicken curry every week. ${nv(2)}/month (${pm('nonveg', 2)} a meal).`,
+    badge: 'Most chosen',
+    meals: 2,
+    diets: ['nonveg'],
     image: '/images/nonveg_plan.png',
-    imageAlt: 'Non-Vegetarian Monthly Meal Plan Thali Ranchi',
-    tagline: 'High-protein home-style meals featuring 4 curated non-veg feasts weekly.',
+    imageAlt: 'Chicken curry with rice and roti',
+    tagline: 'Everything in the veg plan, plus four non-veg meals every week.',
     overview:
-      "Our Standard Non-Vegetarian Plan is Ranchi's favorite high-protein meal subscription for gym-goers, hostellers, and corporate executives. Priced at ₹4,500 per month for 2 meals daily (₹75 per meal), it includes four substantial non-vegetarian meals every week: Wednesday Lunch (Rohu Fish Curry), Friday Lunch (Egg Curry), Friday Dinner (Hyderabadi Chicken Dum Biryani), and Sunday Dinner (Dehati Chicken Curry). The remaining meals feature our nourishing, traditional Ranchi RDSB vegetable thalis.",
+      'For people who want home food with regular fish, egg and chicken. You get lunch and dinner every day (60 meals a month). Four of those meals each week are non-veg: Rohu fish curry on Wednesday lunch, egg curry on Friday lunch, Hyderabadi chicken dum biryani on Friday dinner and Dehati chicken curry on Sunday dinner. Every other meal is the same home-style veg menu.',
     suitableFor: [
-      'Fitness enthusiasts and gym-goers needing consistent dietary protein',
-      'Hostel students missing rich Sunday chicken curry and Friday biryani',
-      'Corporate employees seeking fulfilling lunch and dinner without hotel expenses',
-      'Fish, egg, and chicken lovers who demand clean, hygienic home kitchen preparation',
+      'Hostel and PG students who miss Sunday chicken and Friday biryani',
+      'Gym-goers who want regular protein',
+      'Working professionals who want lunch and dinner sorted',
+      'Fish, egg and chicken lovers who want clean home cooking',
     ],
     features: [
-      '2 Freshly Prepared Meals Daily (Lunch & Dinner — 60 meals/mo)',
-      '4 Non-Veg Feasts Every Week: Wednesday Fish, Friday Egg, Friday Biryani, Sunday Chicken',
-      'Fresh Rohu river fish & tender chicken sourced daily from certified local vendors',
-      'Hygienic prep: 100% separate cutting boards, woks, and cooking stations',
-      'Daily balanced RDSB thalis on vegetarian meal shifts',
-      'Priced at ₹75 per meal for authentic non-veg feasts',
-      'Self-pickup or doorstep delivery for groups of 5+ subscribers',
+      `Lunch + dinner every day: ${mealsPerMonth(2)} meals a month`,
+      '4 non-veg meals a week: fish curry, egg curry, chicken biryani, chicken curry',
+      'Non-veg cooked on separate counters with separate knives and kadhais',
+      'Fish and chicken bought fresh for the day',
+      'RO-filtered water and sunflower oil; no soda or artificial colour',
     ],
-    weeklyHighlights: [
-      {
-        day: 'Monday',
-        lunch: 'Seasonal Sabzi Fry + Arhar Dal Tadka + 4 Phulkas + Steamed Basmati Rice + Aloo Bhujia',
-        dinner: 'Homestyle Mix Veg Sabzi + Yellow Dal Fry + 4 Tawa Rotis + Rice + Salad',
-      },
-      {
-        day: 'Tuesday',
-        lunch: 'Seasonal Subzi (R.D.S.B) + Chana Dal Fry + 4 Phulkas + Rice + Bhujia + Papad',
-        dinner: 'Aloo Gobi Matar + Arhar Dal Tadka + 4 Rotis + Salad & Mint Chutney',
-      },
-      {
-        day: 'Wednesday',
-        lunch: 'Special Rohu Fish Curry in Mustard Gravy + Steamed Basmati Rice + Salad',
-        dinner: 'Seasonal Sabzi + Yellow Dal Tadka + 4 Fresh Tawa Rotis + Chutney',
-      },
-      {
-        day: 'Thursday',
-        lunch: 'Green Peas Sabzi (R.D.S.B) + Masoor Dal Tadka + 4 Rotis + Rice + Bhujia',
-        dinner: 'Aloo Shimla Mirch + Moong Dal Tadka + 4 Rotis + Green Salad',
-      },
-      {
-        day: 'Friday',
-        lunch: 'Homestyle Egg Curry in Onion-Tomato Gravy + Steamed Rice + Salad',
-        dinner: 'Hyderabadi Chicken Dum Biryani + Fresh Raita + Salad',
-      },
-      {
-        day: 'Saturday',
-        lunch: 'Weekend R.D.S.B + Dal Fry + Rice + 4 Phulkas + Crispy Bhujia + Papad',
-        dinner: 'Aloo Gajar Matar + Dal Tadka + 4 Chapatis + Chutney',
-      },
-      {
-        day: 'Sunday',
-        lunch: 'Special Mixed Veg (R.D.S.B) + Jeera Pulao + Dal Tadka + Bhujia + Salad',
-        dinner: 'Ranchi Dehati Chicken Curry + 4 Butter Rotis + Steamed Rice + Sweet',
-      },
-    ],
+    menuMeals: ['lunch', 'dinner'],
     faqs: [
       {
-        question: 'How many non-veg meals are included per week?',
+        question: 'How many non-veg meals do I get?',
         answer:
-          '4 substantial non-veg meals per week: Wednesday Lunch (Fish), Friday Lunch (Egg), Friday Dinner (Chicken Biryani), and Sunday Dinner (Chicken Curry).',
+          'Four a week: Rohu fish curry (Wed lunch), egg curry (Fri lunch), Hyderabadi chicken dum biryani (Fri dinner) and Dehati chicken curry (Sun dinner).',
       },
       {
-        question: 'What is the monthly subscription price for the Non-Veg Plan?',
-        answer:
-          'The Non-Veg Plan is ₹4,500 per month for 2 meals daily (60 meals), averaging ₹75 per meal.',
+        question: 'How much is the non-veg monthly plan?',
+        answer: `${nv(2)} a month for lunch and dinner every day (60 meals), which works out to ${pm('nonveg', 2)} a meal.`,
       },
       {
-        question: 'How is hygiene maintained between veg and non-veg food?',
-        answer:
-          'We maintain strictly segregated prep counters, knives, woks, and serving ladles. Our kitchen follows rigorous commercial food hygiene standards.',
+        question: 'Can I get the veg special instead on a fasting day?',
+        answer: 'Yes. Tell us on WhatsApp by 10 AM and we’ll give you the vegetarian special for that meal.',
       },
-      {
-        question: 'Can I swap a non-veg meal if I observe a religious fast?',
-        answer:
-          'Yes. Just inform our kitchen by 10:00 AM on WhatsApp, and we will serve the premium vegetarian replacement for that meal.',
-      },
+      PAUSE_FAQ,
     ],
-    waMessage:
-      "Hi Student's Mess, I want to subscribe to the Standard Non-Veg Monthly Meal Plan (₹4,500/month with 4x Non-Veg weekly).",
   },
 
   'single-meal-plan': {
     slug: 'single-meal-plan',
-    title: 'Single Meal Daily Subscription (Lunch or Dinner)',
-    metaTitle: '1 Meal Daily Plan Ranchi | ₹2,200/mo Lunch Box or Dinner Tiffin',
-    metaDescription:
-      "Affordable 1-meal daily tiffin service in Ranchi. Choose Lunch-only or Dinner-only daily mess plan starting at ₹2,200/month for students and office goers.",
-    targetKeywords:
-      'single meal tiffin ranchi, lunch only tiffin ranchi, dinner only mess ranchi, 1 meal daily subscription ranchi, office lunch box ranchi',
-    badge: 'Budget Friendly',
-    price: '₹2,200',
-    perMealPrice: '₹73',
-    mealsPerDay: '1 Meal Daily (Choice of Lunch OR Dinner)',
-    image: '/images/veg_plan.png',
-    imageAlt: 'Single Meal Daily Subscription Ranchi',
-    tagline: 'Flexible, affordable single-meal subscription tailored for busy routines.',
-    overview:
-      "Not everyone needs both lunch and dinner from a mess. Many PG accommodations in Lalpur and Morabadi provide night dinner but no midday lunch; many working professionals cook breakfast and dinner at home but need hot, nutritious lunch delivered at work. Our Single Meal Daily Plan provides 30 hot, freshly cooked meals every month at ₹2,200 for Veg and ₹2,500 for Non-Veg.",
+    title: 'One meal a day plan',
+    name: 'One meal a day · Lunch or dinner',
+    metaTitle: `1 Meal a Day Tiffin Plan Ranchi | ${v(1)}/month Lunch or Dinner`,
+    metaDescription: `One meal a day tiffin in Ranchi: choose lunch or dinner, 30 meals a month. ${v(1)}/month veg, ${nv(1)}/month non-veg.`,
+    badge: 'Lightest on budget',
+    meals: 1,
+    diets: ['veg', 'nonveg'],
+    image: '/images/takeaway.png',
+    imageAlt: 'Packed lunch box with rice, dal and sabzi',
+    tagline: 'Just lunch or just dinner, every day of the month.',
+    overview: `Not everyone needs two meals. If your PG gives dinner but not lunch, or you cook at home and only want a hot lunch, this plan gives you one fresh meal a day, 30 a month. Pick lunch (${MEAL_TIMES.lunch}) or dinner (${MEAL_TIMES.dinner}).`,
     suitableFor: [
-      'Corporate staff and shop owners needing dependable midday lunch delivery',
-      'PG residents whose hostel only provides dinner or self-cooking options',
-      'Students attending day-long coaching classes at Lalpur and Circular Road',
-      'Budget-conscious individuals wanting nutritious meals at just ₹73/day',
+      'PG residents whose hostel only gives one meal',
+      'Office staff and shop owners who want a dependable lunch',
+      'Students at day-long coaching classes',
+      'Anyone who cooks one meal and wants the other sorted',
     ],
     features: [
-      '30 Fresh Meals a Month (Choose 12:00 PM Lunch OR 7:30 PM Dinner)',
-      '₹2,200/month for Pure Veg; ₹2,500/month for Non-Veg rotation',
-      'Includes signature R.D.S.B or Roti Sabji with dal, rice, salad, and sides',
-      'Pause and resume capability with 24 hours advance WhatsApp notice',
-      'Self-pickup from central kitchen or group delivery for 5+ colleagues',
+      `${mealsPerMonth(1)} meals a month: lunch or dinner`,
+      `${v(1)}/month veg (${pm('veg', 1)} a meal) · ${nv(1)}/month non-veg (${pm('nonveg', 1)} a meal)`,
+      'Same daily-changing menu as the two-meal plans',
+      `Pause up to ${POLICY.maxPauseDaysPerMonth} days a month with ${POLICY.pauseNoticeHours} hours’ notice`,
     ],
-    weeklyHighlights: [
-      {
-        day: 'Monday',
-        lunch: 'Seasonal Sabzi (R.D.S.B) + Arhar Dal Tadka + 4 Phulkas + Rice + Bhujia',
-        dinner: 'Homestyle Mix Veg + Yellow Dal Fry + 4 Rotis + Steamed Rice + Salad',
-      },
-      {
-        day: 'Wednesday',
-        lunch: 'Rohu Fish Curry (Non-Veg) or Shahi Paneer (Veg) + Steamed Rice + Phulkas',
-        dinner: 'Seasonal Sabzi + Yellow Dal Tadka + 4 Tawa Rotis + Chutney',
-      },
-      {
-        day: 'Friday',
-        lunch: 'Egg Curry (Non-Veg) or Dal Bhaat Chokha (Veg) + Rice + Salad + Papad',
-        dinner: 'Chicken Dum Biryani (Non-Veg) or Royal Veg Biryani (Veg) + Raita',
-      },
-      {
-        day: 'Sunday',
-        lunch: 'Special Mixed Veg + Dal Tadka + Jeera Rice + Crispy Bhujia',
-        dinner: 'Dehati Chicken Curry (Non-Veg) or Matar Paneer (Veg) + Butter Rotis',
-      },
-    ],
+    menuMeals: ['lunch', 'dinner'],
     faqs: [
       {
-        question: 'Can I alternate between Lunch and Dinner on different days?',
-        answer:
-          'Generally, subscriptions are locked to either Lunch or Dinner for kitchen planning. However, you can switch shifts with 1 day prior notice on WhatsApp.',
+        question: 'How much is the one meal a day plan?',
+        answer: `${v(1)} a month for veg and ${nv(1)} a month for non-veg, for 30 meals.`,
       },
       {
-        question: 'What is the price of the 1-Meal plan?',
-        answer:
-          '₹2,200 per month for Pure Vegetarian and ₹2,500 per month for Non-Vegetarian (including weekly fish, egg, and chicken meals).',
+        question: 'Can I switch between lunch and dinner?',
+        answer: 'Your plan is set to lunch or dinner so we can plan the kitchen, but you can switch with one day’s notice on WhatsApp.',
       },
+      PAUSE_FAQ,
+      DELIVERY_FAQ,
     ],
-    waMessage:
-      "Hi Student's Mess, I want to subscribe to the Single Meal Daily Plan (₹2,200 - ₹2,500/month for 1 Meal Daily).",
   },
 
   'full-board-meal-plan': {
     slug: 'full-board-meal-plan',
-    title: 'Full Board 3-Meal Daily Subscription',
-    metaTitle: 'Full Board 3-Meal Subscription Ranchi | ₹6,000 - ₹6,300/mo Mess Plan',
-    metaDescription:
-      "Complete 3-meal mess subscription in Ranchi. Morning Breakfast (7:30-10 AM) + Midday Lunch (RDSB) + Evening Dinner at ₹6,000 - ₹6,300/month.",
-    targetKeywords:
-      '3 meals daily mess ranchi, full board tiffin service ranchi, breakfast lunch dinner mess ranchi, hostel meal subscription ranchi',
-    badge: 'All-Inclusive Boarding',
-    price: '₹6,000 - ₹6,300',
-    perMealPrice: '₹67',
-    mealsPerDay: '3 Meals Daily (Breakfast, Lunch & Dinner)',
-    image: '/images/veg_plan.png',
-    imageAlt: 'Full Board 3-Meal Subscription Ranchi',
-    tagline: 'Zero cooking, zero grocery shopping. 100% complete daily nutrition.',
+    title: 'Full board: breakfast, lunch and dinner',
+    name: 'Full board · Three meals a day',
+    metaTitle: `Full Board 3 Meals a Day Mess Ranchi | ${v(3)}–${nv(3)}/month`,
+    metaDescription: `Breakfast, lunch and dinner every day in Ranchi: 90 meals a month. ${v(3)}/month veg (${pm('veg', 3)} a meal), ${nv(3)}/month non-veg.`,
+    badge: 'Best value per meal',
+    meals: 3,
+    diets: ['veg', 'nonveg'],
+    image: '/images/thali_top.png',
+    imageAlt: 'A full thali from above with dal, paneer, sabzi, rice and rotis',
+    tagline: 'All three meals sorted, at our lowest price per meal.',
     overview:
-      "The Full Board 3-Meal Subscription is our most comprehensive residential dining package. Designed specifically for serious medical and engineering aspirants (IIT-JEE, NEET, UPSC), competitive examinees, and busy bachelors, this plan completely frees you from food worries. Every day includes fresh morning breakfast (Puri Sabji, Paratha, Idli Sambar, Dhuska), authentic midday RDSB lunch, and warm evening dinner.",
+      'Our complete plan for students and professionals who don’t want to think about food at all. Every day you get a hot breakfast (paratha, idli sambar, kachori, chole bhature, poha, dhuska or puri sabzi), a full R.D.S.B lunch and a home-style dinner: 90 meals a month.',
     suitableFor: [
-      'Full-time exam aspirants needing 100% focus on studies without cooking/ordering distractions',
-      'Hostellers in accommodations that do not operate an in-house kitchen',
-      'Outstation bachelors relocating to Ranchi for internships or new jobs',
-      'Parents looking for trustworthy, hygienic 3-times daily nourishment for their children',
+      'Full-time JEE, NEET and UPSC aspirants',
+      'Hostels and PGs without their own kitchen',
+      'People who have just moved to Ranchi for work or an internship',
+      'Parents who want their children eating properly three times a day',
     ],
     features: [
-      '90 Total Meals a Month (30 Breakfasts + 30 Lunches + 30 Dinners)',
-      '₹6,000/month Veg; ₹6,300/month Non-Veg (includes 4x weekly non-veg feasts)',
-      'Morning Breakfast: 7:30 AM – 10:00 AM (daily rotating hot specialties)',
-      'Midday Lunch: 12:00 PM – 3:30 PM (nutritious RDSB thalis)',
-      'Evening Dinner: 7:30 PM – 10:30 PM (light, digestible homestyle feasts)',
-      'Unbeatable economics: Just ₹64 per meal course across the month',
+      `${mealsPerMonth(3)} meals a month: breakfast, lunch and dinner`,
+      `${v(3)}/month veg (${pm('veg', 3)} a meal) · ${nv(3)}/month non-veg (${pm('nonveg', 3)} a meal)`,
+      `Breakfast ${MEAL_TIMES.breakfast} · Lunch ${MEAL_TIMES.lunch} · Dinner ${MEAL_TIMES.dinner}`,
+      'Non-veg plan includes the four weekly non-veg meals',
     ],
-    weeklyHighlights: [
-      {
-        day: 'Monday',
-        lunch: 'Stuffed Paratha Breakfast + RDSB Lunch + Roti Sabji Dal Dinner',
-        dinner: 'Complete 3-course homestyle nourishment',
-      },
-      {
-        day: 'Wednesday',
-        lunch: 'Kachori Breakfast + Rohu Fish Curry / Shahi Paneer Lunch + Roti Sabji Dinner',
-        dinner: 'High-protein midday feast with light evening dinner',
-      },
-      {
-        day: 'Friday',
-        lunch: 'Poha/Upma Breakfast + Egg Curry / Dal Bhaat Lunch + Chicken Dum Biryani Dinner',
-        dinner: 'Double feast day featuring lunch and dinner specials',
-      },
-      {
-        day: 'Sunday',
-        lunch: 'Puri Sabji Breakfast + Special RDSB Lunch + Dehati Chicken / Paneer Dinner',
-        dinner: 'Weekend feast featuring Ranchi heritage preparations',
-      },
-    ],
+    menuMeals: ['breakfast', 'lunch', 'dinner'],
     faqs: [
       {
-        question: 'What are the breakfast timings for the Full Board plan?',
-        answer: 'Breakfast is freshly cooked and served hot between 7:30 AM and 10:00 AM every morning.',
+        question: 'How much is the full board plan?',
+        answer: `${v(3)} a month for veg and ${nv(3)} a month for non-veg, for 90 meals. That is ${pm('veg', 3)} and ${pm('nonveg', 3)} a meal, our lowest prices.`,
       },
       {
-        question: 'What is the full board monthly cost?',
-        answer:
-          '₹6,000/month for Pure Veg and ₹6,300/month for Non-Veg (90 meals total across 30 days).',
+        question: 'What time is breakfast?',
+        answer: `Breakfast is served hot from ${MEAL_TIMES.breakfast} every day.`,
       },
+      PAUSE_FAQ,
+      DELIVERY_FAQ,
     ],
-    waMessage:
-      "Hi Student's Mess, I want to subscribe to the Full Board 3-Meal Daily Plan (₹6,000 - ₹6,300/month for Breakfast, Lunch & Dinner).",
   },
 
   'corporate-group-meal-plan': {
     slug: 'corporate-group-meal-plan',
-    title: 'Corporate & Group Bulk Tiffin Subscription',
-    metaTitle: 'Corporate & Group Meal Plan Ranchi | Bulk Tiffin Delivery for PGs & Offices',
-    metaDescription:
-      'Doorstep group tiffin delivery across Ranchi for corporate offices, coaching hostels, PGs, and teams of 5+ subscribers with customized timing and billing.',
-    targetKeywords:
-      'corporate meal plan ranchi, group tiffin delivery ranchi, pg food supply subscription, hostel mess contract ranchi, office tiffin delivery',
-    badge: 'Doorstep Delivery for 5+',
-    price: 'Custom / Tiered',
-    perMealPrice: 'From ₹60',
-    mealsPerDay: 'Customized (1, 2 or 3 Meals Daily)',
-    image: '/images/subscriptions_bg.png',
-    imageAlt: 'Corporate Group Meal Subscription Ranchi',
-    tagline: 'Reliable, on-time doorstep catering for offices, coaching hostels, and teams.',
-    overview:
-      "While single individual subscriptions are self-pickup from our central kitchen, any cluster, flat, PG, coaching institute, or corporate office with 5 or more subscribers qualifies for our dedicated Doorstep Delivery Service. We assign dedicated insulated delivery crates to ensure your meals arrive piping hot at your designated meal hour across Lalpur, Circular Road, Doranda, Hinoo, Morabadi, and Harmu.",
+    title: 'Offices, PGs and groups of 5+',
+    name: 'Group & office plan',
+    metaTitle: 'Group & Office Meal Plan Ranchi | Doorstep Tiffin Delivery for 5+',
+    metaDescription: `Doorstep tiffin delivery in Ranchi for offices, PGs, hostels and coaching institutes with ${POLICY.deliveryMinGroup} or more people. Custom timings, one monthly bill.`,
+    badge: `Delivery for ${POLICY.deliveryMinGroup}+`,
+    diets: ['veg', 'nonveg'],
+    image: '/images/gallery_pack.png',
+    imageAlt: 'Sealed meal trays packed for a group order',
+    tagline: 'Hot meals delivered to your office, PG or hostel at a time that suits you.',
+    overview: `Individual subscriptions are self-pickup, but any office, flat, PG, hostel or coaching institute with ${POLICY.deliveryMinGroup} or more people at one address gets doorstep delivery. Meals go out in insulated containers so they arrive hot, at the time your team eats.`,
     suitableFor: [
-      'Corporate offices and startup teams wanting daily team lunches',
-      'Clusters of 5+ roommates or floor-mates in PG accommodations',
-      'Coaching institutes and private hostels outsourcing daily student meals',
-      'Hospitality, retail staff, and bank branches across Ranchi',
+      'Offices and startup teams that want daily lunch',
+      `Groups of ${POLICY.deliveryMinGroup}+ roommates or floor-mates in a PG`,
+      'Coaching institutes and hostels outsourcing daily meals',
+      'Shops, showrooms and bank branches',
     ],
     features: [
-      'Guaranteed On-Time Doorstep Delivery for 5+ subscribers',
-      'Heavy-duty insulated food containers keeping food hot up to 2 hours',
-      'Customized delivery windows tailored to office lunch hours (1:00 PM, 1:30 PM, etc.)',
-      'Monthly GST-compliant corporate invoices with flexible bank transfer/UPI payment',
-      'Dedicated kitchen account manager for menu adjustments and guest additions',
-      'Tiered volume discounts for 20+, 50+, and 100+ daily plates',
+      `Doorstep delivery for ${POLICY.deliveryMinGroup} or more people at one address`,
+      'Delivery time set to your lunch or shift hours',
+      'Veg, non-veg or a mix, in any ratio',
+      'One monthly bill, payable by UPI or bank transfer',
+      'Price quoted on headcount and meals per day',
     ],
-    weeklyHighlights: [
-      {
-        day: 'Monday – Saturday',
-        lunch: 'Hot corporate lunch boxes delivered in thermal crates with customized roti counts',
-        dinner: 'Warm evening dinner delivery scheduled precisely for shift timings',
-      },
-      {
-        day: 'Sunday',
-        lunch: 'Weekend special catering or packed meals for teams working on project deadlines',
-        dinner: 'Ranchi Dehati Chicken Curry or Shahi Paneer celebration thalis',
-      },
-    ],
+    menuMeals: ['lunch', 'dinner'],
     faqs: [
       {
-        question: 'What is the minimum group size for free doorstep delivery?',
-        answer: 'Doorstep delivery is provided for groups of 5 or more subscribers at the same delivery address.',
+        question: 'What is the minimum group size for delivery?',
+        answer: `${POLICY.deliveryMinGroup} or more subscribers at the same delivery address.`,
       },
       {
-        question: 'Do you provide corporate GST invoices?',
-        answer: 'Yes, we provide monthly GST invoices and accept official bank transfers / NEFT / UPI.',
+        question: 'How is the price worked out?',
+        answer: `It depends on headcount, meals per day and the veg/non-veg mix. Individual plans start at ${v(1)} a month; send us your numbers on WhatsApp for a quote.`,
+      },
+      {
+        question: 'How do we pay?',
+        answer: 'One monthly bill for the whole group, paid in advance by UPI or bank transfer.',
       },
     ],
-    waMessage:
-      "Hi Student's Mess, I want to inquire about Corporate / Group Bulk Tiffin Subscriptions for our team in Ranchi.",
   },
 };
 
@@ -410,3 +271,4 @@ export function getPlanBySlug(slug: string): PlanDetail | undefined {
   return DEDICATED_PLANS[slug];
 }
 
+export { KITCHEN_HOURS };

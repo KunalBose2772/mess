@@ -13,7 +13,7 @@ function csvEscape(value: string): string {
 }
 
 export async function appendLeadCsv(row: string[]) {
-  const dataDir = path.join(process.cwd(), 'data');
+  const dataDir = process.env.DATA_DIR || path.join(process.cwd(), 'data');
   const leadsFile = path.join(dataDir, 'leads.csv');
   const header =
     'Date,Type,Name,Organization,Phone,Email,Order Frequency,Approx Meals,Diet Preference,Location,Message\n';

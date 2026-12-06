@@ -1,243 +1,161 @@
 import Image from 'next/image';
-import {
-  ChefHat,
-  Flame,
-  Heart,
-  RefreshCw,
-  ShieldAlert,
-  ShieldCheck,
-  Sparkles,
-  UserCheck,
-  Wallet,
-} from 'lucide-react';
-import { Card, FeatureCard } from '@/components/ui/Card';
+import { Droplets, Flame, HandHeart, Leaf, RefreshCw, Wallet } from 'lucide-react';
 import { CheckList } from '@/components/ui/CheckList';
 import { CtaBanner } from '@/components/ui/CtaBanner';
 import { Eyebrow } from '@/components/ui/Eyebrow';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { LOWEST_PER_MEAL, formatInr } from '@/data/pricing';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: "About Student's Mess Ranchi | Best Tiffin Service & Mess in Ranchi Since 1999",
+  title: "About Student's Mess Ranchi | Family-Run Tiffin Service Since 1999",
   description:
-    "Learn about Student's Mess — Ranchi's trusted family-run kitchen serving the best tiffin service in Ranchi, authentic mess menu, and daily lunch box service since 1999.",
+    "Student's Mess is a family-run kitchen in Hindpiri, Ranchi, cooking home-style veg and non-veg meals for students, professionals and teams since 1999.",
   keywords:
-    'mess in ranchi, tiffin service in ranchi, best tiffin service ranchi, tiffin services near me, lunch box service, mess menu, lunch box meals near me, lunch box ranchi, lunchbox ranchi, ranchi mess service, mess khana',
+    'mess in ranchi, tiffin service in ranchi, best tiffin service ranchi, tiffin services near me, lunch box service, mess menu, lunch box ranchi, ranchi mess service, mess khana',
   path: '/about-us',
 });
 
+const FACTS = [
+  { value: '1999', label: 'Cooking since' },
+  { value: '7 days', label: 'Open every week' },
+  { value: '3', label: 'Meals a day' },
+  { value: formatInr(LOWEST_PER_MEAL), label: 'Lowest per meal' },
+];
+
 const VALUES = [
-  {
-    icon: <Flame className="size-5 text-[#C59B27]" />,
-    title: 'Authenticity',
-    desc: 'Traditional cooking recipes that preserve genuine regional Indian flavors without synthetic shortcuts.',
-  },
-  {
-    icon: <Sparkles className="size-5 text-[#C59B27]" />,
-    title: 'Hygiene & Cleanliness',
-    desc: 'Sanitized prep tables, steam-cleaned utensils, and 100% RO-purified water for all cooking.',
-  },
-  {
-    icon: <Wallet className="size-5 text-[#C59B27]" />,
-    title: 'Fair Affordability',
-    desc: 'Keeping wholesome meals affordable for students and professionals, starting at ₹70 per meal.',
-  },
-  {
-    icon: <RefreshCw className="size-5 text-[#C59B27]" />,
-    title: 'Consistent Quality',
-    desc: 'The same dependable home-style taste and punctual delivery schedule day in, day out.',
-  },
-  {
-    icon: <ShieldCheck className="size-5 text-[#C59B27]" />,
-    title: 'Pure Ingredients',
-    desc: 'Wholesome cooking with cold-pressed oils, fresh local produce, and zero artificial coloring or soda.',
-  },
-  {
-    icon: <Heart className="size-5 text-[#C59B27]" />,
-    title: 'Family Care',
-    desc: 'Treating every monthly subscriber like a valued family member seated at our home dining table.',
-  },
+  { icon: Flame, title: 'Home-style, always', desc: 'Everyday dal, sabzi, rice and roti, cooked the way it is at home.' },
+  { icon: Leaf, title: 'Simple ingredients', desc: 'Fresh vegetables, sunflower oil, no soda and no artificial colour.' },
+  { icon: Droplets, title: 'Clean kitchen', desc: 'RO-filtered water, washed steel utensils and separate non-veg prep.' },
+  { icon: RefreshCw, title: 'A menu that rotates', desc: 'Something different every day of the week, so it never gets dull.' },
+  { icon: Wallet, title: 'Fair prices', desc: `Monthly plans from ${formatInr(LOWEST_PER_MEAL)} a meal, paid in advance, no hidden extras.` },
+  { icon: HandHeart, title: 'Run by a family', desc: 'The same family has run the kitchen since the first day.' },
 ];
 
-const TEAM = [
-  {
-    icon: <ChefHat className="size-8 text-[#C59B27]" />,
-    title: 'Founding Culinary Director',
-    role: 'Head of Culinary & Sourcing',
-    bio: 'With 30+ years of cooking mastery, oversees daily spice blending, fresh vegetable inspections, and local mandi farmer sourcing at 5:00 AM.',
-  },
-  {
-    icon: <UserCheck className="size-8 text-[#C59B27]" />,
-    title: 'Operations & Logistics Manager',
-    role: 'Kitchen Hygiene & Route Logistics',
-    bio: 'Oversees kitchen safety routines, monitors insulated packaging temperatures, and coordinates dispatch across 15 Ranchi delivery routes.',
-  },
-];
-
-const HYGIENE_POINTS = [
-  '100% RO-filtered drinking and cooking water used for every prep and wash cycle.',
-  'Strictly segregated cooking blocks and dedicated utensils for vegetarian and non-vegetarian menus.',
-  'Twice-daily deep kitchen sanitization routines pre-shift and post-shift.',
-  'Temperature-controlled insulated transit containers to preserve heat and prevent bacterial growth.',
+const HYGIENE = [
+  'RO-filtered water for cooking and drinking.',
+  'Separate counters and utensils for veg and non-veg.',
+  'Kitchen and steel utensils washed down before and after every meal service.',
+  'Food packed hot in sealed, spill-proof containers.',
 ];
 
 export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our Roots • Ranchi Mess Service Since 1999"
+        eyebrow="About us"
         title={
           <>
-            About Student&apos;s Mess Ranchi •{' '}
-            <span className="text-[#C59B27]">Trusted Tiffin Service</span>
+            A family kitchen, feeding Ranchi <em>since 1999</em>.
           </>
         }
         breadcrumbs={[{ label: 'About Us' }]}
+        image="/images/gallery_kitchen.png"
+        imageAlt="The Student's Mess kitchen in Hindpiri, Ranchi"
         subtitle={
           <>
-            Serving authentic home-style <strong>mess khana</strong>, daily rotating{' '}
-            <strong>mess menu</strong>, and dependable <strong>lunch box service</strong> across
-            Ranchi since 1999.
+            Home-style <strong>mess khana</strong>, a daily changing <strong>mess menu</strong> and a dependable{' '}
+            <strong>lunch box service</strong>, all from one kitchen in Nizam Nagar, Hindpiri.
           </>
         }
       />
 
-      <Section tone="cream" className="border-b border-[#E8E2D8]">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <Eyebrow>Established 1999</Eyebrow>
-            <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0F2B18] tracking-tight mt-2">
-              A 26-Year Tradition of Taste, Trust &amp;{' '}
-              <span className="text-[#C59B27]">Family Kitchen Care</span>
+      {/* Story */}
+      <Section tone="ivory">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div data-reveal className="lg:col-span-7">
+            <Eyebrow>Our story</Eyebrow>
+            <h2 className="text-h2">
+              It started with students who <em>missed home food</em>.
             </h2>
-            <div className="mt-5 space-y-4 text-xs sm:text-sm text-[#45514A] leading-relaxed">
+            <div className="mt-5 space-y-4 text-[0.9375rem] leading-relaxed text-copy sm:text-base">
               <p>
-                In 1999, Student&apos;s Mess was born out of a simple observation: students moving
-                to Ranchi for competitive exam coaching missed the comforting taste of home-cooked food.
-                What started as a small dining table in Nizam Nagar, Hindpiri serving five students quickly
-                became the <strong>best tiffin service in Ranchi</strong> and a beloved daily{' '}
-                <strong>mess in Ranchi</strong> for working professionals, bachelors, and corporate
-                teams.
+                In 1999, students arriving in Ranchi for coaching had plenty of places to eat, but nothing that tasted
+                like home. Student&apos;s Mess began as a small dining table in Nizam Nagar, Hindpiri, cooking for a
+                handful of them.
               </p>
               <p>
-                We believe that food is more than just sustenance; it is comfort and memory. That is why we
-                have never compromised on our core recipe principles: freshly sourced local vegetables,
-                hand-ground spices, zero synthetic colors, and preparation done with the same care
-                we use for our own family.
+                Word spread. Today the same family kitchen feeds students, working professionals, bachelors, PGs and
+                office teams across Ranchi, through monthly plans, takeaway and bulk orders.
               </p>
               <p>
-                Over the last 26 years, Ranchi has grown into a bustling capital, but our
-                kitchen&apos;s heart remains right here—providing dependable{' '}
-                <strong>tiffin services near me</strong>, nourishing{' '}
-                <strong>lunch box meals near me</strong>, and authentic{' '}
-                <strong>lunch box Ranchi</strong> thalis every single day.
+                The rules haven&apos;t changed: fresh vegetables, simple spices, no shortcuts, and food you could
+                happily eat twice a day, every day.
               </p>
             </div>
           </div>
-
-          <figure className="relative">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-[#E8E2D8] shadow-md">
-              <Image
-                src="/images/gallery_kitchen.png"
-                alt="Student's Mess kitchen in Hindpiri, Ranchi"
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="absolute -bottom-4 left-4 rounded-xl bg-[#0F2B18]/95 backdrop-blur-md border border-[#C59B27]/30 px-4 py-2 font-display text-xs sm:text-sm font-bold text-white shadow-lg sm:left-6">
-              Our Central Kitchen Since 1999
-            </figcaption>
-          </figure>
+          <div data-reveal className="lg:col-span-5">
+            <dl className="grid grid-cols-2 gap-3 sm:gap-4">
+              {FACTS.map((f) => (
+                <div key={f.label} className="rounded-[1.25rem] border border-line bg-white p-4 sm:p-5">
+                  <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{f.label}</dt>
+                  <dd className="mt-1 font-display text-3xl text-brand-900 sm:text-4xl">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </Section>
 
-      <Section tone="cream" className="border-b border-[#E8E2D8]">
+      {/* Values */}
+      <Section tone="paper">
         <SectionHeader
-          eyebrow="Our Core Values"
+          align="split"
+          eyebrow="What we stand for"
           title={
             <>
-              The Principles We{' '}
-              <span className="text-[#C59B27]">Cook &amp; Serve By</span>
+              The way we <em>cook and serve</em>.
             </>
           }
-          subtitle="Six foundational standards that define every single meal packaged and delivered by our team."
+          subtitle="Six things that haven't changed since the first plate."
         />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {VALUES.map((val) => (
-            <FeatureCard key={val.title} icon={val.icon} title={val.title} tone="white">
-              {val.desc}
-            </FeatureCard>
-          ))}
-        </div>
-      </Section>
-
-      <Section tone="cream" className="border-b border-[#E8E2D8]">
-        <SectionHeader
-          eyebrow="Family Leadership"
-          title={
-            <>
-              Meet the Minds Behind{' '}
-              <span className="text-[#C59B27]">Our Daily Kitchen</span>
-            </>
-          }
-          subtitle="Direct, hands-on management overseeing everything from 5:00 AM market sourcing to final temperature packaging."
-        />
-        <div className="mx-auto grid max-w-4xl gap-4 md:grid-cols-2 lg:gap-6">
-          {TEAM.map((member) => (
-            <Card key={member.title} tone="white" className="text-center p-6 sm:p-8">
-              <span
-                aria-hidden="true"
-                className="mx-auto inline-flex size-16 items-center justify-center rounded-2xl bg-[#0F2B18] text-[#C59B27] border border-[#C59B27]/30 shadow-xs"
-              >
-                {member.icon}
+        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {VALUES.map(({ icon: Icon, title, desc }, i) => (
+            <li
+              key={title}
+              data-reveal
+              style={{ ['--reveal-delay' as string]: `${(i % 3) * 60}ms` }}
+              className="flex gap-4 rounded-[1.25rem] border border-line bg-white p-4 sm:p-5"
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold-500/10">
+                <Icon className="size-5 text-gold-600" />
               </span>
-              <h3 className="font-display text-lg font-bold text-[#0F2B18] mt-4">{member.title}</h3>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#86630F] mt-1">{member.role}</p>
-              <p className="text-xs sm:text-sm text-[#45514A] mt-3 leading-relaxed">{member.bio}</p>
-            </Card>
+              <div>
+                <h3 className="font-display text-[1.0625rem] leading-snug text-brand-900 sm:text-lg">{title}</h3>
+                <p className="mt-1 text-sm leading-snug text-soft">{desc}</p>
+              </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
-      <Section tone="dark" className="border-b border-[#07170C] bg-[#0F2B18] text-white">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
-          <div>
-            <Eyebrow className="text-[#C59B27]">Hygiene Protocols</Eyebrow>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight mt-2">
-              Our Rigorous Kitchen Food Safety Standards
+      {/* Hygiene */}
+      <Section tone="dark" className="grain overflow-hidden">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div data-reveal className="lg:col-span-7">
+            <Eyebrow>Kitchen hygiene</Eyebrow>
+            <h2 className="text-h2">
+              Clean enough for <em>our own family</em>.
             </h2>
-            <p className="mt-3.5 text-xs sm:text-sm text-stone-300 leading-relaxed">
-              We maintain commercial-scale cleanliness protocols with residential care. Here is how
-              we look after food safety every day:
+            <p className="text-lead mt-4 text-ivory/70">
+              Good food starts with a clean kitchen. This is the routine we follow every day.
             </p>
             <CheckList
-              className="mt-6 text-stone-200"
-              items={HYGIENE_POINTS.map((content) => ({ content, iconClassName: 'text-[#C59B27]' }))}
+              className="mt-6 text-ivory/85 [&_li]:text-ivory/85"
+              items={HYGIENE.map((content) => ({ content, iconClassName: 'text-gold-300' }))}
             />
           </div>
-
-          <div className="relative mx-auto w-full max-w-md">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/15 shadow-xl">
+          <div data-reveal className="lg:col-span-5">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] border border-white/10">
               <Image
                 src="/images/gallery_prep.png"
-                alt="Sanitized food preparation at Student's Mess kitchen"
+                alt="Food being prepared at the Student's Mess kitchen"
                 fill
-                sizes="(max-width: 1024px) 100vw, 450px"
+                sizes="(max-width: 1024px) 100vw, 40vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07170C]/90 via-[#07170C]/20 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3 rounded-xl bg-[#0F2B18]/90 px-4 py-3 backdrop-blur-md border border-[#C59B27]/30">
-                <ShieldAlert className="size-6 text-[#C59B27] shrink-0" />
-                <div>
-                  <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-[#C59B27]">
-                    Daily Hygiene Protocols
-                  </p>
-                  <p className="text-xs font-bold text-white">100% RO Filtered &amp; Daily Sanitized</p>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -246,17 +164,12 @@ export default function AboutPage() {
       <CtaBanner
         title={
           <>
-            Experience the Best Tiffin Service <span className="text-accent">in Ranchi</span>
+            Taste it for yourself, <span>starting tomorrow</span>.
           </>
         }
-        subtitle={
-          <>
-            Subscribe to our monthly <strong>tiffin service in Ranchi</strong> or order fresh{' '}
-            <strong>lunch service</strong> from Ranchi&apos;s top-rated kitchen.
-          </>
-        }
-        primaryCta={{ href: '/monthly-meal-plans', label: 'Explore Meal Plans' }}
-        secondaryCta={{ href: '/contact', label: 'Contact Our Kitchen' }}
+        subtitle="Pick a monthly plan, or drop by for a single thali first."
+        primaryCta={{ href: '/monthly-meal-plans', label: 'See monthly plans' }}
+        secondaryCta={{ href: '/contact', label: 'Contact us' }}
       />
     </>
   );

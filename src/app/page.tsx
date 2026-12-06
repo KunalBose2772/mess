@@ -1,18 +1,16 @@
-import { FileText, Phone } from 'lucide-react';
 import { HeroSection } from '@/components/sections/home/HeroSection';
-import { HomeTodayMenuSection } from '@/components/sections/home/HomeTodayMenuSection';
-import { LegacyTimelineSection } from '@/components/sections/home/LegacyTimelineSection';
-import { WhoWeServeSection } from '@/components/sections/home/WhoWeServeSection';
+import { DishMarquee } from '@/components/sections/home/DishMarquee';
+import { StorySection } from '@/components/sections/home/StorySection';
 import { SubscriptionPlansGrid } from '@/components/sections/home/SubscriptionPlansGrid';
+import { HomeTodayMenuSection } from '@/components/sections/home/HomeTodayMenuSection';
+import { HowItWorksSection } from '@/components/sections/home/HowItWorksSection';
+import { WhoWeServeSection } from '@/components/sections/home/WhoWeServeSection';
 import { BulkSpotlightSection } from '@/components/sections/home/BulkSpotlightSection';
-import { TakeawaySection } from '@/components/sections/home/TakeawaySection';
-import { AreasCoverageSection } from '@/components/sections/home/AreasCoverageSection';
 import { GalleryBentoSection } from '@/components/sections/home/GalleryBentoSection';
 import { GoogleReviewsSection } from '@/components/sections/home/GoogleReviewsSection';
-import { HomeLeadSection } from '@/components/sections/home/HomeLeadSection';
+import { AreasCoverageSection } from '@/components/sections/home/AreasCoverageSection';
 import { HomeFaqSection } from '@/components/sections/home/HomeFaqSection';
-import { CtaBanner } from '@/components/ui/CtaBanner';
-import { SITE_CONFIG } from '@/data/site';
+import { HomeLeadSection } from '@/components/sections/home/HomeLeadSection';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
@@ -26,41 +24,18 @@ export default function HomePage() {
   return (
     <>
       <HeroSection />
-      <HomeTodayMenuSection />
-      <LegacyTimelineSection />
-      <WhoWeServeSection />
+      <DishMarquee />
+      <StorySection />
       <SubscriptionPlansGrid />
+      <HomeTodayMenuSection />
+      <HowItWorksSection />
+      <WhoWeServeSection />
       <BulkSpotlightSection />
-      <TakeawaySection />
-      <AreasCoverageSection />
       <GalleryBentoSection />
       <GoogleReviewsSection />
-      <HomeLeadSection />
+      <AreasCoverageSection />
       <HomeFaqSection />
-      <CtaBanner
-        title={
-          <>
-            Ready for Fresh, Hygienic &amp; <span className="text-accent">Home-Style Meals?</span>
-          </>
-        }
-        subtitle="For students, corporate teams, and hostel residents in Ranchi. Subscribe to a monthly plan or request an institutional bulk quote."
-        primaryCta={{
-          href: '/bulk-orders#quote-form',
-          label: (
-            <span className="flex items-center gap-2">
-              <FileText className="w-4 h-4" /> Request Bulk Quote
-            </span>
-          ),
-        }}
-        secondaryCta={{
-          href: SITE_CONFIG.phoneHref,
-          label: (
-            <span className="flex items-center gap-2">
-              <Phone className="w-4 h-4" /> Call Kitchen Now
-            </span>
-          ),
-        }}
-      />
+      <HomeLeadSection />
     </>
   );
 }

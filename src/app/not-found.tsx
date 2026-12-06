@@ -1,32 +1,44 @@
+import Link from 'next/link';
+import { ArrowRight } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 import { Section } from '@/components/ui/Section';
 
+const LINKS = [
+  { href: '/todays-menu', label: 'Today’s menu' },
+  { href: '/monthly-meal-plans', label: 'Monthly plans' },
+  { href: '/takeaway', label: 'Takeaway' },
+  { href: '/areas', label: 'Areas we serve' },
+  { href: '/contact', label: 'Contact' },
+];
+
 export default function NotFoundPage() {
   return (
-    <Section tone="cream">
-      <div className="mx-auto my-4 max-w-2xl rounded-3xl border border-[#E8E2D8] bg-white p-6 text-center shadow-sm sm:p-10 lg:my-8">
-        <span className="font-display block text-7xl font-bold leading-none text-[#C59B27] sm:text-8xl">
-          404
-        </span>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2B18] mt-4">
-          Page Not Found
+    <Section tone="ivory">
+      <div className="mx-auto max-w-xl text-center">
+        <p className="font-display text-7xl italic leading-none text-gold-500 sm:text-8xl">404</p>
+        <h1 className="text-h2 mt-4">
+          This plate is <em>empty</em>.
         </h1>
-        <p className="mt-4 text-sm sm:text-base text-[#45514A] leading-relaxed">
-          Sorry, the page you are looking for does not exist or has been relocated.
+        <p className="mx-auto mt-3 max-w-sm text-[0.9375rem] text-soft">
+          The page you&apos;re looking for has moved or doesn&apos;t exist. Here&apos;s where to find what you need.
         </p>
-        <p className="mt-2 text-xs text-[#6A756E]">
-          You can use the links below to navigate back to our primary kitchen services.
-        </p>
-
-        <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <ButtonLink href="/" variant="primary">Return Home</ButtonLink>
-          <ButtonLink href="/monthly-meal-plans" variant="accent">
-            Meal Plans
-          </ButtonLink>
-          <ButtonLink href="/bulk-orders" variant="secondary">
-            Bulk Catering
+        <div className="mt-6 flex justify-center">
+          <ButtonLink href="/" variant="primary" size="md">
+            Back to home
           </ButtonLink>
         </div>
+        <ul className="mt-8 flex flex-wrap justify-center gap-2">
+          {LINKS.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-white px-4 text-sm font-semibold text-brand-900 transition-colors hover:border-gold-500/60"
+              >
+                {l.label} <ArrowRight className="size-3.5 text-gold-600" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );

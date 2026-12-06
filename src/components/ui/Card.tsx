@@ -5,9 +5,9 @@ import { IconBadge } from './IconBadge';
 type CardTone = 'white' | 'cream' | 'glass';
 
 const CARD_TONES: Record<CardTone, string> = {
-  white: 'on-light border border-[#E8E2D8] bg-white shadow-card',
-  cream: 'on-light border border-[#E8E2D8] bg-[#FAF7F2]',
-  glass: 'border border-white/15 bg-white/[0.06] backdrop-blur-xs',
+  white: 'on-light border border-line bg-white shadow-card',
+  cream: 'on-light border border-line bg-paper',
+  glass: 'border border-white/10 bg-white/[0.04] backdrop-blur-sm',
 };
 
 interface CardProps {
@@ -19,21 +19,15 @@ interface CardProps {
   className?: string;
 }
 
-/** Base surface: 16px radius, hairline border, consistent padding. */
-export function Card({
-  children,
-  tone = 'white',
-  interactive = false,
-  as: Tag = 'div',
-  className,
-}: CardProps) {
+/** Base surface: 24px radius, hairline border, generous padding. */
+export function Card({ children, tone = 'white', interactive = false, as: Tag = 'div', className }: CardProps) {
   return (
     <Tag
       className={cn(
-        'rounded-2xl border p-4 sm:p-5 lg:p-6',
+        'rounded-[var(--radius-card)] p-5 sm:p-6',
         CARD_TONES[tone],
         interactive &&
-          'transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C59B27]/70 hover:shadow-lift cursor-pointer',
+          'cursor-pointer transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-lift',
         className
       )}
     >
@@ -50,40 +44,23 @@ interface FeatureCardProps {
   className?: string;
 }
 
-/** 3-part card: Icon badge + H3 + Body copy. Perfect for benefits & guarantees. */
-export function FeatureCard({
-  icon,
-  title,
-  children,
-  tone = 'white',
-  className,
-}: FeatureCardProps) {
-  const badgeTone = tone === 'glass' ? 'glass' : 'brand';
+/** Icon + title + body copy. Used for benefits & guarantees. */
+export function FeatureCard({ icon, title, children, tone = 'white', className }: FeatureCardProps) {
   const isDark = tone === 'glass';
 
   return (
     <div
+      data-reveal
       className={cn(
-        'rounded-2xl border p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C59B27]/60 hover:shadow-md',
+        'group rounded-[var(--radius-card)] p-5 sm:p-6 transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1',
         CARD_TONES[tone],
+        !isDark && 'hover:shadow-lift',
         className
       )}
     >
-      <IconBadge icon={icon} tone={badgeTone} size="md" />
-      <h3
-        className={cn(
-          'font-display text-base font-bold mt-3',
-          isDark ? 'text-white' : 'text-[#0F2B18]'
-        )}
-      >
-        {title}
-      </h3>
-      <p
-        className={cn(
-          'mt-1.5 text-xs leading-relaxed',
-          isDark ? 'text-stone-200' : 'text-[#45514A]'
-        )}
-      >
+      <IconBadge icon={icon} tone={isDark ? 'glass' : 'soft'} size="md" />
+      <h3 className={cn('text-h4 mt-4', isDark ? 'text-ivory' : 'text-brand-900')}>{title}</h3>
+      <p className={cn('mt-2 text-[0.9375rem] leading-relaxed', isDark ? 'text-ivory/65' : 'text-body')}>
         {children}
       </p>
     </div>
@@ -99,12 +76,12 @@ interface StepCardProps {
 
 export function StepCard({ step, title, children, className }: StepCardProps) {
   return (
-    <div className={cn('relative rounded-2xl border border-[#E8E2D8] bg-white p-5 sm:p-6 shadow-xs', className)}>
-      <span className="font-display text-3xl sm:text-4xl font-extrabold text-[#C59B27]/40 block leading-none mb-3">
-        {step}
+    <div data-reveal className={cn('relative border-t border-hairline pt-5', className)}>
+      <span className="font-display text-4xl font-light italic leading-none text-gold-500">
+        {String(step).padStart(2, '0')}
       </span>
-      <h3 className="font-display text-lg font-bold text-[#0F2B18] mb-2">{title}</h3>
-      <div className="text-xs sm:text-sm text-[#45514A] leading-relaxed">{children}</div>
+      <h3 className="text-h4 mt-3">{title}</h3>
+      <div className="mt-2 text-[0.9375rem] leading-relaxed text-copy">{children}</div>
     </div>
   );
 }

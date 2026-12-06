@@ -4,11 +4,11 @@ import { PageHero } from '@/components/ui/PageHero';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: "Kitchen Gallery | Student's Mess Ranchi & Lunch Box Photos",
+  title: "Gallery | Food & Kitchen Photos | Student's Mess Ranchi",
   description:
-    "Take a visual tour of Student's Mess Ranchi. View photos of our clean kitchen, packed lunch box ranchi thalis, fresh mess menu preparations, and catering events.",
+    "Photos of Student's Mess, Ranchi: veg and non-veg thalis, takeaway lunch boxes, packed bulk orders and our kitchen in Hindpiri.",
   keywords:
-    'lunch box ranchi, lunchbox ranchi, mess in ranchi, tiffin service in ranchi, lunch box service, mess menu, tiffin services near me, lunch box meals near me, best tiffin service ranchi, ranchi mess service',
+    'lunch box ranchi, lunchbox ranchi, mess in ranchi, tiffin service in ranchi, lunch box service, mess menu, tiffin services near me, best tiffin service ranchi',
   path: '/gallery',
 });
 
@@ -16,14 +16,16 @@ export default function GalleryPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our Kitchen • Ranchi Mess Service"
-        title="Gallery & Kitchen Tour • Lunch Box Ranchi"
+        eyebrow="Gallery"
+        title={
+          <>
+            A look inside <em>our kitchen</em>.
+          </>
+        }
         breadcrumbs={[{ label: 'Gallery' }]}
         subtitle={
           <>
-            A visual look into our clean cooking procedures, hygienic{' '}
-            <strong>lunch box service</strong>, and authentic <strong>mess in Ranchi</strong>{' '}
-            thali platings.
+            The thalis, the <strong>lunch boxes</strong> and the kitchen behind them. Tap any photo to see it full size.
           </>
         }
       />
@@ -33,12 +35,12 @@ export default function GalleryPage() {
       <CtaBanner
         title={
           <>
-            Taste <span className="text-accent">the Quality Yourself</span>
+            Looks good? <span>Taste it today</span>.
           </>
         }
-        subtitle="Fresh ingredients, clean kitchen, and delicious home taste."
-        primaryCta={{ href: '/todays-menu', label: "Check Today's Menu" }}
-        secondaryCta={{ href: '/bulk-orders#quote-form', label: 'Get Bulk Quote' }}
+        subtitle="See what's cooking today, or start a monthly plan."
+        primaryCta={{ href: '/todays-menu', label: 'Today’s menu' }}
+        secondaryCta={{ href: '/monthly-meal-plans', label: 'See monthly plans' }}
       />
     </>
   );

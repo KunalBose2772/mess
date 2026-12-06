@@ -87,32 +87,11 @@ export default async function LocationPage({
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: `Do you deliver tiffin and mess meals in ${area.name}, Ranchi?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `Yes, Student's Mess delivers fresh home-style lunch and dinner tiffins across ${area.name}, Ranchi. Doorstep delivery is available for groups or hostels with 5 or more subscriptions, and takeaway meal pick-up is available from our Hindpiri kitchen.`,
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'Can I pause my tiffin subscription when I travel or during exams?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Yes. You can pause any upcoming meal by notifying us via WhatsApp 12 hours in advance (before 8:00 PM for lunch; before 8:00 AM for dinner), extending your monthly billing cycle by the paused days (up to 5 skips per month).',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: `What are the lunch and dinner delivery timings in ${area.name}?`,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Our daily lunch delivery slot runs from 12:00 PM to 1:45 PM, and dinner delivery runs from 7:30 PM to 9:15 PM.',
-        },
-      },
-    ],
+    mainEntity: location.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q.replace(/<[^>]+>/g, ''),
+      acceptedAnswer: { '@type': 'Answer', text: faq.a.replace(/<[^>]+>/g, '') },
+    })),
   };
 
   return (

@@ -7,7 +7,7 @@
     "intro": "Located near our central kitchen, Hindpiri is one of our primary serving zones. We provide swift delivery of fresh daily lunch and dinner boxes to students, PG residents, and local families who seek authentic, home-cooked food without the hassle of cooking.",
     "adjacent": ["main-road", "lalpur", "upper-bazar", "doranda"],
     "faq_q": "What is the delivery charge for tiffin delivery in Hindpiri?",
-    "faq_a": "Since Hindpiri is extremely close to our kitchen, we offer free delivery for all our monthly meal subscription members here."
+    "faq_a": "Hindpiri is right next to our kitchen, so most subscribers here simply walk over and pick up. Delivery is available for groups of 5 or more."
   },
   "upper-bazar": {
     "slug": "upper-bazar",
@@ -16,8 +16,8 @@
     "focus": "Merchant staff, business owners, retail shop employees",
     "intro": "As the commercial retail hub of Ranchi, Upper Bazar has hundreds of businesses. We serve hot, fresh vegetarian and non-vegetarian lunches to shopkeepers, staff, and wholesale market offices who miss home food during their long working hours.",
     "adjacent": ["hindpiri", "main-road", "ratu-road", "lalpur"],
-    "faq_q": "Can you deliver lunch to shops in Upper Bazar by 1:30 PM?",
-    "faq_a": "Yes, our delivery executives start their routes early and ensure all business lunch boxes in Upper Bazar are delivered between 1:00 PM and 1:45 PM."
+    "faq_q": "Can you deliver lunch to shops in Upper Bazar?",
+    "faq_a": "Yes, for groups of 5 or more we deliver lunch boxes in Upper Bazar at a fixed time agreed with you."
   },
   "lalpur": {
     "slug": "lalpur",
@@ -57,7 +57,7 @@
     "intro": "Kokar contains a mix of residential zones and active industrial units. We offer bulk meal supply for factory workers, staff canteens, and daily home-style lunch boxes for residents and PGs in the Kokar region.",
     "adjacent": ["lalpur", "kantatoli", "booty-more", "morabadi"],
     "faq_q": "Do you cater to factory shift workers in Kokar Industrial Area?",
-    "faq_a": "Yes, we provide bulk worker meals cooked and delivered in insulated hot containers for different shift timings in Kokar."
+    "faq_a": "Yes, we provide bulk worker meals cooked fresh and delivered hot in bulk containers, timed to your shifts in Kokar."
   },
   "kanke": {
     "slug": "kanke",
@@ -137,7 +137,7 @@
     "intro": "Argora is a rapidly developing residential and commercial area. We offer home-style veg and non-veg meals, monthly tiffin subscriptions, and catering for small family functions to residents in Argora.",
     "adjacent": ["harmu", "doranda", "ratu-road", "hindpiri"],
     "faq_q": "What is the delivery schedule for dinner in Argora?",
-    "faq_a": "Our dinner delivery route in Argora runs from 8:00 PM to 9:15 PM daily. You can track or modify slots via WhatsApp."
+    "faq_a": "Dinner is served 7:30 – 10:30 PM. For group deliveries we agree a fixed time with you, and you can change it on WhatsApp."
   },
   "lowadih": {
     "slug": "lowadih",

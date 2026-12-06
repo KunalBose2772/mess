@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { appendLeadCsv, cleanInput } from '@/lib/leads';
 import { sendLeadEmail } from '@/lib/mailer';
 import { storeLead } from '@/lib/store-lead';
+import { normalizeIndianMobile, PHONE_ERROR } from '@/lib/phone';
+import { rateLimited } from '@/lib/rate-limit';
 
 export async function POST(request: Request) {
   try {
@@ -13,7 +15,7 @@ export async function POST(request: Request) {
 
     const name = cleanInput(body.name);
     const org = cleanInput(body.org);
-    const phone = cleanInput(body.phone);
+    const phone = normalizeIndianMobile(cleanInput(body.phone));
     const email = cleanInput(body.email);
     const type = cleanInput(body.type);
     const meals = cleanInput(body.meals);
@@ -21,9 +23,18 @@ export async function POST(request: Request) {
     const location = cleanInput(body.location);
     const message = cleanInput(body.message);
 
-    if (!name || !phone || !location) {
+    if (rateLimited(request)) {
       return NextResponse.json(
-        { ok: false, error: 'Please fill in all mandatory fields (Name, Phone, Location).' },
+        { ok: false, error: 'Too many requests. Please call or WhatsApp +91 88934 89649.' },
+        { status: 429 }
+      );
+    }
+    if (phone === null) {
+      return NextResponse.json({ ok: false, error: PHONE_ERROR }, { status: 400 });
+    }
+    if (!name || !location) {
+      return NextResponse.json(
+        { ok: false, error: 'Please fill in your name and delivery area.' },
         { status: 400 }
       );
     }

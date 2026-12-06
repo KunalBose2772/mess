@@ -2,230 +2,293 @@
   "office-lunch-ranchi": {
     "slug": "office-lunch-ranchi",
     "title": "Office Lunch Delivery in Ranchi",
-    "angle": "Daily lunch programs for teams — consistent, affordable, on-time",
-    "cta": "Get Bulk Quote",
+    "angle": "Daily lunch for teams, delivered hot before your break",
+    "cta": "Get a quote",
     "icon": "fa-briefcase",
-    "description": "Daily lunch programs for office employees and working professionals. Fresh, hot, and hygienic home-style meals delivered straight to your workspace.",
+    "description": "Daily lunch for offices and working teams. Fresh home-style thalis, packed individually and delivered to your workplace in time for lunch.",
     "includes": [
-      "Individually packed, leak-proof premium thalis.",
-      "Daily rotating menu featuring seasonal vegetables, dal, rice, and fresh chapatis.",
-      "Strict delivery schedules to ensure meals arrive before your lunch break.",
-      "Hygienically prepared using premium ingredients and low oil."
+      "Individually packed, spill-proof lunch boxes.",
+      "The weekly rotating menu: sabzi, dal, rice and roti, with non-veg on set days.",
+      "Delivery timed to your team's lunch hour.",
+      "One monthly bill for the whole team."
     ],
     "faqs": [
-      {"q": "What is the minimum order quantity for office delivery?", "a": "For daily corporate plans, the minimum is 5 meals. For one-time office meetings, we support events of any scale."},
-      {"q": "Can we choose between veg and non-veg meals?", "a": "Yes, we allow custom ratios of veg and non-veg options for your team. You can adjust the counts with 24 hours' notice."}
+      {
+        "q": "What is the minimum order for office delivery?",
+        "a": "Daily delivery starts at 5 people at the same address. For a one-off meeting or event, message us your numbers and we'll let you know."
+      },
+      {
+        "q": "Can we mix veg and non-veg meals?",
+        "a": "Yes. Tell us how many of each you need. Changes to the count need 12 hours' notice: before 8 PM for the next day's lunch."
+      }
     ]
   },
   "corporate-lunch-ranchi": {
     "slug": "corporate-lunch-ranchi",
     "title": "Corporate Lunch Catering in Ranchi",
-    "angle": "Recurring meal contracts for companies, HR-friendly billing",
-    "cta": "Get Bulk Quote",
+    "angle": "Recurring meal contracts for companies and institutes",
+    "cta": "Get a quote",
     "icon": "fa-building",
-    "description": "Premium recurring corporate cafeteria and lunch contracts for organizations, businesses, and coaching centers.",
+    "description": "Recurring lunch contracts for companies, businesses and coaching centres, with a menu and price agreed up front.",
     "includes": [
-      "Customizable menus tailored to staff taste preferences and budgets.",
-      "Flexible monthly billing, itemized invoicing, and contract management.",
-      "Buffet setup support or individually packaged meals.",
-      "Compliance with highest industry standard safety and health regulations."
+      "A menu planned around your team's tastes and budget.",
+      "Simple monthly billing for the whole contract.",
+      "Individually packed meals or bulk containers for self-service.",
+      "A short trial before you commit."
     ],
     "faqs": [
-      {"q": "Do you provide buffet servers for corporate dining?", "a": "Yes, for corporate accounts of 50+ staff, we can provide dedicated service staff, buffet heaters, and setups."},
-      {"q": "Are trials available before signing a long-term contract?", "a": "Absolutely. We offer paid 3-day meal trials so your team can sample our food quality and delivery promptness."}
+      {
+        "q": "Can we try the food before signing up?",
+        "a": "Yes. We offer a short paid trial so your team can check the taste, portions and delivery timing first."
+      },
+      {
+        "q": "How is billing handled?",
+        "a": "Contracts are billed monthly. Payment is in advance, and we agree the menu and per-meal price with you before we start."
+      }
     ]
   },
   "pg-food-supply-ranchi": {
     "slug": "pg-food-supply-ranchi",
     "title": "PG Food Supply in Ranchi",
-    "angle": "Daily meal supply for PG accommodations, flexible quantities",
-    "cta": "Get Bulk Quote",
+    "angle": "Daily meals for PG residents, scaled to your occupancy",
+    "cta": "Get a quote",
     "icon": "fa-home",
-    "description": "Reliable meal catering for PG (Paying Guest) owners. Keep your residents happy and well-fed with home-style Indian cuisine.",
+    "description": "Meal supply for PG owners. Keep residents well fed with home-style breakfast, lunch and dinner, without running a kitchen yourself.",
     "includes": [
-      "Timely breakfast, lunch, and dinner batches supplied daily.",
-      "Flexible billing scaling up or down depending on resident occupancy.",
-      "Traditional home-style recipes that make residents feel close to home.",
-      "High hygiene standards with monthly feedback reviews."
+      "Breakfast, lunch and dinner supplied daily.",
+      "Numbers that go up or down with occupancy.",
+      "Home-style food that residents can eat every day.",
+      "The same weekly menu our monthly subscribers get."
     ],
     "faqs": [
-      {"q": "How do you manage fluctuating student counts in PGs?", "a": "We operate with a simple check-in sheet where owners notify us by 7:00 AM of any major daily changes in numbers."},
-      {"q": "Do you serve special meals on festivals?", "a": "Yes, we celebrate festivals with special menus like kheer, poori, paneer, or chicken curry at no extra cost for regular PG partners."}
+      {
+        "q": "What if the number of residents changes?",
+        "a": "Just let us know on WhatsApp. Changes need 12 hours' notice: before 8 PM for the next day's lunch, or before 8 AM for that day's dinner."
+      },
+      {
+        "q": "What do residents get to eat?",
+        "a": "Our weekly rotating menu: a different sabzi, dal, rice and roti every day, with fish on Wednesday, egg and chicken biryani on Friday and chicken curry on Sunday."
+      }
     ]
   },
   "hostel-food-supply-ranchi": {
     "slug": "hostel-food-supply-ranchi",
     "title": "Hostel Food Supply in Ranchi",
-    "angle": "Large-scale daily meals for hostels, consistent quality at volume",
-    "cta": "Get Bulk Quote",
+    "angle": "Daily meals for hostels, the same quality at any size",
+    "cta": "Get a quote",
     "icon": "fa-hotel",
-    "description": "Bulk boarding meals for educational institutes, private hostels, and training centers across Ranchi since 1999.",
+    "description": "Daily meals for private hostels, institutes and training centres across Ranchi, from the kitchen that has been cooking since 1999.",
     "includes": [
-      "Healthy, low-oil, low-spice recipes designed for daily consumption.",
-      "Bulk container hot deliveries or on-premise service options.",
-      "Nutritious high-protein diets containing milk, eggs, paneer, and lean meat.",
-      "Cost-optimized packages for large student counts."
+      "Simple, home-style food that's comfortable to eat every day.",
+      "Delivered hot in bulk containers.",
+      "Breakfast, lunch and dinner, or only the meals you need.",
+      "Pricing based on headcount and how often."
     ],
     "faqs": [
-      {"q": "How large of a hostel can you cater to?", "a": "We have capacity to cook up to 1,000 meals daily in our centralized commercial kitchen and deliver safely using transport trucks."},
-      {"q": "How do you keep the food hygienic?", "a": "We cook fresh daily, use RO-purified water and sanitize the kitchen and utensils every day. You are welcome to visit our Hindpiri kitchen."}
+      {
+        "q": "How many students can you cater for?",
+        "a": "Tell us your headcount and meal times and we'll confirm what we can supply, with a menu and per-meal price."
+      },
+      {
+        "q": "How do you keep the food hygienic?",
+        "a": "We cook fresh every day with RO-filtered water and keep separate counters and utensils for non-veg. You're welcome to visit our Hindpiri kitchen."
+      }
     ]
   },
   "student-tiffin-ranchi": {
     "slug": "student-tiffin-ranchi",
     "title": "Student Tiffin Service in Ranchi",
-    "angle": "Affordable home style tiffin for students living away from home",
-    "cta": "Explore Monthly Plans",
+    "angle": "Affordable home-style tiffin for students living away from home",
+    "cta": "See monthly plans",
     "icon": "fa-graduation-cap",
-    "description": "Affordable, healthy, and hygienic home-style daily tiffin boxes for students living away from home for coaching and college.",
+    "description": "Affordable, home-style daily tiffin for students in Ranchi for coaching and college, on a simple monthly plan.",
     "includes": [
-      "Pocket-friendly plans starting from basic veg thalis.",
-      "Convenient monthly billing cards with easy pausing of meals during exams/holidays.",
-      "Self-pickup from our kitchen for individual plans (doorstep delivery requires min. 5 subscriptions).",
-      "Healthy ingredients that mimic mother's cooking."
+      "Monthly plans for 1, 2 or 3 meals a day.",
+      "Pause up to 5 days a month for exams or trips home.",
+      "Self-pickup from our Hindpiri kitchen (delivery for groups of 5 or more).",
+      "Simple food that tastes like home."
     ],
     "faqs": [
-      {"q": "Do you deliver individual tiffin subscriptions?", "a": "No. Subscriptions for a single student or person are strictly active on a self-pickup basis from our kitchen counter in Hindpiri. Doorstep delivery requires a minimum of five (5) subscriptions/people at the same building or address, or a bulk catering contract."},
-      {"q": "Can I pause my tiffin during vacations or holidays?", "a": "Yes, students can pause meals via WhatsApp with 12 hours' notice, and the billing dates adjust automatically."},
-      {"q": "Is the food spicy or oily?", "a": "No, we use minimal spices and moderate oil so the food stays comfortable for everyday eating."}
+      {
+        "q": "Do you deliver to a single student?",
+        "a": "No. Individual plans are self-pickup from our kitchen in Hindpiri. Delivery is available when 5 or more people at the same address subscribe together."
+      },
+      {
+        "q": "Can I pause my tiffin when I go home?",
+        "a": "Yes. Pause on WhatsApp with 12 hours' notice (before 8 PM for the next day's lunch, or before 8 AM for that day's dinner), for up to 5 days a month."
+      },
+      {
+        "q": "Is the food spicy or oily?",
+        "a": "No. We keep spice and oil moderate so the food stays comfortable for everyday eating."
+      }
     ]
   },
   "veg-meals-ranchi": {
     "slug": "veg-meals-ranchi",
     "title": "Veg Meals in Ranchi",
-    "angle": "Pure vegetarian home style meals, daily or on-demand",
-    "cta": "View Menu / Order",
+    "angle": "Home-style vegetarian meals, on a plan or by the plate",
+    "cta": "See the menu",
     "icon": "fa-leaf",
-    "description": "Hygienically prepared pure vegetarian thalis and meals, using fresh local vegetables and homemade spice blends.",
+    "description": "Fresh vegetarian thalis made with seasonal vegetables and simple spices, by the plate or on a monthly plan.",
     "includes": [
-      "100% vegetarian separate preparation kitchen space.",
-      "Includes basmati rice, soft wheat chapatis, dal, and two seasonal vegetables.",
-      "Freshly prepared salads and house pickles served with every meal.",
-      "Hassle-free takeaway packaging."
+      "Sabzi, dal, rice and roti, changing every day of the week.",
+      "Veg specials: Matar Paneer, Dal Bhaat Chokha, Veg Biryani and Shahi Paneer.",
+      "Kept separate from non-veg prep.",
+      "Takeaway thalis from ₹90, or monthly plans from ₹67 a meal."
     ],
     "faqs": [
-      {"q": "Do you use MSG or baking soda in your food?", "a": "No. We prepare clean home food. We do not use MSG, chemical food colors, or soda in our kitchen."},
-      {"q": "Do you have paneer or special dishes in veg meals?", "a": "Yes, our daily rotating menu includes special dishes like Paneer Masala, Kofta, or Kadhi on designated days of the week."}
+      {
+        "q": "Do you use soda or food colour?",
+        "a": "No. We cook plain home food without soda or artificial colour."
+      },
+      {
+        "q": "Are there paneer days?",
+        "a": "Yes. Matar Paneer for Wednesday lunch and Shahi Paneer for Sunday dinner, plus Veg Biryani on Friday night."
+      }
     ]
   },
   "non-veg-meals-ranchi": {
     "slug": "non-veg-meals-ranchi",
     "title": "Non-Veg Meals in Ranchi",
-    "angle": "Fresh non-veg home style meals, hygienically prepared",
-    "cta": "View Menu / Order",
+    "angle": "Home-style fish, egg and chicken, four times a week",
+    "cta": "See the menu",
     "icon": "fa-drumstick-bite",
-    "description": "Succulent chicken, egg, and fish curries prepared with home-style recipes. Clean, delicious, and deeply satisfying.",
+    "description": "Fish, egg and chicken curries and chicken biryani, cooked the home way and served on fixed days of the week.",
     "includes": [
-      "Fresh meat sourced daily from certified clean vendors.",
-      "Traditional slow-cooked curry styles (Dehati Chicken, Egg Curry).",
-      "Prepared separately from general vegetarian meals to maintain sanctity.",
-      "Perfect portions of protein with rice and warm chapatis."
+      "Fish curry on Wednesday lunch, egg curry on Friday lunch.",
+      "Chicken biryani on Friday dinner, chicken curry on Sunday dinner.",
+      "Cooked on separate counters with separate utensils.",
+      "Served with rice and roti, by the plate or on a non-veg monthly plan."
     ],
     "faqs": [
-      {"q": "What days do you prepare non-veg meals?", "a": "Non-veg meals are prepared on Wednesdays, Fridays, and Sundays. Egg curry options are also available on request on other days."},
-      {"q": "Is the meat halal?", "a": "Yes, all chicken and meat sourced is 100% Halal cut."}
+      {
+        "q": "Which days do you serve non-veg?",
+        "a": "Wednesday lunch (fish), Friday lunch (egg), Friday dinner (chicken biryani) and Sunday dinner (chicken curry). On other meals, non-veg subscribers get the veg menu."
+      },
+      {
+        "q": "How much does a non-veg plate cost?",
+        "a": "Egg ₹110, fish ₹140, chicken biryani ₹150 and chicken curry ₹150. Non-veg monthly plans start at ₹2,500."
+      }
     ]
   },
   "daily-lunch-ranchi": {
     "slug": "daily-lunch-ranchi",
     "title": "Daily Lunch Service in Ranchi",
-    "angle": "Everyday lunch — individual or bulk",
-    "cta": "Explore Monthly Plans",
+    "angle": "Everyday lunch, for one person or a whole team",
+    "cta": "See monthly plans",
     "icon": "fa-sun",
-    "description": "Satisfying midday meal plans. Energy-rich home food to fuel your afternoon classes or desk job.",
+    "description": "A filling home-style lunch every day, to keep you going through afternoon classes or work.",
     "includes": [
-      "Light and balanced lunch items to prevent post-lunch sluggishness.",
-      "Packed fresh at 11:30 AM and shipped immediately.",
-      "Comfort food: yellow dal, rice, light dry subzi, and fresh chapatis.",
-      "Takeaway pickup slots available."
+      "Lunch served 11:30 AM – 3:30 PM, all 7 days.",
+      "Sabzi, dal, rice and roti, changing every day.",
+      "Monthly plans from ₹2,200, or single plates from ₹80.",
+      "Pickup from our kitchen, or delivery for groups of 5+."
     ],
     "faqs": [
-      {"q": "What time is lunch available for takeaway?", "a": "Takeaway lunch is ready from 12:00 PM to 3:00 PM daily at our main location."}
+      {
+        "q": "What time is lunch ready?",
+        "a": "Lunch is served from 11:30 AM to 3:30 PM every day at our Hindpiri kitchen."
+      }
     ]
   },
   "daily-dinner-ranchi": {
     "slug": "daily-dinner-ranchi",
     "title": "Daily Dinner Service in Ranchi",
-    "angle": "Everyday dinner — individual or bulk",
-    "cta": "Explore Monthly Plans",
+    "angle": "Everyday dinner, for one person or a whole team",
+    "cta": "See monthly plans",
     "icon": "fa-moon",
-    "description": "Wrap up your day with a comforting, warm dinner. No cooking stress, just sit back and enjoy a home-style plate.",
+    "description": "End the day with a warm, home-style dinner. No cooking, no washing up.",
     "includes": [
-      "Warm chapatis, seasonal curries, and comforting soups/dals.",
-      "Available for collection or delivery between 7:30 PM and 9:30 PM.",
-      "Light meals suited to the evening.",
-      "Fresh salad and curd accompaniments."
+      "Dinner served 7:30 – 10:30 PM, all 7 days.",
+      "Roti, rice, dal and a seasonal sabzi.",
+      "Chicken biryani on Friday and chicken curry on Sunday for non-veg plans.",
+      "Pickup from our kitchen, or delivery for groups of 5+."
     ],
     "faqs": [
-      {"q": "Can I swap rice for extra rotis for dinner?", "a": "Yes. You can customize your roti/rice ratio for all daily subscription dinner plans."}
+      {
+        "q": "Can I take only dinner?",
+        "a": "Yes. The 1-meal plan covers lunch or dinner: ₹2,200 a month veg, ₹2,500 non-veg."
+      }
     ]
   },
   "construction-site-meals-ranchi": {
     "slug": "construction-site-meals-ranchi",
     "title": "Construction Site Meal Supply in Ranchi",
-    "angle": "Bulk meals for labor sites, flexible timing and volume",
-    "cta": "Get Bulk Quote",
+    "angle": "Filling meals for site workers, timed to your shifts",
+    "cta": "Get a quote",
     "icon": "fa-hard-hat",
-    "description": "High-volume, highly nutritious, and budget-friendly daily catering for construction workers, laborers, and site supervisors.",
+    "description": "Filling, budget-friendly daily meals for construction workers and site supervisors.",
     "includes": [
-      "Heavy, carbohydrate-rich filling meals designed for physical workers.",
-      "Highly competitive per-meal rates for large ongoing contracts.",
-      "Insulated transit containers to keep food hot on-site.",
-      "Flexible schedules matching site shift shifts."
+      "Hearty rice, dal, roti and sabzi for physical work.",
+      "Per-meal pricing for regular contracts.",
+      "Delivered hot in bulk containers.",
+      "Timings set around your site's shifts."
     ],
     "faqs": [
-      {"q": "What is the minimum volume for construction site supply?", "a": "We provide site catering starting from 25 workers daily, with pricing discounts scaling up to 300+ workers."}
+      {
+        "q": "What's the minimum for site supply?",
+        "a": "Delivery starts at 5 people. Share your headcount and site location and we'll send you a menu and price."
+      }
     ]
   },
   "hospital-meal-supply-ranchi": {
     "slug": "hospital-meal-supply-ranchi",
     "title": "Hospital Meal Supply in Ranchi",
-    "angle": "Hygienic, timely meal supply for hospital staff/patients (non-medical diet)",
-    "cta": "Get Bulk Quote",
+    "angle": "Clean, timely meals for hospital staff and attendants",
+    "cta": "Get a quote",
     "icon": "fa-briefcase-medical",
-    "description": "Extremely clean, timely, and balanced catering solutions for hospital staff, doctors, and patient attendants.",
+    "description": "Clean, simple meals for hospital staff, doctors and patient attendants. These are regular meals, not medical diets.",
     "includes": [
-      "Zero oil/spice medical-grade options available on special request.",
-      "Hygienically sealed single-use containers.",
-      "Timely shifts covering early breakfasts and night duty staffs.",
-      "Wholesome vegetable soups, boiled eggs, and light dal khichdi."
+      "Light, simple home food.",
+      "Packed in sealed containers.",
+      "Breakfast, lunch and dinner timings.",
+      "Less spice on request for bulk orders."
     ],
     "faqs": [
-      {"q": "Do you provide custom low-salt meals for patients?", "a": "Yes, we can prepare a separate batch of low-sodium, non-spicy meals for patient recovery support (non-critical diets only)."}
+      {
+        "q": "Can you make low-spice meals?",
+        "a": "For regular bulk orders we can keep spice and salt lower on request. We don't prepare medical or therapeutic diets."
+      }
     ]
   },
   "worker-meal-supply-ranchi": {
     "slug": "worker-meal-supply-ranchi",
     "title": "Worker Meal Supply in Ranchi",
-    "angle": "Bulk daily meals for factories, warehouses, and worker canteens",
-    "cta": "Get Bulk Quote",
+    "angle": "Daily meals for factories, warehouses and worker canteens",
+    "cta": "Get a quote",
     "icon": "fa-industry",
-    "description": "Regular hot food supply for industrial staff, factory workers, and warehouse teams. Fueling Ranchi's workforce.",
+    "description": "Regular hot meals for factory workers, warehouse teams and industrial staff.",
     "includes": [
-      "Satisfying meals containing adequate protein and carbohydrates.",
-      "Strict delivery mapping matching shift change timings.",
-      "Low-overhead bulk serving models.",
-      "Consistent taste and high-grade food safety."
+      "Filling meals with rice, dal, roti and sabzi.",
+      "Delivery timed to shift changes.",
+      "Per-meal pricing for regular contracts.",
+      "The same taste every day."
     ],
     "faqs": [
-      {"q": "Do you cover industrial areas like Tupudana or Kokar?", "a": "Yes, we arrange bulk delivery trucks to industrial pockets of Kokar, Tupudana, and Tatisilwai."}
+      {
+        "q": "Do you deliver to industrial areas?",
+        "a": "Tell us your location and headcount. We'll confirm delivery and send you a quote."
+      }
     ]
   },
   "event-catering-ranchi": {
     "slug": "event-catering-ranchi",
     "title": "Event Catering in Ranchi",
-    "angle": "Home style catering for gatherings, meetings, and small events",
-    "cta": "Get Bulk Quote",
+    "angle": "Home-style food for poojas, meetings and small gatherings",
+    "cta": "Get a quote",
     "icon": "fa-glass-cheers",
-    "description": "Delicious home-style food catering for small get-togethers, birthdays, corporate seminars, and religious functions.",
+    "description": "Home-style food for small get-togethers, birthdays, seminars and religious functions.",
     "includes": [
-      "Premium thali configurations and dessert menus.",
-      "Custom buffet styling and server hospitality staff.",
-      "Prepared with top-tier spices, pure ghee, and premium basmati.",
-      "Freshly prepared sweets (Gulab Jamun, Kheer, Halwa)."
+      "Veg or non-veg thali menus.",
+      "Packed thalis or bulk containers.",
+      "A sweet added on request.",
+      "Menu and price agreed before the day."
     ],
     "faqs": [
-      {"q": "What is the advance booking duration needed for events?", "a": "We require at least 48 to 72 hours of advance booking confirmation for custom menus and setups."}
+      {
+        "q": "How far ahead should we book?",
+        "a": "As early as you can. A few days' notice lets us plan the menu and quantities properly."
+      }
     ]
   }
 }

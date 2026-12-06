@@ -1,71 +1,82 @@
 @import 'tailwindcss';
 
 /* ==========================================================================
-   Student's Mess — Design System
-   Single source of truth for colour, type, spacing and layout rhythm.
-   Built with Tailwind CSS v4 (see postcss.config.mjs).
+   Student's Mess — Design System v2
+   Editorial, warm and calm: deep forest + ivory + restrained gold.
+   Generous whitespace, few elements per screen, large confident type.
    ========================================================================== */
 
 @theme {
-  /* Typography: Fraunces for headings, Figtree for everything else */
+  /* Typography: Fraunces (soft, optical-size serif) for display, Figtree for UI */
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: var(--font-fraunces), Georgia, 'Times New Roman', serif;
 
   /* Brand — deep forest green */
-  --color-brand-950: #08190e;
-  --color-brand-900: #0f2b18;
-  --color-brand-800: #153a21;
-  --color-brand-700: #1c4e2d;
-  --color-brand-600: #2f6a41;
-  --color-brand-500: #507c5c;
-  --color-brand-200: #c9dccd;
-  --color-brand-100: #e4eee6;
+  --color-brand-950: #081a10;
+  --color-brand-900: #0e2a1a;
+  --color-brand-800: #143923;
+  --color-brand-700: #1d4d30;
+  --color-brand-600: #2c6843;
+  --color-brand-500: #4d7d5d;
+  --color-brand-200: #c8dacc;
+  --color-brand-100: #e3ede5;
   --color-brand-50: #f1f6f2;
 
-  /* Accent — warm gold */
-  --color-gold-50: #fbf6e8;
-  --color-gold-100: #f5eacb;
-  --color-gold-300: #ecd08a;
-  --color-gold-400: #dfb855;
-  --color-gold-500: #c99a2e;
-  --color-gold-600: #a67c1a;
-  --color-gold-700: #86630f;
+  /* Accent — burnished gold (used sparingly: highlights, prices, one CTA) */
+  --color-gold-50: #fbf6e9;
+  --color-gold-100: #f4e8c8;
+  --color-gold-200: #ead49a;
+  --color-gold-300: #e2c178;
+  --color-gold-400: #d6ad55;
+  --color-gold-500: #c4973a;
+  --color-gold-600: #a57c26;
+  --color-gold-700: #82611a;
 
-  /* Neutral scale mapped to warm stone/cream/forest to prevent cold blue undertones */
-  --color-slate-950: #07170c;
-  --color-slate-900: #0f2b18;
-  --color-slate-800: #153a21;
+  /* Warm neutrals */
+  --color-ivory: #fbf8f2;
+  --color-paper: #f4eee2;
+  --color-sand: #e9e1d1;
+  --color-ink: #13231a;
+  --color-body: #4a554e;
+  --color-muted: #78827b;
+  --color-line: #e6dfd1;
+
+  /* Legacy neutral scale (warm) — kept so existing pages stay consistent */
+  --color-slate-950: #081a10;
+  --color-slate-900: #0e2a1a;
+  --color-slate-800: #143923;
   --color-slate-700: #2d3a31;
-  --color-slate-600: #45514a;
-  --color-slate-500: #6a756e;
-  --color-slate-400: #8c9690;
-  --color-slate-300: #d4cdc3;
-  --color-slate-200: #e8e2d8;
-  --color-slate-100: #faf7f2;
-  --color-slate-50: #fcfbf7;
+  --color-slate-600: #4a554e;
+  --color-slate-500: #78827b;
+  --color-slate-400: #9aa29c;
+  --color-slate-300: #d6cfc2;
+  --color-slate-200: #e6dfd1;
+  --color-slate-100: #f4eee2;
+  --color-slate-50: #fbf8f2;
+  --color-cream-50: #fbf8f2;
+  --color-cream-100: #f7f2e8;
+  --color-cream-200: #f0e9da;
 
-  /* Neutrals */
-  --color-cream-50: #fcfbf7;
-  --color-cream-100: #f8f5ed;
-  --color-cream-200: #f0ebdd;
-  --color-ink: #14241a;
-  --color-body: #45514a;
-  --color-muted: #6a756e;
-  --color-line: #e7e2d5;
-
+  --color-veg: #1f8a4c;
+  --color-nonveg: #b3261e;
   --color-whatsapp: #128c4b;
   --color-whatsapp-bright: #25d366;
   --color-danger: #c2410c;
 
-  /* Breakpoints: 2xl is where the full header CTA appears, 3xl is "big screen" */
   --breakpoint-2xl: 90rem;
   --breakpoint-3xl: 120rem;
 
-  --shadow-card: 0 1px 2px rgb(15 43 24 / 0.04), 0 8px 24px -12px rgb(15 43 24 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(15 43 24 / 0.04), 0 20px 40px -16px rgb(15 43 24 / 0.22);
+  --radius-card: 1.5rem;
 
-  --animate-marquee: marquee 60s linear infinite;
-  --animate-marquee-reverse: marquee 60s linear infinite reverse;
+  --shadow-card: 0 1px 2px rgb(14 42 26 / 0.04), 0 12px 32px -18px rgb(14 42 26 / 0.18);
+  --shadow-lift: 0 2px 6px rgb(14 42 26 / 0.05), 0 28px 60px -24px rgb(14 42 26 / 0.3);
+  --shadow-glow: 0 20px 60px -20px rgb(196 151 58 / 0.45);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 50s linear infinite;
+  --animate-marquee-reverse: marquee 50s linear infinite reverse;
+  --animate-fade-up: fade-up 0.9s var(--ease-out-expo) both;
 
   @keyframes marquee {
     from {
@@ -75,22 +86,30 @@
       transform: translateX(-50%);
     }
   }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
 }
 
 /* --------------------------------------------------------------------------
    Layout tokens
-   Page width is 1420px. Every size is rem-based, so raising the root font
-   size on very large displays scales the whole layout proportionally.
    -------------------------------------------------------------------------- */
 :root {
-  --page-width: 88.75rem; /* 1420px */
-  --gutter: 1rem; /* 16px mobile */
-  --section-y: 1.25rem; /* 20px mobile */
+  --page-width: 80rem; /* 1280px — tighter measure reads more premium */
+  --gutter: 1.25rem;
+  --section-y: 3rem; /* 48px mobile */
+  --header-h: 3.75rem;
   --topbar-h: 0rem;
-  --header-h: 4.25rem;
-  --header-total-h: calc(var(--topbar-h) + var(--header-h));
+  --header-total-h: var(--header-h);
 
-  /* Surface-aware text colours (flipped by .on-dark) */
   --heading: var(--color-brand-900);
   --text: var(--color-body);
   --text-muted: var(--color-muted);
@@ -100,33 +119,28 @@
 
 @media (min-width: 48rem) {
   :root {
-    --gutter: 1.5rem;
-    --section-y: 1.5rem; /* 24px tablet */
-    --topbar-h: 2.25rem; /* 36px md:block */
-    --header-total-h: calc(var(--topbar-h) + var(--header-h));
+    --gutter: 2rem;
+    --section-y: 4rem; /* 64px tablet */
   }
 }
 
 @media (min-width: 64rem) {
   :root {
-    --gutter: 2rem;
-    --section-y: 2rem; /* 32px desktop (tightened from 40px for clean executive density) */
-    --topbar-h: 2.25rem;
-    --header-h: 5rem;
-    --header-total-h: calc(var(--topbar-h) + var(--header-h));
+    --gutter: 2.5rem;
+    --section-y: 4.5rem; /* 72px desktop */
+    --header-h: 4.25rem;
   }
 }
 
-/* Big-screen optimisation: scale the whole system instead of leaving dead space */
 @media (min-width: 120rem) {
   html {
-    font-size: 106.25%; /* 17px → 1509px page width */
+    font-size: 106.25%;
   }
 }
 
 @media (min-width: 160rem) {
   html {
-    font-size: 125%; /* 20px → 1775px page width */
+    font-size: 125%;
   }
 }
 
@@ -143,9 +157,9 @@
   body {
     font-family: var(--font-sans);
     font-size: 1rem;
-    line-height: 1.65;
+    line-height: 1.6;
     color: var(--text);
-    background-color: #fff;
+    background-color: var(--color-ivory);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
@@ -158,10 +172,11 @@
   h5,
   h6 {
     font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 500;
     color: var(--heading);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
+    font-variation-settings: 'SOFT' 50, 'opsz' 96;
   }
 
   p {
@@ -180,22 +195,22 @@
 
   :focus-visible {
     outline: 2px solid var(--color-gold-500);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
   ::selection {
-    background: var(--color-gold-300);
+    background: var(--color-gold-200);
     color: var(--color-brand-950);
   }
 }
 
 /* Dark surfaces flip the text tokens; .on-light restores them for cards nested inside */
 .on-dark {
-  --heading: #fff;
-  --text: rgb(255 255 255 / 0.78);
-  --text-muted: rgb(255 255 255 / 0.6);
-  --eyebrow: var(--color-gold-400);
+  --heading: #fbf8f2;
+  --text: rgb(251 248 242 / 0.74);
+  --text-muted: rgb(251 248 242 / 0.56);
+  --eyebrow: var(--color-gold-300);
   --hairline: rgb(255 255 255 / 0.12);
   color: var(--text);
 }
@@ -219,26 +234,19 @@
   padding-inline: var(--gutter);
 }
 
-/* Every section on the site: 40px top/bottom desktop, 30px tablet, 20px mobile */
+@utility container-narrow {
+  width: 100%;
+  max-width: calc(48rem + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
 @utility section-y {
   padding-block: var(--section-y);
 }
 
-/* Hero section: fits Header + Hero precisely inside 1 viewport (100dvh) */
-@utility hero-viewport {
-  height: calc(100vh - var(--header-total-h));
-  height: calc(100dvh - var(--header-total-h));
-  min-height: calc(100vh - var(--header-total-h));
-  min-height: calc(100dvh - var(--header-total-h));
-  max-height: calc(100vh - var(--header-total-h));
-  max-height: calc(100dvh - var(--header-total-h));
-
-  @media (max-height: 32rem) {
-    height: auto;
-    min-height: calc(100vh - var(--header-total-h));
-    min-height: calc(100dvh - var(--header-total-h));
-    max-height: none;
-  }
+@utility section-y-sm {
+  padding-block: calc(var(--section-y) * 0.6);
 }
 
 @utility no-scrollbar {
@@ -249,70 +257,87 @@
   }
 }
 
+/* Subtle paper grain for dark and ivory surfaces */
+@utility grain {
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
 /* --------------------------------------------------------------------------
-   Type scale — the only heading / text sizes used across the site
+   Type scale
    -------------------------------------------------------------------------- */
 @utility text-display {
   font-family: var(--font-display);
-  font-size: clamp(2.125rem, 1.35rem + 3.4vw, 3.75rem); /* 34 → 60 */
-  line-height: 1.06;
-  letter-spacing: -0.025em;
-  font-weight: 600;
+  font-size: clamp(2.125rem, 1.45rem + 3.2vw, 4rem); /* 34 → 64 */
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-weight: 450;
+  font-variation-settings: 'SOFT' 40, 'opsz' 144;
 }
 
 @utility text-h1 {
   font-family: var(--font-display);
-  font-size: clamp(1.875rem, 1.4rem + 2.1vw, 3rem); /* 30 → 48 */
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  font-weight: 600;
+  font-size: clamp(1.875rem, 1.4rem + 2.2vw, 3.125rem); /* 30 → 50 */
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  font-weight: 450;
+  font-variation-settings: 'SOFT' 40, 'opsz' 144;
 }
 
 @utility text-h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.625rem, 1.3rem + 1.45vw, 2.5rem); /* 26 → 40 */
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 600;
+  font-size: clamp(1.625rem, 1.3rem + 1.5vw, 2.5rem); /* 26 → 40 */
+  line-height: 1.06;
+  letter-spacing: -0.028em;
+  font-weight: 450;
+  font-variation-settings: 'SOFT' 40, 'opsz' 120;
 }
 
 @utility text-h3 {
   font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.16rem + 0.4vw, 1.5rem); /* 20 → 24 */
-  line-height: 1.25;
-  letter-spacing: -0.01em;
-  font-weight: 600;
+  font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem); /* 20 → 24 */
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  font-weight: 500;
 }
 
 @utility text-h4 {
   font-family: var(--font-display);
-  font-size: 1.125rem; /* 18 */
-  line-height: 1.35;
-  letter-spacing: -0.005em;
-  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-weight: 500;
 }
 
 @utility text-lead {
   font-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem); /* 16 → 18 */
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
 @utility text-small {
-  font-size: 0.875rem; /* 14 */
-  line-height: 1.55;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
 @utility text-caption {
-  font-size: 0.8125rem; /* 13 */
+  font-size: 0.8125rem;
   line-height: 1.5;
 }
 
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   line-height: 1.4;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--eyebrow);
 }
@@ -333,23 +358,71 @@
   border-color: var(--hairline);
 }
 
+/* Highlighted words inside headings (also used by CMS/location HTML) */
+@utility text-accent {
+  color: var(--eyebrow);
+}
+
+/* Italic serif accent word inside headings: "Ghar jaisa <em>khana</em>" */
+h1 em,
+h2 em,
+h3 em,
+.serif-accent {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--eyebrow);
+  font-variation-settings: 'SOFT' 100, 'opsz' 144;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll reveal (progressive: content stays visible without JS)
+   -------------------------------------------------------------------------- */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s var(--ease-out-expo),
+    transform 0.9s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image zoom on hover for media cards */
+.zoom-media img {
+  transition: transform 1.2s var(--ease-out-expo);
+}
+
+.zoom-media:hover img {
+  transform: scale(1.045);
+}
+
 /* --------------------------------------------------------------------------
    Rich text (blog posts, CMS pages, policies, location copy)
    -------------------------------------------------------------------------- */
+.rich-text {
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
 .rich-text > * + * {
-  margin-top: 1rem;
+  margin-top: 1.1rem;
 }
 
 .rich-text h2 {
-  font-size: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
-  line-height: 1.25;
-  margin-top: 2rem;
+  font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem);
+  line-height: 1.2;
+  margin-top: 2.25rem;
 }
 
 .rich-text h3 {
-  font-size: clamp(1.25rem, 1.16rem + 0.4vw, 1.5rem);
+  font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem);
   line-height: 1.25;
-  margin-top: 1.75rem;
+  margin-top: 2rem;
 }
 
 .rich-text h4 {
@@ -376,23 +449,33 @@
 }
 
 .rich-text li + li {
-  margin-top: 0.375rem;
+  margin-top: 0.4rem;
 }
 
 .rich-text li::marker {
-  color: var(--color-gold-600);
+  color: var(--color-gold-500);
 }
 
 .rich-text a {
   color: var(--color-brand-700);
   font-weight: 600;
   text-decoration: underline;
-  text-decoration-color: var(--color-gold-400);
-  text-underline-offset: 3px;
+  text-decoration-color: var(--color-gold-300);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
 }
 
 .rich-text a:hover {
   color: var(--color-gold-700);
+}
+
+.rich-text blockquote {
+  border-left: 2px solid var(--color-gold-400);
+  padding-left: 1.25rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--heading);
 }
 
 /* --------------------------------------------------------------------------
@@ -401,45 +484,45 @@
 .field-control {
   display: block;
   width: 100%;
-  min-height: 3rem;
-  padding: 0.6875rem 0.875rem;
+  min-height: 3.25rem;
+  padding: 0.6875rem 1rem;
   font-size: 1rem;
   line-height: 1.5;
   color: var(--color-ink);
   background-color: #fff;
   border: 1px solid var(--color-line);
-  border-radius: 0.75rem;
+  border-radius: 0.875rem;
   transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .field-control::placeholder {
-  color: #9aa39d;
+  color: #a2a9a3;
 }
 
 .field-control:hover {
-  border-color: var(--color-brand-200);
+  border-color: #d8cfbd;
 }
 
 .field-control:focus {
   outline: none;
-  border-color: var(--color-brand-600);
-  box-shadow: 0 0 0 3px rgb(47 106 65 / 0.15);
+  border-color: var(--color-brand-700);
+  box-shadow: 0 0 0 4px rgb(29 77 48 / 0.12);
 }
 
 select.field-control {
   appearance: none;
-  padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2345514a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
+  padding-right: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%234a554e' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 7.5 5 5 5-5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 0.75rem center;
-  background-size: 1.25rem;
+  background-position: right 0.9rem center;
+  background-size: 1.2rem;
 }
 
 textarea.field-control {
   resize: vertical;
-  min-height: 6.5rem;
+  min-height: 7rem;
 }
 
 /* --------------------------------------------------------------------------
@@ -462,15 +545,15 @@ textarea.field-control {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-}
 
-/* Highlighted words inside headings (also used by CMS/location HTML) */
-@utility text-accent {
-  color: var(--eyebrow);
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* --------------------------------------------------------------------------
-   Print Optimizations (for Printable Menu & Official Documents)
+   Print (printable menu & documents)
    -------------------------------------------------------------------------- */
 .print-only {
   display: none;
@@ -479,7 +562,7 @@ textarea.field-control {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 8mm 8mm 8mm 8mm;
+    margin: 8mm;
   }
 
   html,

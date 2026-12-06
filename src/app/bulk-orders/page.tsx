@@ -1,250 +1,177 @@
 import {
-  Award,
   Briefcase,
   Building2,
-  CheckCircle2,
-  Coins,
+  CalendarHeart,
+  Factory,
   GraduationCap,
-  HardHat,
-  HeartHandshake,
   Hospital,
   Hotel,
-  MessageCircle,
   Phone,
-  ShieldCheck,
-  Sliders,
-  Truck,
-  UtensilsCrossed,
-  Warehouse,
+  Presentation,
 } from 'lucide-react';
 import { BulkQuoteForm } from '@/components/forms/BulkQuoteForm';
-import { FormCard } from '@/components/forms/FormCard';
-import { FeatureCard, StepCard } from '@/components/ui/Card';
+import { StepCard } from '@/components/ui/Card';
+import { ButtonLink } from '@/components/ui/Button';
 import { Eyebrow } from '@/components/ui/Eyebrow';
-import { FaqAccordion } from '@/components/ui/FaqAccordion';
+import { WhatsAppIcon } from '@/components/ui/Icons';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { BULK_FAQS } from '@/data/faqs';
+import { POLICY } from '@/data/pricing';
 import { SITE_CONFIG, whatsappUrl } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: "Bulk Food Orders, Tiffin Service & Mess in Ranchi | Student's Mess",
+  title: "Bulk Food Orders & Office Lunch Catering in Ranchi | Student's Mess",
   description:
-    'Reliable bulk tiffin service in Ranchi and mess in Ranchi for offices, PGs, hostels & events. Daily lunch box service, customized mess menu, and on-time catering delivery.',
+    'Bulk tiffin and catering in Ranchi for offices, PGs, hostels, coaching institutes, hospitals and events. Daily lunch box service or one-off orders, cooked fresh and delivered hot.',
   keywords:
-    'lunch box service, tiffin service in ranchi, mess in ranchi, lunch service, lunch box ranchi, lunchbox ranchi, lunch box meals near me, tiffin services near me, mess menu, best tiffin service ranchi, ranchi mess service, mess khana',
+    'bulk food order ranchi, office lunch catering ranchi, lunch box service, tiffin service in ranchi, hostel mess contract ranchi, pg food supply ranchi, event catering ranchi',
   path: '/bulk-orders',
 });
 
-const PARTNERS = [
-  { icon: <Briefcase className="size-5 text-[#C59B27]" />, title: 'Offices & Companies', desc: 'Nutritious daily employee lunch programs with GST billing.' },
-  { icon: <Hotel className="size-5 text-[#C59B27]" />, title: 'PG Accommodations', desc: 'Daily meal outsourcing for guest boarders and residents.' },
-  { icon: <GraduationCap className="size-5 text-[#C59B27]" />, title: 'Hostels & Colleges', desc: 'Large-scale boarding student food programs with strict hygiene.' },
-  { icon: <GraduationCap className="size-5 text-[#C59B27]" />, title: 'Coaching Institutes', desc: 'Sustained nutrition for intensive all-day lecture shifts.' },
-  { icon: <Hospital className="size-5 text-[#C59B27]" />, title: 'Hospitals & Clinics', desc: 'Hygienic, light, digestible meals for medical staff and attendants.' },
-  { icon: <HeartHandshake className="size-5 text-[#C59B27]" />, title: 'NGOs & Foundations', desc: 'Budget-optimized community feeding events and workshops.' },
-  { icon: <Building2 className="size-5 text-[#C59B27]" />, title: 'Industrial Units', desc: 'Satisfying high-energy shift worker diets.' },
-  { icon: <Warehouse className="size-5 text-[#C59B27]" />, title: 'Logistics Warehouses', desc: 'Scheduled delivery matching distribution shift changes.' },
-  { icon: <HardHat className="size-5 text-[#C59B27]" />, title: 'Construction Sites', desc: 'Nutritious cost-effective bulk containers delivered on-site.' },
-  { icon: <UtensilsCrossed className="size-5 text-[#C59B27]" />, title: 'Corporate Seminars', desc: 'Hot packed executive thalis for training sessions.' },
+const SEGMENTS = [
+  { icon: Briefcase, title: 'Offices & companies', desc: 'Daily team lunches at your lunch hour.' },
+  { icon: Hotel, title: 'PGs', desc: 'Breakfast, lunch and dinner for residents.' },
+  { icon: GraduationCap, title: 'Hostels & coaching', desc: 'Meals planned around class timings.' },
+  { icon: Hospital, title: 'Hospitals & clinics', desc: 'Light, simple food for staff and attendants.' },
+  { icon: Factory, title: 'Factories & shifts', desc: 'Filling meals timed to shift changes.' },
+  { icon: Presentation, title: 'Seminars & trainings', desc: 'Packed thalis for workshops and meetings.' },
+  { icon: CalendarHeart, title: 'Poojas & family events', desc: 'Veg or non-veg menus for functions.' },
+  { icon: Building2, title: 'Shops & showrooms', desc: 'Lunch for retail and branch staff.' },
 ];
 
-const TRUST_FACTORS = [
-  { icon: <Award className="size-5 text-[#C59B27]" />, title: '26+ Years Experience', desc: 'Kitchen operations running continuously in Ranchi since 1999.' },
-  { icon: <UtensilsCrossed className="size-5 text-[#C59B27]" />, title: 'Consistent Taste', desc: 'Family-monitored recipes and quality spices ground fresh daily.' },
-  { icon: <Sliders className="size-5 text-[#C59B27]" />, title: 'Flexible Scalability', desc: 'Easily scale portion counts up or down depending on requirements.' },
-  { icon: <Truck className="size-5 text-[#C59B27]" />, title: 'Punctual Dispatch', desc: 'Dedicated delivery routes to maintain tight shift schedules.' },
-  { icon: <ShieldCheck className="size-5 text-[#C59B27]" />, title: 'Strict Sanitation', desc: 'Deep cleaning routines and RO filtered water.' },
-  { icon: <Coins className="size-5 text-[#C59B27]" />, title: 'Transparent Pricing', desc: 'Maximum nutritional value tailored to institutional budgets.' },
+const WHY = [
+  { title: 'Cooking since 1999', desc: 'Feeding Ranchi from the same family kitchen for more than 25 years.' },
+  { title: 'Same food, any size', desc: `From ${POLICY.deliveryMinGroup} people to large groups, it comes out of the same pots and recipes.` },
+  { title: 'Your menu, your timing', desc: 'Veg, non-veg or a mix, with delivery set to when your people eat.' },
+  { title: 'Clean, separate prep', desc: 'RO-filtered water, sunflower oil and separate counters for non-veg.' },
 ];
 
-const PROCESS_STEPS = [
-  { num: '01', title: 'Submit Requirements', desc: 'Specify headcount, delivery location, meal preferences, and frequency.' },
-  { num: '02', title: 'Itemized Proposal', desc: 'Receive a custom pricing proposal and menu breakdown within 12 hours.' },
-  { num: '03', title: 'Paid Sample Trial', desc: 'Run a 3-day sample trial to verify food quality, temperature, and timing.' },
-  { num: '04', title: 'Contract Commences', desc: 'Finalize terms, GST invoicing, and receive dependable daily deliveries.' },
+const STEPS = [
+  { title: 'Tell us your numbers', desc: 'Headcount, location, veg or non-veg, and how often.' },
+  { title: 'Get a menu and price', desc: 'We call you with a menu and an itemised quote.' },
+  { title: 'Try it first', desc: 'Start with a short trial to check taste, temperature and timing.' },
+  { title: 'Daily delivery begins', desc: 'Meals arrive hot, on schedule, with one monthly bill.' },
 ];
 
 export default function BulkOrdersPage() {
   return (
     <>
       <PageHero
-        eyebrow="Catering & Institutional Partnerships • Ranchi Mess Service"
+        eyebrow="Bulk & corporate"
         title={
           <>
-            Bulk Food Catering &amp;{' '}
-            <span className="text-[#F3CF7A]">Corporate Lunch Box Service</span>
+            Meals for teams, hostels and events, <em>cooked fresh</em>
           </>
         }
         breadcrumbs={[{ label: 'Bulk Orders' }]}
+        image="/images/gallery_pack.png"
+        imageAlt="Sealed meal trays packed for a bulk order"
         subtitle={
           <>
-            Looking for high-capacity <strong>lunch box service</strong>, reliable{' '}
-            <strong>tiffin service in Ranchi</strong>, or corporate <strong>mess in Ranchi</strong>{' '}
-            catering? Student&apos;s Mess supplies hot, hygienic meals to corporate teams, PG
-            hostels, hospitals, and events across Ranchi.
+            A dependable <strong>lunch box service</strong> and catering for offices, PGs, hostels, hospitals and
+            functions across Ranchi, from the kitchen that has been running since 1999.
           </>
         }
-      />
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href="#quote-form" variant="accent" size="lg">
+            Get a quote
+          </ButtonLink>
+          <ButtonLink href={whatsappUrl("Hi, I'd like to discuss a bulk meal order.")} variant="outline-light" size="lg">
+            <WhatsAppIcon className="size-4" /> Discuss on WhatsApp
+          </ButtonLink>
+        </div>
+      </PageHero>
 
-      {/* Partners Section */}
-      <Section tone="white" className="border-b border-[#E8E2D8]">
+      {/* Who */}
+      <Section tone="ivory">
         <SectionHeader
-          eyebrow="Institutional Partners"
+          align="split"
+          eyebrow="Who we feed"
           title={
             <>
-              Who We Supply <span className="text-[#C59B27]">Daily in Ranchi</span>
+              Daily meals or a <em>one-off</em> order.
             </>
           }
-          subtitle={
-            <>
-              High-capacity commercial kitchen infrastructure delivering reliable <strong>lunch service</strong>
-              , customizable <strong>mess menu</strong> options, and seamless corporate{' '}
-              <strong>lunch box service</strong> across Ranchi.
-            </>
-          }
+          subtitle="Regular contracts and single events, for any group from five people upward."
         />
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-          {PARTNERS.map((partner) => (
-            <article
-              key={partner.title}
-              className="flex flex-col rounded-2xl border border-[#E8E2D8] bg-white p-4 sm:p-5 shadow-card transition-all duration-200 hover:border-[#C59B27]/70 hover:shadow-lift"
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+          {SEGMENTS.map(({ icon: Icon, title, desc }, i) => (
+            <li
+              key={title}
+              data-reveal
+              style={{ ['--reveal-delay' as string]: `${(i % 4) * 60}ms` }}
+              className="rounded-[1.25rem] border border-line bg-white p-4 sm:p-5"
             >
-              <span className="inline-flex size-10 items-center justify-center rounded-xl bg-[#EEF7F1] border border-[#A3D9B8] text-[#0F2B18] mb-3">
-                {partner.icon}
-              </span>
-              <h3 className="font-display text-sm sm:text-base font-bold text-[#0F2B18] leading-snug">
-                {partner.title}
-              </h3>
-              <p className="mt-1.5 text-xs text-[#526055] leading-relaxed flex-1">{partner.desc}</p>
-            </article>
+              <Icon className="size-5 text-gold-600" />
+              <h3 className="mt-3 font-display text-[1.0625rem] leading-snug text-brand-900 sm:text-lg">{title}</h3>
+              <p className="mt-1 text-sm leading-snug text-soft">{desc}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
 
-      {/* Trust & Capability Section */}
-      <Section tone="cream" className="border-b border-[#E8E2D8]">
-        <SectionHeader
-          eyebrow="Corporate Assurance"
-          title={
-            <>
-              Why Ranchi Enterprises &amp; Hostels{' '}
-              <span className="text-[#C59B27]">Trust Student&apos;s Mess</span>
-            </>
-          }
-          subtitle="Operating continuously since 1999 with institutional food safety compliance, GST invoicing, and dedicated logistics."
-        />
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {TRUST_FACTORS.map((card) => (
-            <FeatureCard key={card.title} icon={card.icon} title={card.title} tone="white">
-              {card.desc}
-            </FeatureCard>
-          ))}
-        </div>
-      </Section>
-
-      {/* 4-Step Process Section */}
-      <Section tone="white" className="border-b border-[#E8E2D8]">
-        <SectionHeader
-          eyebrow="Simple Onboarding"
-          title={
-            <>
-              How We Initiate{' '}
-              <span className="text-[#C59B27]">Institutional Meal Contracts</span>
-            </>
-          }
-          subtitle="A clear, professional process from quote request to 3-day trial and scheduled daily dispatch."
-        />
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {PROCESS_STEPS.map((step) => (
-            <StepCard key={step.num} step={step.num} title={step.title}>
-              {step.desc}
-            </StepCard>
-          ))}
-        </div>
-      </Section>
-
-      {/* Form Anchor Section */}
-      <Section id="quote-form" tone="dark" className="border-b border-[#C59B27]/30">
-        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-14">
+      {/* Why + how */}
+      <Section tone="paper">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <Eyebrow className="text-[#F3CF7A]">Request Custom Pricing</Eyebrow>
-            <h2 className="text-h2 font-display font-bold text-white tracking-tight">
-              Get an Itemized Quote for Your Team or Institution
-            </h2>
-            <p className="mt-3.5 text-xs sm:text-sm text-white/85 leading-relaxed max-w-xl">
-              Fill in your organization details, estimated headcount, and dietary preferences. Our
-              institutional partnerships lead will contact you within 12 hours with a comprehensive proposal.
-            </p>
-
-            <div className="mt-6 rounded-2xl border border-[#C59B27]/30 bg-white/10 p-5 space-y-4">
-              <h3 className="font-display text-sm font-bold text-white flex items-center gap-2">
-                <CheckCircle2 className="size-4 text-[#F3CF7A]" />
-                <span>What Happens After You Submit:</span>
-              </h3>
-              <ul className="space-y-2 text-xs text-white/85">
-                <li className="flex items-start gap-2">
-                  <span className="text-[#F3CF7A] font-bold">•</span>
-                  <span>Direct consultation with our founding operations manager.</span>
+            <SectionHeader align="left" eyebrow="Why Student’s Mess" title={<>Home food, <em>at scale</em>.</>} className="!mb-6" />
+            <ol className="divide-y divide-line border-y border-line">
+              {WHY.map((w, i) => (
+                <li key={w.title} data-reveal className="grid grid-cols-[2.5rem_1fr] gap-3 py-4">
+                  <span className="font-display text-2xl italic leading-none text-gold-500">{String(i + 1).padStart(2, '0')}</span>
+                  <div>
+                    <h3 className="text-h4">{w.title}</h3>
+                    <p className="mt-1 text-[0.9375rem] text-copy">{w.desc}</p>
+                  </div>
                 </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#F3CF7A] font-bold">•</span>
-                  <span>Custom menu formulation tailored to student or employee shift timings.</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-[#F3CF7A] font-bold">•</span>
-                  <span>Option for an on-site sample tasting before committing to long-term terms.</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="mt-6 flex flex-col sm:flex-row items-center gap-3">
-              <a
-                href={SITE_CONFIG.phoneHref}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-bold text-white hover:bg-white/20 transition-colors"
-              >
-                <Phone className="size-4 text-[#F3CF7A]" /> Call Directly: {SITE_CONFIG.phoneDisplay}
-              </a>
-              <a
-                href={whatsappUrl("Hi, I want to discuss a bulk meal catering contract.")}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-[#128C4B] hover:bg-[#0D733D] px-4 py-2.5 text-xs font-bold text-white transition-colors"
-              >
-                <MessageCircle className="size-4" /> Chat on WhatsApp
-              </a>
+              ))}
+            </ol>
+          </div>
+          <div>
+            <SectionHeader align="left" eyebrow="How it works" title={<>From quote to <em>first meal</em>.</>} className="!mb-6" />
+            <div className="grid gap-6 sm:grid-cols-2">
+              {STEPS.map((s, i) => (
+                <StepCard key={s.title} step={i + 1} title={s.title}>
+                  {s.desc}
+                </StepCard>
+              ))}
             </div>
           </div>
-
-          <FormCard
-            eyebrow="Instant RFQ"
-            title="Institutional Quote Request"
-            subtitle="Fill out the specifications below to receive an itemized proposal."
-          >
-            <BulkQuoteForm />
-          </FormCard>
         </div>
       </Section>
 
-      {/* Bulk FAQs */}
-      <Section tone="cream" className="border-b border-[#E8E2D8]">
-        <SectionHeader
-          eyebrow="Bulk FAQs"
-          title={
-            <>
-              Frequently Asked Questions &amp;{' '}
-              <span className="text-[#C59B27]">Bulk Order Terms</span>
-            </>
-          }
-          subtitle="Everything you need to know about portion counts, cancellation notice, payment terms, and trial procedures."
-        />
-        <FaqAccordion items={BULK_FAQS} />
-      </Section>
+      {/* Quote */}
+      <section id="quote-form" className="on-dark grain relative isolate overflow-hidden bg-brand-950">
+        <div className="container-site section-y relative">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+            <div data-reveal className="lg:col-span-5">
+              <Eyebrow>Get a quote</Eyebrow>
+              <h2 className="text-h2">
+                Tell us about your <em>group</em>.
+              </h2>
+              <p className="text-lead mt-4 text-ivory/70">
+                Share your headcount and location and we’ll call you back with a menu and a price.
+              </p>
+              <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:flex-col xl:flex-row">
+                <ButtonLink href={SITE_CONFIG.phoneHref} variant="outline-light" size="md">
+                  <Phone className="size-4" /> {SITE_CONFIG.phoneDisplay}
+                </ButtonLink>
+                <ButtonLink href={whatsappUrl("Hi, I'd like a quote for a bulk meal order.")} variant="whatsapp" size="md">
+                  <WhatsAppIcon className="size-4" /> WhatsApp us
+                </ButtonLink>
+              </div>
+            </div>
+            <div data-reveal className="lg:col-span-7">
+              <div className="on-light rounded-[1.5rem] bg-white p-5 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)] sm:p-8">
+                <BulkQuoteForm />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

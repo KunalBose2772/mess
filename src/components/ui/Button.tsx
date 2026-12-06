@@ -10,28 +10,33 @@ export type ButtonVariant =
   | 'outline-light'
   | 'white'
   | 'whatsapp'
-  | 'brand';
+  | 'brand'
+  | 'ghost';
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg';
 
 const BASE =
-  'inline-flex items-center justify-center gap-2 rounded-xl font-semibold leading-none whitespace-nowrap transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 cursor-pointer';
+  'group/btn relative inline-flex items-center justify-center gap-2 rounded-full font-semibold leading-none tracking-[-0.005em] whitespace-nowrap transition-[background-color,color,border-color,box-shadow,transform] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] active:scale-[0.98] disabled:pointer-events-none disabled:opacity-60 cursor-pointer [&_svg]:shrink-0';
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: 'bg-[#0F2B18] text-white hover:bg-[#164E2D] shadow-xs border border-[#0F2B18]',
-  secondary: 'border border-[#E5E0D5] bg-white text-[#0F1E13] hover:bg-[#FAF7F2] hover:border-[#C59B27] shadow-xs',
-  accent: 'bg-[#C59B27] text-[#07170C] hover:bg-[#D4AF37] font-bold shadow-xs border border-[#B88E22]',
-  outline: 'border-2 border-[#0F2B18] bg-transparent text-[#0F2B18] hover:bg-[#0F2B18] hover:text-white shadow-xs',
-  'outline-light': 'border border-white/30 bg-white/10 text-white hover:bg-white hover:text-[#0F2B18] backdrop-blur-xs',
-  white: 'bg-white text-[#0F1E13] border border-[#E5E0D5] hover:bg-[#FAF7F2] shadow-xs',
-  whatsapp: 'bg-[#128C4B] text-white hover:bg-[#0D733D] font-bold shadow-xs border border-[#0D733D]',
-  brand: 'bg-[#0F2B18] text-white hover:bg-[#164E2D] shadow-xs border border-[#0F2B18]',
+  primary:
+    'bg-brand-900 text-ivory hover:bg-brand-800 shadow-[0_1px_0_rgb(255_255_255/0.08)_inset,0_10px_24px_-12px_rgb(14_42_26/0.6)]',
+  brand:
+    'bg-brand-900 text-ivory hover:bg-brand-800 shadow-[0_1px_0_rgb(255_255_255/0.08)_inset,0_10px_24px_-12px_rgb(14_42_26/0.6)]',
+  accent:
+    'bg-gold-400 text-brand-950 hover:bg-gold-300 shadow-[0_1px_0_rgb(255_255_255/0.35)_inset,0_12px_28px_-12px_rgb(196_151_58/0.7)]',
+  secondary: 'border border-line bg-white text-ink hover:border-brand-900/30 hover:bg-paper',
+  white: 'bg-white text-ink hover:bg-ivory shadow-[0_10px_24px_-14px_rgb(14_42_26/0.35)]',
+  outline: 'border border-brand-900/25 bg-transparent text-brand-900 hover:border-brand-900 hover:bg-brand-900 hover:text-ivory',
+  'outline-light': 'border border-white/25 bg-white/[0.06] text-white backdrop-blur-sm hover:bg-white hover:text-brand-900',
+  ghost: 'text-brand-900 hover:bg-brand-900/5',
+  whatsapp: 'bg-[#128C4B] text-white hover:bg-[#0F7A40] shadow-[0_12px_28px_-14px_rgb(18_140_75/0.8)]',
 };
 
 const SIZES: Record<ButtonSize, string> = {
-  xs: 'h-8 px-3 text-xs',
-  sm: 'h-9 px-3.5 text-xs sm:text-sm',
-  md: 'h-11 px-5 text-sm sm:text-[0.9375rem]',
-  lg: 'h-12 px-6 text-sm sm:h-13 sm:px-7 sm:text-base',
+  xs: 'h-8 px-3.5 text-xs',
+  sm: 'h-10 px-4.5 text-sm',
+  md: 'h-12 px-6 text-[0.9375rem]',
+  lg: 'h-14 px-8 text-base',
 };
 
 interface StyleProps {
@@ -65,11 +70,7 @@ export function Button({
   ...rest
 }: ButtonProps) {
   return (
-    <button
-      type={type}
-      className={buttonClasses({ variant, size, block, className })}
-      {...rest}
-    >
+    <button type={type} className={buttonClasses({ variant, size, block, className })} {...rest}>
       {children}
     </button>
   );
@@ -97,16 +98,61 @@ export function ButtonLink({
   onClick,
   title,
 }: ButtonLinkProps) {
+  const external = /^(https?:|tel:|mailto:)/.test(href);
+  const classes = buttonClasses({ variant, size, block, className });
+
+  if (external) {
+    const opensNewTab = href.startsWith('http');
+    return (
+      <a
+        href={href}
+        target={target ?? (opensNewTab ? '_blank' : undefined)}
+        rel={rel ?? (opensNewTab ? 'noopener noreferrer' : undefined)}
+        onClick={onClick}
+        title={title}
+        className={classes}
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={href} target={target} rel={rel} onClick={onClick} title={title} className={classes}>
+      {children}
+    </Link>
+  );
+}
+
+/** Text link with an animated arrow — the quiet secondary action. */
+export function ArrowLink({
+  href,
+  children,
+  className,
+}: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
     <Link
       href={href}
-      target={target}
-      rel={rel}
-      onClick={onClick}
-      title={title}
-      className={buttonClasses({ variant, size, block, className })}
+      className={cn(
+        'group/arrow inline-flex min-h-11 items-center gap-2 text-[0.9375rem] font-semibold text-heading',
+        className
+      )}
     >
-      {children}
+      <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-500 group-hover/arrow:bg-[length:100%_1px]">
+        {children}
+      </span>
+      <span
+        aria-hidden="true"
+        className="inline-flex size-7 items-center justify-center rounded-full border border-current/20 transition-transform duration-300 group-hover/arrow:translate-x-1"
+      >
+        <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
     </Link>
   );
 }

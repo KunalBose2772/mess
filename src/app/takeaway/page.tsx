@@ -1,254 +1,175 @@
-import Image from 'next/image';
-import {
-  ArrowRight,
-  Clock,
-  MapPin,
-  MessageCircle,
-  Package,
-  Phone,
-} from 'lucide-react';
+import { ArrowRight, MapPin, Phone } from 'lucide-react';
+import { StepCard } from '@/components/ui/Card';
 import { ButtonLink } from '@/components/ui/Button';
-import { Card, StepCard } from '@/components/ui/Card';
-import { CheckList } from '@/components/ui/CheckList';
-import { Eyebrow } from '@/components/ui/Eyebrow';
-import { IconBadge } from '@/components/ui/IconBadge';
+import { CtaBanner } from '@/components/ui/CtaBanner';
+import { NonVegBadgeIcon, VegBadgeIcon, WhatsAppIcon } from '@/components/ui/Icons';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { LOWEST_PER_MEAL, LOWEST_PLATE, MEAL_TIMES, PLATES, formatInr, type Plate } from '@/data/pricing';
 import { SITE_CONFIG, whatsappUrl } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: "Takeaway Meals & Lunch Box Ranchi | Student's Mess Ranchi",
-  description:
-    "Order fresh takeaway lunch box ranchi meals at Student's Mess. Quick lunch box service, authentic mess in Ranchi, daily mess menu, and top tiffin service in Ranchi.",
+  title: "Takeaway Thali & Lunch Box in Ranchi | Student's Mess",
+  description: `Hot takeaway thalis and lunch boxes in Hindpiri, Ranchi from ${formatInr(LOWEST_PLATE)}: veg thali, paneer thali, dal bhaat chokha, egg, fish and chicken curry, chicken biryani. Order ahead on WhatsApp.`,
   keywords:
-    'lunch box ranchi, lunchbox ranchi, lunch box meals near me, lunch box service, lunch service, tiffin services near me, mess menu, mess in ranchi, tiffin service in ranchi, best tiffin service ranchi, mess khana',
+    'lunch box ranchi, lunchbox ranchi, lunch box meals near me, takeaway thali ranchi, lunch service, mess khana, tiffin service in ranchi',
   path: '/takeaway',
 });
 
-const COMBOS = [
-  {
-    tag: 'Best Everyday',
-    title: 'Veg Standard Combo (RDSB)',
-    price: '₹90',
-    image: '/images/veg_plan.png',
-    imageAlt: 'Vegetarian standard homestyle meal combo',
-    desc: 'Steamed Rice, 4 wheat rotis, traditional dal fry, seasonal subzi, crispy aloo bhujia, fresh cucumber salad, and homemade mango pickle.',
-  },
-  {
-    tag: 'Meat Lovers',
-    title: 'Dehati Chicken Combo',
-    price: '₹150',
-    image: '/images/nonveg_plan.png',
-    imageAlt: 'Authentic slow-cooked Ranchi style chicken curry combo',
-    desc: 'Authentic slow-cooked Ranchi style chicken curry, served alongside basmati rice or 4 hot chapatis, dal, crispy bhujia, and salad.',
-  },
-  {
-    tag: 'Fish Special',
-    title: 'Ranchi Fish Combo',
-    price: '₹140',
-    image: '/images/thali_top.png',
-    imageAlt: 'Traditional Ranchi mustard Rohu fish curry combo',
-    desc: 'Fresh Rohu fish curry in authentic mustard-garlic-tomato gravy, served with steamed rice, crispy bhujia, salad, and lemon.',
-  },
-  {
-    tag: 'Egg Special',
-    title: 'Egg Curry Combo',
-    price: '₹110',
-    image: '/images/thali_top.png',
-    imageAlt: 'Spiced homestyle egg curry combo meal',
-    desc: 'Fried hard-boiled eggs simmered in local tomato-onion gravy, paired with rice or 4 wheat chapatis, dal, crispy bhujia, and salad.',
-  },
-];
+function PlateRow({ plate }: { plate: Plate }) {
+  const msg = `Hi Student's Mess, I'd like to order a ${plate.name} (${formatInr(plate.price)}) for takeaway.`;
+  return (
+    <li className="flex gap-4 py-4 first:pt-0 last:pb-0">
+      <span className="mt-1.5 shrink-0">
+        {plate.diet === 'veg' ? <VegBadgeIcon size={14} /> : <NonVegBadgeIcon size={14} />}
+      </span>
+      <div className="min-w-0 flex-1">
+        <div className="flex items-baseline justify-between gap-3">
+          <h3 className="font-display text-lg leading-snug text-brand-900">{plate.name}</h3>
+          <span className="shrink-0 font-display text-xl text-brand-900">{formatInr(plate.price)}</span>
+        </div>
+        <p className="mt-1 text-sm leading-relaxed text-soft">{plate.items.join(' · ')}</p>
+        <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+          {plate.badge && <span className="text-xs font-semibold uppercase tracking-[0.12em] text-gold-700">{plate.badge}</span>}
+          <a
+            href={whatsappUrl(msg)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-brand-900 hover:text-gold-700"
+          >
+            Order <ArrowRight className="size-3.5" />
+          </a>
+        </div>
+      </div>
+    </li>
+  );
+}
 
 export default function TakeawayPage() {
+  const veg = PLATES.filter((p) => p.diet === 'veg');
+  const nonVeg = PLATES.filter((p) => p.diet === 'nonveg');
+
   return (
     <>
       <PageHero
-        eyebrow="Daily Takeaway • Ranchi Lunch Box Service"
+        eyebrow="Takeaway"
         title={
           <>
-            Takeaway Meals &amp;{' '}
-            <span className="text-[#F3CF7A]">Fresh Lunch Box Ranchi</span>
+            Hot thalis to go, from <em>{formatInr(LOWEST_PLATE)}</em>
           </>
         }
         breadcrumbs={[{ label: 'Takeaway' }]}
+        image="/images/takeaway.png"
+        imageAlt="Packed lunch box with rice, dal and sabzi"
         subtitle={
           <>
-            Looking for hot, hygienic <strong>lunch box meals near me</strong> or reliable{' '}
-            <strong>lunch box service</strong>? Our takeaway counter at Student&apos;s Mess serves
-            freshly prepared thalis and packed daily meals straight from our kitchen in Ranchi.
+            No subscription needed. Message us what you want, and pick up a freshly packed{' '}
+            <strong>lunch box</strong> from our Hindpiri kitchen.
           </>
         }
-      />
-
-      <Section tone="cream" className="border-b border-[#E8E2D8]">
-        <SectionHeader
-          eyebrow="Ordering Process"
-          title={
-            <>
-              How Our Express Counter{' '}
-              <span className="text-[#C59B27]">Takeaway Works</span>
-            </>
-          }
-          subtitle={
-            <>
-              Skip cooking hassles. Call ahead for your daily <strong>lunch service</strong> or{' '}
-              <strong>tiffin services near me</strong> pickup in minutes.
-            </>
-          }
-        />
-
-        <div className="grid gap-4 md:grid-cols-3 lg:gap-6">
-          <StepCard step="01" title="01. Call or WhatsApp Ahead">
-            Call{' '}
-            <a href={SITE_CONFIG.phoneHref} className="font-bold text-[#0F2B18] underline decoration-[#C59B27] underline-offset-2 hover:text-[#C59B27] transition-colors">
-              {SITE_CONFIG.phoneDisplay}
-            </a>{' '}
-            or drop a quick WhatsApp message indicating your thali combo choice and quantity.
-          </StepCard>
-          <StepCard step="02" title="02. Fresh Meal Packaging">
-            Our kitchen team packs your <strong>lunch box ranchi</strong> fresh. We seal it in
-            high-grade spill-proof boxes to retain piping hot temperature and aroma.
-          </StepCard>
-          <StepCard step="03" title="03. Instant Kitchen Pickup">
-            Drive by our central kitchen at Nizam Nagar, Hindpiri, pay via cash or UPI, and receive
-            your packed food without waiting in queues.
-          </StepCard>
-        </div>
-      </Section>
-
-      <Section tone="white" className="border-b border-[#E8E2D8]">
-        <SectionHeader
-          eyebrow="Express Counter Combos"
-          title={
-            <>
-              Popular Takeaway{' '}
-              <span className="text-[#C59B27]">Lunch Box Ranchi Combos</span>
-            </>
-          }
-          subtitle="Fast, satisfying, and balanced mess khana thalis favored by students, bachelors, and working professionals seeking the best tiffin service in Ranchi."
-        />
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-          {COMBOS.map((combo) => (
-            <article
-              key={combo.title}
-              className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white shadow-card transition-all duration-200 hover:border-[#C59B27]/70 hover:shadow-lift"
-            >
-              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[#E8E2D8]/70 bg-[#FAF7F2]">
-                <Image
-                  src={combo.image}
-                  alt={combo.imageAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07170C]/80 via-transparent to-transparent" />
-                <span className="text-[0.6875rem] absolute bottom-3 left-3 rounded-full bg-[#0F2B18]/90 backdrop-blur-xs px-2.5 py-1 font-bold uppercase tracking-wider text-[#F3CF7A] border border-[#C59B27]/40 shadow-xs">
-                  {combo.tag}
-                </span>
-              </div>
-              <div className="flex flex-1 flex-col p-5">
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-display text-base font-bold text-[#0F2B18] leading-tight">
-                    {combo.title}
-                  </h3>
-                  <span className="font-display text-xl font-bold text-[#0F2B18] tabular-nums">
-                    {combo.price}
-                  </span>
-                </div>
-                <p className="mt-2.5 text-xs text-[#526055] leading-relaxed flex-1">{combo.desc}</p>
-                <div className="mt-4 pt-3 border-t border-[#E8E2D8]/70">
-                  <ButtonLink
-                    href={whatsappUrl(`Hi, I want to order takeaway: ${combo.title} (${combo.price})`)}
-                    variant="whatsapp"
-                    size="sm"
-                    block
-                  >
-                    <MessageCircle className="size-3.5" /> Order This Combo
-                  </ButtonLink>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <div className="mt-8 text-center">
-          <ButtonLink href="/todays-menu" variant="outline" className="font-bold">
-            <span>Check Today&apos;s Full Rotating Menu</span>
-            <ArrowRight className="size-4 text-[#C59B27]" />
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href={whatsappUrl("Hi Student's Mess, I'd like to order a takeaway meal.")} variant="accent" size="lg">
+            <WhatsAppIcon className="size-4" /> Order on WhatsApp
+          </ButtonLink>
+          <ButtonLink href={SITE_CONFIG.phoneHref} variant="outline-light" size="lg">
+            <Phone className="size-4" /> Call {SITE_CONFIG.phoneDisplay}
           </ButtonLink>
         </div>
-      </Section>
+      </PageHero>
 
-      <Section tone="dark" className="border-b border-[#C59B27]/30">
-        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <Eyebrow className="text-[#F3CF7A]">Pickup Location &amp; Timings</Eyebrow>
-            <h2 className="text-h2 font-display font-bold text-white tracking-tight">
-              Direct Kitchen Counter Pickup
-            </h2>
-            <p className="mt-3.5 text-xs sm:text-sm text-white/85 leading-relaxed">
-              Drop in directly to collect your fresh <strong>lunchbox Ranchi</strong> meals. Convenient
-              parking access for two-wheelers and cars in Hindpiri.
-            </p>
-
-            <CheckList
-              className="mt-6 text-white/90"
-              items={[
-                { icon: <MapPin className="size-4 text-[#F3CF7A]" />, content: SITE_CONFIG.address },
-                {
-                  icon: <Clock className="size-4 text-[#F3CF7A]" />,
-                  content: 'Lunch Pickup: 11:30 AM – 3:30 PM (All 7 Days)',
-                },
-                {
-                  icon: <Clock className="size-4 text-[#F3CF7A]" />,
-                  content: 'Dinner Pickup: 7:00 PM – 10:00 PM (All 7 Days)',
-                },
-              ]}
-            />
-          </div>
-
-          <div className="flex flex-col gap-5">
-            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl border border-[#C59B27]/30 shadow-xl">
-              <Image
-                src="/images/takeaway.png"
-                alt="Fresh takeaway tiffin packaging ready at Student's Mess"
-                fill
-                sizes="(max-width: 1024px) 100vw, 500px"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07170C]/85 via-transparent to-transparent" />
-              <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs text-white">
-                <span className="font-bold text-[#F3CF7A]">Spill-Proof Heat-Sealed Containers</span>
-                <span className="rounded-full bg-[#0F2B18]/90 border border-[#C59B27]/40 px-2 py-0.5 text-[0.6875rem] font-bold text-white">Ready in 10 mins</span>
-              </div>
+      {/* Menu */}
+      <Section tone="ivory">
+        <SectionHeader
+          align="split"
+          eyebrow="Takeaway menu"
+          title={
+            <>
+              Pick a plate, <em>we’ll pack it</em>.
+            </>
+          }
+          subtitle="Non-veg specials follow the weekly menu (fish on Wednesday, egg and biryani on Friday, chicken curry on Sunday), so message us to check what’s cooking today."
+          action={
+            <a href="/todays-menu" className="inline-flex min-h-11 items-center gap-1.5 text-[0.9375rem] font-semibold text-brand-900 hover:text-gold-700">
+              See today’s menu <ArrowRight className="size-4" />
+            </a>
+          }
+        />
+        <div className="grid gap-5 lg:grid-cols-2">
+          {[
+            { label: 'Vegetarian', items: veg },
+            { label: 'Non-vegetarian', items: nonVeg },
+          ].map((group) => (
+            <div key={group.label} data-reveal className="rounded-[1.25rem] border border-line bg-white p-5 sm:p-6">
+              <p className="eyebrow">{group.label}</p>
+              <ul className="mt-4 divide-y divide-line">
+                {group.items.map((p) => (
+                  <PlateRow key={p.name} plate={p} />
+                ))}
+              </ul>
             </div>
-
-            <Card tone="glass" className="text-center p-6 sm:p-7 border border-[#C59B27]/30 bg-white/5">
-              <IconBadge icon={<Package className="size-6 text-[#F3CF7A]" />} tone="brand" size="md" className="mx-auto" />
-              <h3 className="font-display text-lg font-bold text-white mt-3">Call Ahead to Save Waiting Time</h3>
-              <p className="mt-1 text-xs text-white/80">We pack your meal so it&apos;s ready the moment you arrive.</p>
-              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <ButtonLink href={SITE_CONFIG.phoneHref} variant="outline-light" size="md" block className="text-xs font-bold">
-                  <Phone className="size-3.5 text-[#F3CF7A]" /> Call: {SITE_CONFIG.phoneDisplay}
-                </ButtonLink>
-                <ButtonLink
-                  href={whatsappUrl("Hi, I'd like to order takeaway.")}
-                  variant="whatsapp"
-                  size="md"
-                  block
-                  className="text-xs font-bold"
-                >
-                  <MessageCircle className="size-3.5" /> WhatsApp Order
-                </ButtonLink>
-              </div>
-            </Card>
-          </div>
+          ))}
         </div>
       </Section>
+
+      {/* How + where */}
+      <Section tone="paper">
+        <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <SectionHeader align="left" eyebrow="How it works" title={<>Order ahead, <em>skip the wait</em>.</>} />
+            <div className="grid gap-6 sm:grid-cols-3">
+              <StepCard step="01" title="Message or call">
+                Tell us what you’d like and how many.
+              </StepCard>
+              <StepCard step="02" title="We pack it hot">
+                Sealed in spill-proof boxes, ready for the road.
+              </StepCard>
+              <StepCard step="03" title="Pick up & pay">
+                Collect from our kitchen. Pay by cash or UPI.
+              </StepCard>
+            </div>
+          </div>
+
+          <aside data-reveal className="on-dark rounded-[1.5rem] bg-brand-900 p-6 sm:p-7 lg:col-span-5">
+            <p className="eyebrow">Pickup counter</p>
+            <p className="mt-3 flex gap-2.5 text-ivory">
+              <MapPin className="mt-1 size-4 shrink-0 text-gold-300" />
+              {SITE_CONFIG.address}
+            </p>
+            <dl className="mt-5 divide-y divide-white/10 border-y border-white/10 text-[0.9375rem]">
+              {(
+                [
+                  ['Breakfast', MEAL_TIMES.breakfast],
+                  ['Lunch', MEAL_TIMES.lunch],
+                  ['Dinner', MEAL_TIMES.dinner],
+                ] as const
+              ).map(([k, v]) => (
+                <div key={k} className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-ivory/60">{k}</dt>
+                  <dd className="text-ivory">{v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-sm text-ivory/60">Open all 7 days.</p>
+            <ButtonLink href={SITE_CONFIG.mapsUrl} variant="outline-light" size="md" block className="mt-5">
+              <MapPin className="size-4" /> Get directions
+            </ButtonLink>
+          </aside>
+        </div>
+      </Section>
+
+      <CtaBanner
+        title={
+          <>
+            Eating with us most days? <span>Save with a plan</span>.
+          </>
+        }
+        subtitle={`Monthly plans bring the price down to ${formatInr(LOWEST_PER_MEAL)} a meal, with the same food.`}
+        primaryCta={{ href: '/monthly-meal-plans', label: 'See monthly plans' }}
+        secondaryCta={{ href: '/todays-menu', label: 'Today’s menu' }}
+      />
     </>
   );
 }

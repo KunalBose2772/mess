@@ -1,54 +1,38 @@
 import type { ReactNode } from 'react';
-import {
-  Phone,
-  MessageCircle,
-  Mail,
-  MapPin,
-  Clock,
-} from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { ContactForm } from '@/components/forms/ContactForm';
 import { FormCard } from '@/components/forms/FormCard';
-import { Eyebrow } from '@/components/ui/Eyebrow';
+import { ButtonLink } from '@/components/ui/Button';
+import { WhatsAppIcon } from '@/components/ui/Icons';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
-import { SectionHeader } from '@/components/ui/SectionHeader';
-import { SITE_CONFIG } from '@/data/site';
+import { MEAL_TIMES } from '@/data/pricing';
+import { SITE_CONFIG, whatsappUrl } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
   title: "Contact Student's Mess Ranchi | Tiffin Service & Lunch Box Near Me",
-  description:
-    "Contact Student's Mess in Ranchi. Inquire about monthly tiffin service in Ranchi, mess menu, takeaway lunch box ranchi, or call +91 88934 89649.",
+  description: `Call or WhatsApp Student's Mess on ${SITE_CONFIG.phoneDisplay} for monthly tiffin plans, takeaway lunch boxes and bulk orders in Ranchi. Kitchen in Nizam Nagar, Hindpiri.`,
   keywords:
-    'tiffin services near me, mess in ranchi, tiffin service in ranchi, lunch box service, mess menu, lunch box meals near me, lunch box ranchi, lunchbox ranchi, lunch service, best tiffin service ranchi, ranchi mess service',
+    'tiffin services near me, mess in ranchi, tiffin service in ranchi, lunch box service, mess menu, lunch box meals near me, lunch box ranchi, lunch service, best tiffin service ranchi, ranchi mess service',
   path: '/contact',
 });
 
 const HOURS = [
-  { label: 'Monday - Sunday', value: '11:00 AM - 10:00 PM', strong: true },
-  { label: 'Lunch Service', value: '11:30 AM - 3:30 PM' },
-  { label: 'Dinner Service', value: '7:00 PM - 10:00 PM' },
-];
+  ['Breakfast', MEAL_TIMES.breakfast],
+  ['Lunch', MEAL_TIMES.lunch],
+  ['Dinner', MEAL_TIMES.dinner],
+] as const;
 
-function InfoCard({
-  icon,
-  title,
-  children,
-}: {
-  icon: ReactNode;
-  title: string;
-  children: ReactNode;
-}) {
+function Row({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
-    <li className="flex items-start gap-4 rounded-xl border border-[#E8E2D8] bg-white p-4 sm:p-5 shadow-card hover:border-[#C59B27]/70 transition-colors">
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#EEF7F1] text-[#0F2B18]">
+    <li className="flex items-start gap-3.5 py-3.5">
+      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold-500/10 text-gold-600 [&_svg]:size-[1.125rem]">
         {icon}
-      </div>
-      <div className="min-w-0">
-        <h3 className="text-[0.6875rem] font-bold uppercase tracking-wider text-[#768479]">
-          {title}
-        </h3>
-        <div className="mt-1 break-words font-bold text-[#0F2B18] text-sm [&_a]:transition-colors [&_a:hover]:text-[#C59B27]">
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">{label}</p>
+        <div className="mt-0.5 break-words text-[0.9375rem] font-medium text-heading [&_a:hover]:text-gold-700">
           {children}
         </div>
       </div>
@@ -60,93 +44,92 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="Direct Kitchen Desk • Ranchi Mess"
-        title="Contact Student's Mess Ranchi • Tiffin Service Near Me"
+        eyebrow="Contact"
+        title={
+          <>
+            Talk to the <em>kitchen</em>.
+          </>
+        }
         breadcrumbs={[{ label: 'Contact' }]}
         subtitle={
           <>
-            Looking for top <strong>tiffin services near me</strong> or an affordable{' '}
-            <strong>mess in Ranchi</strong>? Get in touch for monthly plans, bulk corporate
-            catering, takeaway <strong>lunch box ranchi</strong>, or custom meal requests.
+            Questions about a monthly plan, a takeaway <strong>lunch box</strong> or a bulk order? WhatsApp is the
+            quickest way to reach us.
           </>
         }
-      />
+      >
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <ButtonLink href={whatsappUrl("Hi Student's Mess, I have a question.")} variant="accent" size="lg">
+            <WhatsAppIcon className="size-4" /> WhatsApp us
+          </ButtonLink>
+          <ButtonLink href={SITE_CONFIG.phoneHref} variant="outline-light" size="lg">
+            <Phone className="size-4" /> Call {SITE_CONFIG.phoneDisplay}
+          </ButtonLink>
+        </div>
+      </PageHero>
 
-      <Section tone="surface">
-        <div className="grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
-          <div>
-            <Eyebrow>Direct Contact Channels</Eyebrow>
-            <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2B18] mt-2">
-              Reach Our Central Kitchen
-            </h2>
-            <p className="mt-3 text-xs sm:text-sm md:text-base text-[#526055] leading-relaxed">
-              Feel free to call, WhatsApp, or drop by our kitchen for fresh home-style{' '}
-              <strong>lunch box service</strong> and daily <strong>mess menu</strong> inquiries. Our dispatch team is on duty 7 days a week.
-            </p>
-
-            <ul className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-4">
-              <InfoCard icon={<Phone className="size-5 text-[#C59B27]" />} title="Kitchen Telephone">
+      <Section tone="ivory">
+        <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-12">
+          <div data-reveal className="lg:col-span-5">
+            <ul className="divide-y divide-line border-y border-line">
+              <Row icon={<Phone />} label="Phone & WhatsApp">
                 <a href={SITE_CONFIG.phoneHref}>{SITE_CONFIG.phoneDisplay}</a>
-              </InfoCard>
-              <InfoCard icon={<MessageCircle className="size-5 text-[#C59B27]" />} title="WhatsApp Support">
-                <a href={SITE_CONFIG.whatsappDefaultUrl} target="_blank" rel="noopener noreferrer">
-                  {SITE_CONFIG.phoneDisplay}
-                </a>
-              </InfoCard>
-              <InfoCard icon={<Mail className="size-5 text-[#C59B27]" />} title="Official Email">
+              </Row>
+              <Row icon={<Mail />} label="Email">
                 <a href={`mailto:${SITE_CONFIG.email}`} className="break-all">
                   {SITE_CONFIG.email}
                 </a>
-              </InfoCard>
-              <InfoCard icon={<MapPin className="size-5 text-[#C59B27]" />} title="Kitchen Address">
+              </Row>
+              <Row icon={<MapPin />} label="Kitchen">
                 <address className="not-italic">{SITE_CONFIG.address}</address>
-              </InfoCard>
+                <a
+                  href={SITE_CONFIG.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 inline-flex min-h-10 items-center text-sm font-semibold text-gold-700 underline-offset-4 hover:underline"
+                >
+                  Get directions
+                </a>
+              </Row>
+              <Row icon={<Clock />} label="Meal times · all 7 days">
+                <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+                  {HOURS.map(([k, v]) => (
+                    <div key={k} className="contents">
+                      <dt className="text-soft">{k}</dt>
+                      <dd>{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Row>
             </ul>
-
-            <div className="mt-6 rounded-2xl bg-[#0F2B18] p-5 sm:p-6 text-white shadow-xl border border-[#C59B27]/30">
-              <div className="flex items-center gap-2 text-[#F3CF7A] font-bold text-xs uppercase tracking-wider">
-                <Clock className="size-4 text-[#C59B27]" />
-                <span>Operating Shifts &amp; Meal Timings</span>
-              </div>
-              <dl className="mt-4 divide-y divide-[#E8E2D8]/20 text-xs sm:text-sm">
-                {HOURS.map((row) => (
-                  <div key={row.label} className="flex items-center justify-between gap-4 py-2.5">
-                    <dt className={row.strong ? 'font-bold text-white' : 'text-white/80'}>
-                      {row.label}
-                    </dt>
-                    <dd className="text-right font-bold text-[#F3CF7A]">{row.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
           </div>
 
-          <FormCard
-            eyebrow="Instant Inquiry"
-            title="Send an Online Message"
-            subtitle="Fill out the form below and our kitchen team will get back to you within 15 minutes."
-          >
-            <ContactForm variant="contact" />
-          </FormCard>
+          <div className="lg:col-span-7">
+            <FormCard
+              eyebrow="Send a message"
+              title="We’ll call you back"
+              subtitle="Leave your details and we’ll usually call back within 15 minutes during kitchen hours."
+            >
+              <ContactForm variant="contact" />
+            </FormCard>
+          </div>
         </div>
       </Section>
 
-      <Section tone="subtle">
-        <SectionHeader
-          eyebrow="Kitchen Location"
-          title="Find Us on Google Maps"
-          subtitle="Centrally located in Hindpiri, highly accessible from Main Road, Lalpur, Doranda, and Ranchi Railway Station."
-        />
-        <div className="overflow-hidden rounded-2xl border border-[#E8E2D8] shadow-card bg-white">
+      <Section tone="paper" compact>
+        <div className="overflow-hidden rounded-[1.25rem] border border-line bg-white">
           <iframe
-            title="Student's Mess Ranchi Google Map"
+            title="Map showing Student's Mess in Nizam Nagar, Hindpiri, Ranchi"
             src="https://maps.google.com/maps?q=Nizam+Nagar,+Hindpiri,+Ranchi,+Jharkhand+834001&t=&z=15&ie=UTF8&iwloc=&output=embed"
-            className="block h-80 w-full border-0 lg:h-[26rem]"
+            className="block h-72 w-full border-0 lg:h-96"
             allowFullScreen
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
+        <p className="mt-3 text-sm text-soft">
+          Central Hindpiri, a short ride from Main Road, Lalpur, Doranda and Ranchi railway station.
+        </p>
       </Section>
     </>
   );

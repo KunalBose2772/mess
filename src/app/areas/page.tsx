@@ -1,105 +1,116 @@
 import Link from 'next/link';
-import {
-  ArrowRight,
-  Landmark,
-  MapPin,
-  MessageCircle,
-} from 'lucide-react';
-import { Card } from '@/components/ui/Card';
+import { ArrowUpRight, MapPin, Store, Truck } from 'lucide-react';
 import { CtaBanner } from '@/components/ui/CtaBanner';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { AREAS_LIST } from '@/data/areas';
-import { whatsappUrl } from '@/data/site';
+import { POLICY } from '@/data/pricing';
+import { SITE_CONFIG, whatsappUrl } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: "Areas We Serve Across Ranchi | Student's Mess Delivery Coverage",
+  title: "Areas We Serve Across Ranchi | Student's Mess",
   description:
-    'Discover our fresh home-style meal and tiffin delivery coverage across 15 key localities in Ranchi including Lalpur, Kanke, Doranda, Morabadi, and Hindpiri.',
+    'Home-style mess and tiffin service across 15 Ranchi localities, including Lalpur, Kanke, Doranda, Morabadi, Bariatu and Hindpiri. Pickup from Hindpiri or delivery for groups of 5+.',
   keywords:
-    'tiffin service in ranchi areas, mess in ranchi locations, tiffin service lalpur, tiffin service kanke, tiffin service doranda',
+    'tiffin service in ranchi areas, mess in ranchi locations, tiffin service lalpur, tiffin service kanke, tiffin service doranda, mess near me ranchi',
   path: '/areas',
 });
 
 export default function AreasIndexPage() {
+  const areas = [...AREAS_LIST].sort((a, b) => a.name.localeCompare(b.name));
+
   return (
     <>
       <PageHero
-        eyebrow="Local Delivery Network • Ranchi Mess"
-        title="Areas We Serve Across Ranchi"
+        eyebrow="Areas we serve"
+        title={
+          <>
+            Home food across <em>{areas.length} Ranchi areas</em>.
+          </>
+        }
         breadcrumbs={[{ label: 'Areas We Serve' }]}
-        subtitle="Wholesome home-style meal subscriptions, bulk institutional catering, and takeaway orders across 15 premier neighborhoods in Ranchi."
+        subtitle="Pick up from our Hindpiri kitchen, or get it delivered to your hostel, PG, office or society when five or more of you sign up together."
       />
 
-      <Section tone="surface">
+      <Section tone="ivory">
+        <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:mb-10">
+          <div className="flex gap-4 rounded-[1.25rem] border border-line bg-white p-4 sm:p-5">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold-500/10 text-gold-600">
+              <Store className="size-5" />
+            </span>
+            <div>
+              <h2 className="font-display text-lg text-brand-900">Pickup, for anyone</h2>
+              <p className="mt-1 text-sm leading-snug text-soft">{POLICY.pickup}. Individual plans and takeaway.</p>
+            </div>
+          </div>
+          <div className="flex gap-4 rounded-[1.25rem] border border-line bg-white p-4 sm:p-5">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold-500/10 text-gold-600">
+              <Truck className="size-5" />
+            </span>
+            <div>
+              <h2 className="font-display text-lg text-brand-900">Delivery, for groups of {POLICY.deliveryMinGroup}+</h2>
+              <p className="mt-1 text-sm leading-snug text-soft">
+                Same building or office? Sign up together and we deliver at a fixed time.
+              </p>
+            </div>
+          </div>
+        </div>
+
         <SectionHeader
-          eyebrow="Neighborhood Coverage"
-          title="Select Your Ranchi Locality for Local Service Details"
-          subtitle="Explore dedicated delivery routes, landmark coverage, pickup hubs, and neighborhood FAQs."
+          align="split"
+          eyebrow="Choose your area"
+          title={
+            <>
+              Find us <em>near you</em>.
+            </>
+          }
+          subtitle="Each page has local landmarks, delivery details and answers to common questions."
+          className="!mb-6"
         />
 
-        <div className="grid gap-4 md:grid-cols-2 lg:gap-6 xl:grid-cols-3">
-          {AREAS_LIST.map((area) => {
-            const href = `/mess-and-tiffin-service-in-${area.slug}-ranchi`;
-            return (
-              <Card key={area.slug} as="article" interactive className="flex h-full flex-col p-5 sm:p-6 border border-[#E8E2D8] bg-white shadow-card hover:border-[#C59B27]/70 transition-colors">
-                <div className="flex items-center gap-3">
-                  <div className="flex size-10 items-center justify-center rounded-xl bg-[#EEF7F1] text-[#0F2B18]">
-                    <MapPin className="size-5 text-[#C59B27]" />
-                  </div>
-                  <h3 className="font-display text-lg font-bold text-[#0F2B18]">
-                    <Link href={href} className="transition-colors hover:text-[#C59B27]">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {areas.map((area, i) => (
+            <li key={area.slug} data-reveal style={{ ['--reveal-delay' as string]: `${(i % 3) * 60}ms` }}>
+              <Link
+                href={`/mess-and-tiffin-service-in-${area.slug}-ranchi`}
+                className="group flex h-full items-start gap-3.5 rounded-[1.25rem] border border-line bg-white p-4 transition-colors hover:border-gold-500/60 sm:p-5"
+              >
+                <MapPin className="mt-1 size-4 shrink-0 text-gold-600" />
+                <span className="min-w-0 flex-1">
+                  <span className="flex items-start justify-between gap-2">
+                    <span className="font-display text-lg leading-snug text-brand-900">
                       {area.name}
-                    </Link>
-                  </h3>
-                </div>
-
-                <div className="mt-4 flex items-center gap-1.5 text-[0.6875rem] font-bold uppercase tracking-wider text-[#C59B27]">
-                  <Landmark className="size-3.5" />
-                  <span>Major Hubs:</span>
-                </div>
-                <p className="mt-1 text-xs font-bold text-[#0F2B18]">{area.landmarks}</p>
-                <p className="mt-2 text-xs text-[#526055] line-clamp-2 leading-relaxed flex-1">{area.intro}</p>
-
-                <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#E8E2D8]/70 pt-4">
-                  <Link
-                    href={href}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2B18] transition-colors hover:text-[#C59B27]"
-                  >
-                    <span>View {area.name} Details</span>
-                    <ArrowRight className="size-3.5 text-[#C59B27]" />
-                  </Link>
-                  <a
-                    href={whatsappUrl(`Hi, I'm inquiring about tiffin delivery in ${area.name} Ranchi.`)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={`Inquire about ${area.name} on WhatsApp`}
-                    aria-label={`Inquire about ${area.name} on WhatsApp`}
-                    className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#EEF7F1] text-[#0F2B18] border border-[#A3D9B8] transition-colors hover:bg-[#0F2B18] hover:text-[#F3CF7A]"
-                  >
-                    <MessageCircle className="size-4" />
-                  </a>
-                </div>
-              </Card>
-            );
-          })}
-        </div>
+                      {area.slug === 'hindpiri' && (
+                        <span className="ml-2 inline-block rounded-full bg-gold-500/15 px-2 py-0.5 align-middle font-sans text-[0.6875rem] font-semibold text-gold-700">
+                          Our kitchen
+                        </span>
+                      )}
+                    </span>
+                    <ArrowUpRight className="mt-1 size-4 shrink-0 text-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-700" />
+                  </span>
+                  <span className="mt-1 block text-sm leading-snug text-soft">{area.landmarks}</span>
+                  <span className="mt-2 block text-[0.8125rem] leading-snug text-muted">{area.focus}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <CtaBanner
-        tone="dark"
         title={
           <>
-            Don&apos;t See Your Exact Locality <span className="text-[#F3CF7A]">Listed?</span>
+            Don&apos;t see your area? <span>Just ask</span>.
           </>
         }
-        subtitle="We regularly expand delivery routes for group subscriptions and corporate contracts across greater Ranchi."
+        subtitle="Pickup works from anywhere in Ranchi, and we often add delivery for new groups."
         primaryCta={{
           href: whatsappUrl("Hi, I'd like to check if you deliver to my area in Ranchi."),
-          label: 'Check Delivery Coverage on WhatsApp',
+          label: 'Check my area on WhatsApp',
         }}
+        secondaryCta={{ href: SITE_CONFIG.phoneHref, label: `Call ${SITE_CONFIG.phoneDisplay}` }}
       />
     </>
   );

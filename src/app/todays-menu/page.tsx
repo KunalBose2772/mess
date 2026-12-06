@@ -2,57 +2,39 @@ import { MenuInteractiveView } from '@/components/sections/menu/MenuInteractiveV
 import { CtaBanner } from '@/components/ui/CtaBanner';
 import { JsonLd } from '@/components/ui/JsonLd';
 import { PageHero } from '@/components/ui/PageHero';
-import { SITE_CONFIG } from '@/data/site';
+import { MEAL_TIMES, PLATES } from '@/data/pricing';
+import { whatsappUrl } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: "Today's Daily Mess Menu & Tiffin Service in Ranchi | Student's Mess",
+  title: "Today's Mess Menu in Ranchi | Daily Tiffin Menu | Student's Mess",
   description:
-    "Explore today's fresh rotating mess menu at Student's Mess Ranchi. View daily lunch and dinner items, pure veg and non-veg specialties, weekly meal chart, and order directly on WhatsApp.",
+    "Today's breakfast, lunch and dinner at Student's Mess, Ranchi, plus the full weekly mess menu, veg and non-veg specials and plate prices. Share it on WhatsApp in one tap.",
   keywords:
-    'mess menu, tiffin services near me, mess in ranchi, tiffin service in ranchi, lunch box meals near me, lunch box service, lunch service, lunch box ranchi, lunchbox ranchi, best tiffin service ranchi, mess khana, ranchi mess service, mess weekly menu',
+    'mess menu, tiffin services near me, mess in ranchi, tiffin service in ranchi, lunch box meals near me, lunch box service, lunch box ranchi, best tiffin service ranchi, mess khana, ranchi mess service, mess weekly menu',
   path: '/todays-menu',
 });
 
 const MENU_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'Menu',
-  name: "Student's Mess Daily Rotating Menu",
-  description: 'Daily home-style veg and non-veg student and corporate tiffin menu in Ranchi.',
+  name: "Student's Mess weekly menu",
+  description: 'Home-style veg and non-veg breakfast, lunch and dinner, changing every day of the week.',
   inLanguage: 'en',
   hasMenuSection: [
-    {
-      '@type': 'MenuSection',
-      name: 'Daily Rotating Lunch & Dinner Menu',
-      description: 'Rotating home-style meals with roti, rice, dal, and seasonal vegetables',
-      hasMenuItem: [
-        {
-          '@type': 'MenuItem',
-          name: 'Standard Veg Thali',
-          description: 'Seasonal vegetable curry, dal tadka, steamed rice, 4 tawa rotis, salad and pickle',
-          offers: { '@type': 'Offer', price: '80', priceCurrency: 'INR' },
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Premium Paneer Thali',
-          description: 'Kadai paneer or paneer butter masala, jeera rice, 4 butter chapatis, dal makhani, raita and gulab jamun',
-          offers: { '@type': 'Offer', price: '120', priceCurrency: 'INR' },
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Dehati Chicken Curry Thali',
-          description: 'Ranchi style slow-cooked chicken curry served with dal, rice, rotis and fresh salad',
-          offers: { '@type': 'Offer', price: '140', priceCurrency: 'INR' },
-        },
-        {
-          '@type': 'MenuItem',
-          name: 'Egg Curry Thali',
-          description: 'Boiled eggs in rich gravy with steamed basmati rice, rotis, dal and salad',
-          offers: { '@type': 'Offer', price: '100', priceCurrency: 'INR' },
-        },
-      ],
-    },
-  ],
+    { name: 'Vegetarian plates', diet: 'veg' as const },
+    { name: 'Non-vegetarian plates', diet: 'nonveg' as const },
+  ].map((section) => ({
+    '@type': 'MenuSection',
+    name: section.name,
+    hasMenuItem: PLATES.filter((p) => p.diet === section.diet).map((p) => ({
+      '@type': 'MenuItem',
+      name: p.name,
+      description: p.description,
+      ...(section.diet === 'veg' ? { suitableForDiet: 'https://schema.org/VegetarianDiet' } : {}),
+      offers: { '@type': 'Offer', price: String(p.price), priceCurrency: 'INR' },
+    })),
+  })),
 };
 
 export default function TodaysMenuPage() {
@@ -61,42 +43,33 @@ export default function TodaysMenuPage() {
       <JsonLd data={MENU_SCHEMA} />
 
       <PageHero
-        eyebrow="Fresh Today • Ranchi Mess Service"
-        title="Today's Daily Mess Menu & Rotating Weekly Chart"
+        eyebrow="Today’s menu"
+        title={
+          <>
+            What’s cooking <em>today</em>.
+          </>
+        }
         breadcrumbs={[{ label: "Today's Menu" }]}
+        image="/images/hero.png"
         subtitle={
           <>
-            Checking today&apos;s <strong>mess menu</strong> or looking for nourishing{' '}
-            <strong>lunch box meals near me</strong>? At Student&apos;s Mess, our daily meals rotate
-            across all 7 days with seasonal produce, traditional Jharkhand spices, and balanced home nutrition.
+            Our <strong>mess menu</strong> changes every day of the week. Breakfast {MEAL_TIMES.breakfast}, lunch{' '}
+            {MEAL_TIMES.lunch}, dinner {MEAL_TIMES.dinner}.
           </>
         }
       />
 
-      {/* Interactive, Sharable Menu Component */}
       <MenuInteractiveView />
 
       <CtaBanner
-        tone="dark"
         title={
           <>
-            Love What&apos;s On The <span className="text-[#F3CF7A]">Mess Menu?</span>
+            Like what you see? Eat it <span>every day</span>.
           </>
         }
-        subtitle={
-          <>
-            Order today&apos;s hot takeaway lunch or subscribe to our premier daily{' '}
-            <strong>lunch box service</strong> and monthly <strong>tiffin service in Ranchi</strong>.
-          </>
-        }
-        primaryCta={{
-          href: SITE_CONFIG.phoneHref,
-          label: `Call Kitchen Desk (${SITE_CONFIG.phoneDisplay})`,
-        }}
-        secondaryCta={{
-          href: '/monthly-meal-plans',
-          label: 'View Monthly Subscription Tariffs',
-        }}
+        subtitle="Subscribe to a monthly plan, or order a single plate for takeaway today."
+        primaryCta={{ href: '/monthly-meal-plans', label: 'See monthly plans' }}
+        secondaryCta={{ href: whatsappUrl("Hi, I'd like to order today's meal for takeaway."), label: 'Order today on WhatsApp' }}
       />
     </>
   );

@@ -50,11 +50,11 @@ export const PLANS_FAQS: FaqItem[] = [
   },
   {
     q: 'What is the pause policy? How do I skip meals?',
-    a: "You can pause any upcoming meal by dropping us a message on WhatsApp with 12 hours' notice (before 8:00 PM for next day's lunch; before 8:00 AM for dinner). We extend your monthly plan expiration date by the number of skipped days. Monthly plans allow up to 5 skips.",
+    a: "You can pause any upcoming meal by dropping us a message on WhatsApp with 12 hours' notice (before 8:00 PM for the next day's lunch; before 8:00 AM for that day's dinner). We extend your plan by the number of skipped days, up to 5 days a month.",
   },
   {
     q: 'When does delivery happen?',
-    a: 'Lunch runs are delivered between 12:00 PM and 1:45 PM. Dinner runs are delivered between 7:30 PM and 9:15 PM. You can specify a preference when subscribing.',
+    a: 'Lunch is served 11:30 AM – 3:30 PM and dinner 7:30 – 10:30 PM. Delivery is for groups of 5 or more, at a fixed time we agree with you; individual plans are picked up from our kitchen.',
   },
   {
     q: 'What is your payment policy? Do you allow post-payments?',
@@ -69,15 +69,15 @@ export const PLANS_FAQS: FaqItem[] = [
 export const BULK_FAQS: FaqItem[] = [
   {
     q: 'What is the minimum volume for a bulk order contract?',
-    a: 'For daily subscription contracts (PGs, Hostels, Offices), our minimum delivery threshold is 5 meals. For one-time social gatherings or seminars, we require at least 15 meals to initiate service.',
+    a: 'For daily subscription contracts (PGs, Hostels, Offices), our minimum delivery threshold is 5 meals. For one-time gatherings or seminars, message us your numbers and we will confirm.',
   },
   {
     q: 'How much advance notice is required to cancel or add meals?',
-    a: "For existing contract partners, daily meal counts can be increased or decreased by 20% with 6 hours' notice. Major changes (more than 50% alteration) require at least 24 hours of advance notification.",
+    a: "Give us 12 hours' notice for changes to the daily count: before 8 PM for the next day's lunch, or before 8 AM for that day's dinner. For large changes, the earlier the better.",
   },
   {
     q: 'What is your delivery radius? Do you serve Namkum or Mesra?',
-    a: 'For bulk orders, we deliver across the entire city of Ranchi, extending to outlying institutions like BIT Mesra campus, Tupudana Industrial Zone, Namkum, and Pandra. Delivery fees vary depending on the distance from our kitchen in Hindpiri.',
+    a: 'We deliver bulk orders across Ranchi. For places further out, such as Mesra, Tupudana or Namkum, share your location and we will confirm delivery and any charge in your quote.',
   },
 ];
 

@@ -1,165 +1,103 @@
 import Image from 'next/image';
-import {
-  UtensilsCrossed,
-  Flame,
-  ShieldCheck,
-  Users,
-  Wallet,
-  ArrowRight,
-  Sparkles,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { GoogleGIcon } from '@/components/ui/GoogleGIcon';
 import { SITE_CONFIG } from '@/data/site';
+import { LOWEST_PER_MEAL, formatInr } from '@/data/pricing';
+import { HeroTodayCard } from './HeroTodayCard';
 
-const HERO_FEATURES = [
-  { icon: UtensilsCrossed, title: 'Veg & Non-Veg', sub: 'Fresh Daily Options' },
-  { icon: Flame, title: 'Cooked Daily', sub: 'Morning & Evening' },
-  { icon: ShieldCheck, title: 'Hygienic Kitchen', sub: 'Daily Sanitisation' },
-  { icon: Users, title: 'Bulk Catering', sub: 'Hostels & Corporate' },
-  { icon: Wallet, title: 'From ₹70/Meal', sub: 'Affordable Monthly' },
+const FACTS = [
+  { value: '1999', label: 'Cooking for Ranchi since' },
+  { value: formatInr(LOWEST_PER_MEAL), label: 'Lowest per-meal price, monthly' },
+  { value: '15', label: 'Areas across Ranchi' },
+  { value: '3', label: 'Fresh meals, every day' },
 ];
 
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#FCFBF7] border-b border-[#E8E2D8]">
-      {/* Background Food Photography (Desktop & Tablet) */}
-      <div className="absolute inset-y-0 right-0 -z-20 hidden w-1/2 lg:block">
+    <section className="on-dark grain relative isolate overflow-hidden bg-brand-950">
+      {/* Photograph */}
+      <div className="absolute inset-0 -z-20">
         <Image
           src="/images/hero.png"
-          alt="Fresh authentic Indian thali meal served at Student's Mess Ranchi"
+          alt="Home-style thali with dal, sabzi, rice and fresh phulkas at Student's Mess, Ranchi"
           fill
           priority
-          sizes="50vw"
-          className="object-cover object-center"
-        />
-        {/* Soft natural gradient blend to warm cream */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#FCFBF7] via-[#FCFBF7]/80 to-transparent"
+          sizes="100vw"
+          className="object-cover object-[70%_center]"
         />
       </div>
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgb(8_26_16/0.97)_0%,rgb(8_26_16/0.88)_38%,rgb(8_26_16/0.35)_75%,rgb(8_26_16/0.2)_100%)] max-lg:bg-[linear-gradient(180deg,rgb(8_26_16/0.55)_0%,rgb(8_26_16/0.9)_55%,rgb(8_26_16/0.98)_100%)]"
+      />
 
-      <Container className="pt-8 pb-10 sm:pt-12 sm:pb-14 lg:py-16">
-        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-          {/* Main Hero Copy & Actions */}
+      <Container className="relative">
+        <div className="grid items-center gap-10 pb-8 pt-10 sm:pb-10 sm:pt-14 lg:grid-cols-12 lg:py-14">
           <div className="lg:col-span-7">
-            {/* Heritage Eyebrow Badge */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#C59B27]/40 bg-[#FBF4DE] px-3.5 py-1 text-xs font-bold text-[#86630F] shadow-xs">
-              <Sparkles className="size-3.5 text-[#C59B27]" />
-              <span>Ranchi&apos;s Trusted Culinary Landmark</span>
-              <span className="hidden sm:inline text-stone-400">•</span>
-              <span className="hidden sm:inline text-[#0F2B18] font-bold">Since 1999</span>
-            </div>
-
-            {/* Main SEO Headline */}
-            <h1 className="mt-4 font-display text-3xl font-bold tracking-tight text-[#0F2B18] sm:text-4xl lg:text-5xl lg:leading-[1.12]">
-              Best Tiffin Service in Ranchi{' '}
-              <span className="text-[#C59B27]">&amp; Authentic Ghar Jaisa Mess</span>
-            </h1>
-
-            {/* Subtitle / Value Proposition */}
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#45514A] sm:text-base lg:text-lg">
-              Wholesome, hygienic home-style lunch and dinner for students, working professionals, and
-              corporate teams. Prepared with fresh local ingredients, pure cooking oils, and zero
-              compromise on taste.
+            <p className="eyebrow flex animate-fade-up items-center gap-2.5 !text-gold-300">
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-400" />
+              Family kitchen · Hindpiri, Ranchi
             </p>
 
-            {/* CTA Buttons */}
-            <div className="mt-6 flex flex-wrap items-center gap-3 sm:gap-4">
-              <ButtonLink
-                href="/todays-menu"
-                variant="primary"
-                size="md"
-                className="h-11 sm:h-12 px-5 sm:px-6 text-xs sm:text-sm font-bold shadow-md hover:shadow-lg"
-              >
-                <UtensilsCrossed className="size-4 mr-2 text-[#C59B27]" />
-                <span>Today&apos;s Menu</span>
-                <ArrowRight className="size-4 ml-2" />
+            <h1 className="text-display mt-4 max-w-[15ch] animate-fade-up text-ivory [animation-delay:80ms]">
+              Best Tiffin Service in Ranchi &amp; <em>ghar jaisa</em> mess
+            </h1>
+
+            <p className="text-lead mt-5 max-w-xl animate-fade-up text-ivory/70 [animation-delay:160ms]">
+              Fresh, home-style breakfast, lunch and dinner for students, working professionals and teams — cooked
+              every morning and evening in our own kitchen, the way it has been since 1999.
+            </p>
+
+            <div className="mt-7 flex animate-fade-up flex-col gap-3 [animation-delay:240ms] sm:flex-row sm:items-center">
+              <ButtonLink href="/monthly-meal-plans" variant="accent" size="lg">
+                See monthly plans
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" />
               </ButtonLink>
-              <ButtonLink
-                href="/monthly-meal-plans"
-                variant="accent"
-                size="md"
-                className="h-11 sm:h-12 px-5 sm:px-6 text-xs sm:text-sm font-bold shadow-md hover:shadow-lg"
-              >
-                <span>Monthly Plans (₹70/Meal)</span>
-              </ButtonLink>
-              <ButtonLink
-                href="/bulk-orders"
-                variant="secondary"
-                size="md"
-                className="h-11 sm:h-12 px-4 sm:px-5 text-xs sm:text-sm font-semibold"
-              >
-                <span>Bulk Catering</span>
+              <ButtonLink href="/todays-menu" variant="outline-light" size="lg">
+                This week&apos;s menu
               </ButtonLink>
             </div>
 
-            {/* Google reviews link */}
-            <div className="mt-6 pt-4 border-t border-[#E8E2D8]">
-              <a
-                href={SITE_CONFIG.googleReviewsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F2B18] underline-offset-4 hover:underline"
-              >
-                <GoogleGIcon size={16} />
-                <span>Read our reviews on Google</span>
-              </a>
-            </div>
+            <a
+              href={SITE_CONFIG.googleReviewsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex min-h-11 animate-fade-up items-center gap-2.5 text-sm text-ivory/60 transition-colors [animation-delay:320ms] hover:text-ivory"
+            >
+              <span className="inline-flex size-7 items-center justify-center rounded-full bg-white">
+                <GoogleGIcon size={14} />
+              </span>
+              Read our reviews on Google
+            </a>
           </div>
 
-          {/* Mobile Hero Food Image Showcase */}
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl border border-[#E8E2D8] shadow-lg lg:hidden">
-            <Image
-              src="/images/hero.png"
-              alt="Delicious Indian Thali with dal, paneer, roti, rice and salad"
-              fill
-              priority
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center"
-            />
-            <div className="absolute bottom-3 left-3 right-3 rounded-2xl bg-[#0F2B18]/90 p-3 text-white backdrop-blur-md border border-white/10">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-[#C59B27]">Fresh Daily Batch</span>
-                <span className="rounded-full bg-emerald-600/80 px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-wider text-white">
-                  Pure Quality
-                </span>
-              </div>
-              <p className="mt-1 text-[0.6875rem] text-stone-200">
-                Hot tiffins delivered twice daily across 15+ Ranchi localities
-              </p>
-            </div>
+          <div className="hidden animate-fade-up justify-end [animation-delay:400ms] lg:col-span-5 lg:flex">
+            <HeroTodayCard />
           </div>
         </div>
 
-        {/* 5-Pillar Feature Bar */}
-        <div className="mt-10 pt-4">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {HERO_FEATURES.map((feat) => {
-              const Icon = feat.icon;
-              return (
-                <div
-                  key={feat.title}
-                  className="flex items-center gap-3 rounded-2xl border border-[#E8E2D8] bg-white p-3 sm:p-3.5 shadow-xs transition-all hover:border-[#C59B27]/50 hover:shadow-sm"
-                >
-                  <span className="inline-flex size-9 sm:size-10 shrink-0 items-center justify-center rounded-xl bg-[#FBF4DE] text-[#86630F]">
-                    <Icon className="size-4 sm:size-5 text-[#C59B27]" />
-                  </span>
-                  <div className="min-w-0">
-                    <strong className="block text-xs sm:text-sm font-bold text-[#0F2B18] truncate">
-                      {feat.title}
-                    </strong>
-                    <span className="block text-[0.6875rem] text-[#6A756E] truncate">
-                      {feat.sub}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
+        {/* Facts strip */}
+        <dl className="grid grid-cols-2 border-t border-white/10 lg:grid-cols-4">
+          {FACTS.map((fact, i) => (
+            <div
+              key={fact.label}
+              className={
+                'flex flex-col gap-1 py-4 sm:py-5 ' +
+                (i % 2 === 1 ? 'pl-5 sm:pl-8 border-l border-white/10 ' : 'pr-5 ') +
+                (i >= 2 ? 'max-lg:border-t max-lg:border-white/10 ' : '') +
+                (i === 2 ? 'lg:pl-8 lg:border-l lg:border-white/10 ' : '') +
+                (i > 0 ? 'lg:pl-8' : '')
+              }
+            >
+              <dt className="order-2 text-[0.8125rem] text-ivory/55">{fact.label}</dt>
+              <dd className="order-1 font-display text-[1.625rem] leading-none tracking-tight text-ivory sm:text-[2rem]">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </section>
   );

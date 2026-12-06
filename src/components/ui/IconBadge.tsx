@@ -5,16 +5,16 @@ type IconBadgeTone = 'brand' | 'soft' | 'gold' | 'glass';
 type IconBadgeSize = 'sm' | 'md' | 'lg';
 
 const TONES: Record<IconBadgeTone, string> = {
-  brand: 'bg-[#0F2B18] border border-[#C59B27]/30 text-[#F3CF7A] shadow-xs',
-  soft: 'bg-[#EEF7F1] border border-[#A3D9B8]/70 text-[#0F2B18] shadow-2xs',
-  gold: 'bg-[#FBF4DE] border border-[#E6C86E] text-[#9E7A1C] shadow-2xs',
-  glass: 'bg-white/10 text-[#F3CF7A] border border-white/15 backdrop-blur-xs',
+  brand: 'bg-brand-900 text-gold-300',
+  soft: 'bg-paper text-brand-800 ring-1 ring-inset ring-line',
+  gold: 'bg-gold-100 text-gold-700',
+  glass: 'bg-white/[0.07] text-gold-300 ring-1 ring-inset ring-white/10',
 };
 
 const SIZES: Record<IconBadgeSize, string> = {
-  sm: 'size-9 sm:size-10 rounded-xl text-sm sm:text-base',
-  md: 'size-11 sm:size-12 rounded-xl text-base sm:text-lg',
-  lg: 'size-12 sm:size-14 rounded-2xl text-lg sm:text-xl',
+  sm: 'size-10 rounded-xl [&_svg]:size-[1.125rem]',
+  md: 'size-12 rounded-2xl [&_svg]:size-5',
+  lg: 'size-14 rounded-2xl [&_svg]:size-6',
 };
 
 interface IconBadgeProps {
@@ -24,17 +24,12 @@ interface IconBadgeProps {
   className?: string;
 }
 
-/** Rounded square holding a single icon. Clean, lightweight React component. */
+/** Rounded square holding a single icon. */
 export function IconBadge({ icon, tone = 'soft', size = 'md', className }: IconBadgeProps) {
   return (
     <span
       aria-hidden="true"
-      className={cn(
-        'inline-flex shrink-0 items-center justify-center transition-transform group-hover:scale-105',
-        TONES[tone],
-        SIZES[size],
-        className
-      )}
+      className={cn('inline-flex shrink-0 items-center justify-center [&_svg]:stroke-[1.6]', TONES[tone], SIZES[size], className)}
     >
       {icon}
     </span>

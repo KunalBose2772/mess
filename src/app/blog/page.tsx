@@ -1,97 +1,52 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { Container } from '@/components/ui/Container';
+import { CtaBanner } from '@/components/ui/CtaBanner';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
-import { BLOG_POSTS } from '@/data/blog';
-import { cn } from '@/lib/cn';
+import { BLOG_POSTS, blogCover } from '@/data/blog';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: "Our Blog | Student's Mess - Nutrition, Food Guides & Student Life",
+  title: "Blog | Home Food, Tiffin Guides & Student Life in Ranchi | Student's Mess",
   description:
-    'Read articles on healthy home style eating, student life in Ranchi, monthly meal guides, corporate catering benefits, and regional food tips.',
+    'Guides on home-style eating, monthly tiffin plans, office lunch catering and student life in Ranchi, from the Student’s Mess kitchen.',
   path: '/blog',
 });
 
-const CATEGORIES = [
-  'All Articles',
-  'Healthy Meals',
-  'Student Guides',
-  'Office Nutrition',
-  'Catering Tips',
-  'Ranchi Food Culture',
-];
-
-const COVER_IMAGES = [
-  '/images/thali_top.png',
-  '/images/veg_plan.png',
-  '/images/gallery_prep.png',
-  '/images/gallery_boxes.png',
-  '/images/nonveg_plan.png',
-  '/images/gallery_kitchen.png',
-];
-
-function CategoryTag({ children }: { children: string }) {
+function Meta({ date, readTime }: { date: string; readTime: string }) {
   return (
-    <span className="self-start rounded-full bg-[#EEF7F1] border border-[#A3D9B8] px-3 py-0.5 text-[0.6875rem] font-bold uppercase tracking-wider text-[#0F2B18]">
-      {children}
-    </span>
-  );
-}
-
-function PostMeta({ items }: { items: string[] }) {
-  return (
-    <p className="text-xs text-[#768479] flex flex-wrap items-center gap-x-2 gap-y-1">
-      {items.map((item, i) => (
-        <span key={item} className="flex items-center gap-1.5">
-          {i > 0 && <span aria-hidden="true" className="text-[#C59B27] font-bold">·</span>}
-          <span>{item}</span>
-        </span>
-      ))}
+    <p className="text-[0.8125rem] text-muted">
+      {date} <span className="px-1 text-gold-500">·</span> {readTime}
     </p>
   );
 }
 
 export default function BlogIndexPage() {
-  const [featured, ...restPosts] = BLOG_POSTS;
+  const [featured, ...rest] = BLOG_POSTS;
 
   return (
     <>
       <PageHero
-        eyebrow="Knowledge &amp; Culinary Guides • Ranchi Mess"
-        title="Student's Mess Journal &amp; Guides"
+        eyebrow="Blog"
+        title={
+          <>
+            Notes from <em>the kitchen</em>.
+          </>
+        }
         breadcrumbs={[{ label: 'Blog' }]}
-        subtitle="Nutrition guides, student survival tips, and culinary secrets from our 26-year-old central kitchen in Ranchi."
+        subtitle="Simple guides on eating well away from home, choosing a tiffin plan, and feeding a team, from a family kitchen cooking since 1999."
       />
 
-      <div className="border-b border-[#E8E2D8] bg-[#FAF7F2]">
-        <Container>
-          <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 py-3 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0 scrollbar-none">
-            {CATEGORIES.map((cat, idx) => (
-              <li
-                key={cat}
-                className={cn(
-                  'text-xs shrink-0 rounded-full border px-4 py-1.5 font-bold transition-colors cursor-pointer',
-                  idx === 0
-                    ? 'border-[#0F2B18] bg-[#0F2B18] text-[#F3CF7A] shadow-xs'
-                    : 'border-[#E8E2D8] bg-white text-[#0F2B18] hover:border-[#C59B27] hover:bg-white'
-                )}
-              >
-                {cat}
-              </li>
-            ))}
-          </ul>
-        </Container>
-      </div>
-
-      <Section tone="surface">
+      <Section tone="ivory">
         {featured && (
-          <article className="group relative mb-8 grid overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white shadow-card transition-all duration-300 hover:border-[#C59B27]/70 hover:shadow-lift lg:mb-10 lg:grid-cols-2">
-            <div className="relative min-h-60 overflow-hidden lg:min-h-[22rem] bg-[#FAF7F2]">
+          <article
+            data-reveal
+            className="group relative mb-6 grid overflow-hidden rounded-[1.5rem] border border-line bg-white transition-colors hover:border-gold-500/60 lg:mb-8 lg:grid-cols-2"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden bg-paper lg:aspect-auto lg:min-h-[20rem]">
               <Image
-                src={COVER_IMAGES[0]}
+                src={blogCover(featured.slug)}
                 alt=""
                 fill
                 priority
@@ -99,56 +54,65 @@ export default function BlogIndexPage() {
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
             </div>
-            <div className="flex flex-col justify-center gap-3.5 p-6 sm:p-8 lg:p-10">
-              <CategoryTag>{featured.tagLabel ?? featured.category}</CategoryTag>
-              <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold text-[#0F2B18] group-hover:text-[#C59B27] transition-colors">
-                <Link href={`/blog/${featured.slug}`} className="after:absolute after:inset-0">
+            <div className="flex flex-col justify-center p-5 sm:p-8 lg:p-10">
+              <p className="eyebrow">{featured.tagLabel ?? featured.category}</p>
+              <h2 className="text-h2 mt-1">
+                <Link href={`/blog/${featured.slug}`} className="after:absolute after:inset-0 group-hover:text-gold-700">
                   {featured.title}
                 </Link>
               </h2>
-              <p className="text-xs sm:text-sm text-[#526055] leading-relaxed line-clamp-3">{featured.excerpt}</p>
-              <PostMeta items={['By Kitchen Desk', featured.date, featured.readTime]} />
-              <span className="mt-2 inline-flex items-center gap-1.5 text-xs font-bold text-[#0F2B18] group-hover:text-[#C59B27] transition-colors">
-                <span>Read Full Article</span>
-                <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1 text-[#C59B27]" />
-              </span>
+              <p className="mt-3 line-clamp-3 text-[0.9375rem] leading-relaxed text-copy">{featured.excerpt}</p>
+              <div className="mt-4 flex items-center justify-between gap-4">
+                <Meta date={featured.date} readTime={featured.readTime} />
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-900 group-hover:text-gold-700">
+                  Read <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+                </span>
+              </div>
             </div>
           </article>
         )}
 
-        <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {restPosts.map((post, i) => (
-            <article
-              key={post.slug}
-              className="group relative flex flex-col overflow-hidden rounded-2xl border border-[#E8E2D8] bg-white shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C59B27]/70 hover:shadow-lift"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden bg-[#FAF7F2]">
-                <Image
-                  src={COVER_IMAGES[(i + 1) % COVER_IMAGES.length]}
-                  alt=""
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-              </div>
-              <div className="flex flex-1 flex-col gap-2.5 p-5 sm:p-6">
-                <CategoryTag>{post.tagLabel ?? post.category}</CategoryTag>
-                <h3 className="font-display text-lg font-bold text-[#0F2B18] group-hover:text-[#C59B27] transition-colors">
-                  <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
-                    {post.title}
-                  </Link>
-                </h3>
-                <p className="text-xs text-[#526055] line-clamp-2 leading-relaxed flex-1">{post.excerpt}</p>
-                <PostMeta items={[post.date, post.readTime]} />
-                <span className="mt-2 inline-flex items-center gap-1.5 border-t border-[#E8E2D8]/70 pt-3 text-xs font-bold text-[#0F2B18] group-hover:text-[#C59B27] transition-colors">
-                  <span>Read Article</span>
-                  <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1 text-[#C59B27]" />
-                </span>
-              </div>
-            </article>
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {rest.map((post, i) => (
+            <li key={post.slug} data-reveal style={{ ['--reveal-delay' as string]: `${i * 60}ms` }}>
+              <article className="group relative flex h-full flex-col overflow-hidden rounded-[1.25rem] border border-line bg-white transition-colors hover:border-gold-500/60">
+                <div className="relative aspect-[16/10] overflow-hidden bg-paper">
+                  <Image
+                    src={blogCover(post.slug)}
+                    alt=""
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-4 sm:p-5">
+                  <p className="eyebrow !mb-1.5">{post.tagLabel ?? post.category}</p>
+                  <h3 className="font-display text-lg leading-snug text-brand-900">
+                    <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0 group-hover:text-gold-700">
+                      {post.title}
+                    </Link>
+                  </h3>
+                  <p className="mt-2 line-clamp-2 flex-1 text-sm leading-relaxed text-soft">{post.excerpt}</p>
+                  <div className="mt-3">
+                    <Meta date={post.date} readTime={post.readTime} />
+                  </div>
+                </div>
+              </article>
+            </li>
           ))}
-        </div>
+        </ul>
       </Section>
+
+      <CtaBanner
+        title={
+          <>
+            Less reading, <span>more eating</span>.
+          </>
+        }
+        subtitle="See today's menu, or start a monthly plan from ₹67 a meal."
+        primaryCta={{ href: '/todays-menu', label: 'Today’s menu' }}
+        secondaryCta={{ href: '/monthly-meal-plans', label: 'See monthly plans' }}
+      />
     </>
   );
 }

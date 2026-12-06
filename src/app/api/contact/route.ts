@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { appendLeadCsv, cleanInput } from '@/lib/leads';
 import { sendLeadEmail } from '@/lib/mailer';
 import { storeLead } from '@/lib/store-lead';
+import { normalizeIndianMobile, PHONE_ERROR } from '@/lib/phone';
+import { rateLimited } from '@/lib/rate-limit';
 
 export async function POST(request: Request) {
   try {
@@ -11,22 +13,31 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true, redirectTo: '/thank-you' });
     }
 
-    const name = cleanInput(body.name);
-    const phone = cleanInput(body.phone);
-    const email = cleanInput(body.email);
-    const subject = cleanInput(body.subject);
-    const message = cleanInput(body.message);
-
-    if (!name || !phone || !message) {
+    if (rateLimited(request)) {
       return NextResponse.json(
-        { ok: false, error: 'Please fill in all mandatory fields (Name, Phone, Message).' },
-        { status: 400 }
+        { ok: false, error: 'Too many requests. Please call or WhatsApp +91 88934 89649.' },
+        { status: 429 }
       );
+    }
+
+    const name = cleanInput(body.name).slice(0, 80);
+    const phone = normalizeIndianMobile(cleanInput(body.phone));
+    const email = cleanInput(body.email).slice(0, 120);
+    const subject = cleanInput(body.subject).slice(0, 160);
+    const area = cleanInput(body.area).slice(0, 80);
+    const source = cleanInput(body.source).slice(0, 80);
+    const message = [area && `Area: ${area}`, cleanInput(body.message).slice(0, 2000)].filter(Boolean).join('\n');
+
+    if (!name) {
+      return NextResponse.json({ ok: false, error: 'Please enter your name.' }, { status: 400 });
+    }
+    if (!phone) {
+      return NextResponse.json({ ok: false, error: PHONE_ERROR }, { status: 400 });
     }
 
     await appendLeadCsv([
       new Date().toISOString().replace('T', ' ').slice(0, 19),
-      'General Contact Form',
+      source || 'General Contact Form',
       name,
       '',
       phone,
@@ -40,7 +51,7 @@ export async function POST(request: Request) {
 
     // Also persist in CRM database
     const stored = await storeLead({
-      channel: 'Web Contact Form',
+      channel: source || 'Web Contact Form',
       name: name,
       phone: phone,
       email: email,

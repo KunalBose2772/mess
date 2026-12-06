@@ -4,17 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import {
-  ArrowRight,
-  Menu,
-  ChevronDown,
-  Clock,
-  MapPin,
-  Phone,
-  Star,
-  Users,
-  X,
-} from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Phone } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { WhatsAppIcon } from '@/components/ui/Icons';
@@ -28,42 +18,15 @@ function isActive(pathname: string, item: MainNavItem): boolean {
   return item.children?.some((child) => child.href === pathname) ?? false;
 }
 
-function TopBar() {
-  return (
-    <div className="hidden bg-[#07170C] text-stone-300 text-xs border-b border-[#C59B27]/20 md:block">
-      <Container className="flex h-9 items-center justify-between font-medium">
-        <div className="flex items-center gap-6">
-          <span className="flex items-center gap-1.5 text-stone-300">
-            <MapPin className="size-3.5 text-[#C59B27]" /> Ranchi, Jharkhand
-          </span>
-          <span className="flex items-center gap-1.5 text-stone-300">
-            <Star className="size-3.5 fill-[#C59B27] text-[#C59B27]" /> Serving Since 1999 (26+ Years)
-          </span>
-        </div>
-        <div className="flex items-center gap-6">
-          <span className="flex items-center gap-1.5 text-stone-300">
-            <Clock className="size-3.5 text-[#C59B27]" /> Daily: 7:30 AM – 10:30 PM
-          </span>
-          <span className="flex items-center gap-1.5 text-stone-300">
-            <Users className="size-3.5 text-[#C59B27]" /> Bulk Orders &amp; Catering Welcome
-          </span>
-        </div>
-      </Container>
-    </div>
-  );
-}
-
 function DesktopNav({ pathname }: { pathname: string }) {
   return (
     <nav aria-label="Main navigation" className="hidden xl:block">
-      <ul className="flex items-center gap-1">
+      <ul className="flex items-center gap-0.5">
         {MAIN_NAV.map((item) => {
           const active = isActive(pathname, item);
           const linkClasses = cn(
-            'relative flex h-10 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[0.9375rem] font-semibold transition-all duration-150',
-            active
-              ? 'text-[#C59B27] bg-white/5 font-bold'
-              : 'text-stone-200 hover:text-[#C59B27] hover:bg-white/5'
+            'relative flex h-10 items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[0.9375rem] transition-colors duration-200',
+            active ? 'text-gold-300' : 'text-ivory/75 hover:text-ivory'
           );
 
           if (!item.children) {
@@ -80,19 +43,17 @@ function DesktopNav({ pathname }: { pathname: string }) {
             <li key={item.href} className="group relative">
               <Link href={item.href} className={linkClasses} aria-haspopup="true">
                 {item.label}
-                <ChevronDown
-                  className="size-3.5 opacity-75 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"
-                />
+                <ChevronDown className="size-3.5 opacity-60 transition-transform duration-300 group-hover:rotate-180 group-focus-within:rotate-180" />
               </Link>
-              <div className="invisible absolute left-1/2 top-full z-10 w-64 -translate-x-1/2 translate-y-1 pt-2 opacity-0 transition-[opacity,transform,visibility] duration-200 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                <ul className="rounded-2xl border border-[#E8E2D8] bg-white p-2 shadow-2xl">
+              <div className="invisible absolute left-1/2 top-full z-10 w-72 -translate-x-1/2 translate-y-2 pt-3 opacity-0 transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100">
+                <ul className="overflow-hidden rounded-2xl border border-line bg-white p-2 shadow-[0_30px_60px_-20px_rgb(8_26_16/0.35)]">
                   {item.children.map((child) => (
                     <li key={child.href}>
                       <Link
                         href={child.href}
                         className={cn(
-                          'block rounded-xl px-3.5 py-2.5 text-[0.875rem] font-medium transition-colors hover:bg-[#FAF7F2] hover:text-[#0F2B18]',
-                          pathname === child.href ? 'bg-[#FAF7F2] text-[#0F2B18] font-bold' : 'text-[#45514A]'
+                          'flex items-center justify-between rounded-xl px-4 py-2.5 text-[0.9375rem] transition-colors hover:bg-paper',
+                          pathname === child.href ? 'bg-paper font-medium text-brand-900' : 'text-body hover:text-brand-900'
                         )}
                       >
                         {child.label}
@@ -100,13 +61,13 @@ function DesktopNav({ pathname }: { pathname: string }) {
                     </li>
                   ))}
                   {item.viewAllLabel && (
-                    <li className="mt-1 border-t border-[#E8E2D8] pt-1">
+                    <li className="mt-1.5 border-t border-line pt-1.5">
                       <Link
                         href={item.href}
-                        className="flex items-center justify-between rounded-xl px-3.5 py-2 text-xs font-bold text-[#C59B27] transition-colors hover:bg-[#FBF4DE]/60"
+                        className="flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-semibold text-gold-700 transition-colors hover:bg-gold-50"
                       >
                         {item.viewAllLabel}
-                        <ArrowRight className="size-3.5" />
+                        <ArrowUpRight className="size-4" />
                       </Link>
                     </li>
                   )}
@@ -133,26 +94,30 @@ function MobileNav({ open, pathname, onNavigate }: MobileNavProps) {
     <div
       id="mobile-nav"
       className={cn(
-        'absolute inset-x-0 top-full h-[calc(100dvh-var(--header-h))] overflow-y-auto overscroll-contain border-t border-white/10 bg-[#0F2B18] transition-[opacity,visibility] duration-200 xl:hidden',
+        'on-dark fixed inset-x-0 bottom-0 top-[var(--header-h)] z-[45] overflow-y-auto overscroll-contain bg-brand-950 transition-[opacity,visibility] duration-300 xl:hidden',
         open ? 'visible opacity-100' : 'invisible opacity-0'
       )}
     >
-      <Container className="pb-32 pt-3">
+      <Container className="flex min-h-full flex-col pb-10 pt-4">
         <nav aria-label="Mobile navigation">
-          <ul className="divide-y divide-white/10">
-            {[{ label: 'Home', href: '/' } as MainNavItem, ...MAIN_NAV].map((item) => {
+          <ul className="divide-y divide-white/10 border-b border-white/10">
+            {[{ label: 'Home', href: '/' } as MainNavItem, ...MAIN_NAV].map((item, i) => {
               const active = item.href === '/' ? pathname === '/' : isActive(pathname, item);
               const isExpanded = expanded === item.href;
 
               return (
-                <li key={item.href}>
+                <li
+                  key={item.href}
+                  className={cn('transition-[opacity,transform] duration-500', open ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0')}
+                  style={{ transitionDelay: open ? `${60 + i * 35}ms` : '0ms' }}
+                >
                   <div className="flex items-center">
                     <Link
                       href={item.href}
                       onClick={onNavigate}
                       className={cn(
-                        'flex-1 py-3.5 text-[1rem] font-semibold transition-colors',
-                        active ? 'text-[#C59B27]' : 'text-white'
+                        'flex-1 py-3 font-display text-2xl leading-tight tracking-tight',
+                        active ? 'text-gold-300' : 'text-ivory'
                       )}
                     >
                       {item.label}
@@ -163,36 +128,34 @@ function MobileNav({ open, pathname, onNavigate }: MobileNavProps) {
                         aria-expanded={isExpanded}
                         aria-label={`${isExpanded ? 'Collapse' : 'Expand'} ${item.label}`}
                         onClick={() => setExpanded(isExpanded ? null : item.href)}
-                        className="inline-flex size-11 items-center justify-center rounded-full text-white/80 active:bg-white/10"
+                        className="inline-flex size-11 items-center justify-center rounded-full border border-white/15 text-ivory/80"
                       >
-                        <ChevronDown
-                          className={cn('size-4 transition-transform', isExpanded && 'rotate-180')}
-                        />
+                        <ChevronDown className={cn('size-4 transition-transform duration-300', isExpanded && 'rotate-180')} />
                       </button>
                     )}
                   </div>
 
                   {item.children && isExpanded && (
-                    <ul className="mb-3 grid grid-cols-2 gap-2 rounded-2xl bg-white/[0.06] p-3 border border-white/10">
+                    <ul className="grid grid-cols-2 gap-x-4 pb-5">
                       {item.children.map((child) => (
                         <li key={child.href}>
                           <Link
                             href={child.href}
                             onClick={onNavigate}
-                            className="block py-2 px-1 text-[0.875rem] text-stone-200 hover:text-white"
+                            className="block py-2 text-[0.9375rem] text-ivory/65 hover:text-ivory"
                           >
                             {child.label}
                           </Link>
                         </li>
                       ))}
                       {item.viewAllLabel && (
-                        <li className="col-span-2 mt-1 border-t border-white/10 pt-2">
+                        <li className="col-span-2 pt-2">
                           <Link
                             href={item.href}
                             onClick={onNavigate}
-                            className="flex items-center gap-2 py-1 text-xs font-bold text-[#C59B27]"
+                            className="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-300"
                           >
-                            {item.viewAllLabel} <ArrowRight className="size-3.5" />
+                            {item.viewAllLabel} <ArrowUpRight className="size-4" />
                           </Link>
                         </li>
                       )}
@@ -204,13 +167,16 @@ function MobileNav({ open, pathname, onNavigate }: MobileNavProps) {
           </ul>
         </nav>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">
-          <ButtonLink href={SITE_CONFIG.phoneHref} variant="accent" size="lg" block>
-            <Phone className="size-4" /> {SITE_CONFIG.phoneDisplay}
+        <div className="mt-auto grid gap-3 pt-10 sm:grid-cols-2">
+          <ButtonLink href="/monthly-meal-plans" onClick={onNavigate} variant="accent" size="lg" block>
+            View meal plans
           </ButtonLink>
           <ButtonLink href={SITE_CONFIG.whatsappDefaultUrl} variant="outline-light" size="lg" block>
-            <WhatsAppIcon className="size-4 text-emerald-400" /> Chat on WhatsApp
+            <WhatsAppIcon className="size-4" /> Chat on WhatsApp
           </ButtonLink>
+          <a href={SITE_CONFIG.phoneHref} className="mt-2 text-center text-sm text-ivory/60 sm:col-span-2">
+            or call <span className="font-semibold text-ivory">{SITE_CONFIG.phoneDisplay}</span>
+          </a>
         </div>
       </Container>
     </div>
@@ -224,24 +190,16 @@ export function Header() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    let lastScrollY = typeof window !== 'undefined' ? window.scrollY : 0;
+    let lastScrollY = window.scrollY;
     let ticking = false;
 
     const updateHeader = () => {
-      const currentScrollY = window.scrollY;
-      setScrolled(currentScrollY > 8);
-
-      if (currentScrollY <= 80) {
-        setVisible(true);
-      } else if (currentScrollY > lastScrollY + 6) {
-        // Scrolling down -> hide header so it does not collide with page/footer content
-        setVisible(false);
-      } else if (currentScrollY < lastScrollY - 6) {
-        // Scrolling up -> reveal header smoothly
-        setVisible(true);
-      }
-
-      lastScrollY = currentScrollY;
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (y <= 120) setVisible(true);
+      else if (y > lastScrollY + 6) setVisible(false);
+      else if (y < lastScrollY - 6) setVisible(true);
+      lastScrollY = y;
       ticking = false;
     };
 
@@ -257,7 +215,6 @@ export function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close the drawer on route change and when the viewport grows to desktop.
   useEffect(() => {
     setMobileOpen(false);
   }, [pathname]);
@@ -286,96 +243,72 @@ export function Header() {
 
   return (
     <>
-      <TopBar />
+    <header
+      className={cn(
+        'sticky top-0 z-50 transition-[transform,background-color,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]',
+        visible || mobileOpen ? 'translate-y-0' : '-translate-y-full',
+        scrolled || mobileOpen
+          ? 'border-b border-white/[0.06] bg-brand-950/90 shadow-[0_12px_40px_-20px_rgb(0_0_0/0.6)] backdrop-blur-xl backdrop-saturate-150'
+          : 'border-b border-transparent bg-brand-950'
+      )}
+    >
+      <Container className="flex h-[var(--header-h)] items-center justify-between gap-6">
+        <Link href="/" className="flex shrink-0 items-center" aria-label="Student's Mess — Home">
+          <Image
+            src="/images/logo.png"
+            alt="Student's Mess"
+            width={600}
+            height={240}
+            sizes="160px"
+            priority
+            className="h-9 w-auto sm:h-10 lg:h-11"
+          />
+        </Link>
 
-      <header
-        className={cn(
-          'sticky top-0 z-50 bg-[#0F2B18] border-b border-[#C59B27]/20 transition-transform duration-300 ease-in-out',
-          visible || mobileOpen ? 'translate-y-0' : '-translate-y-full',
-          scrolled || mobileOpen ? 'shadow-[0_8px_24px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md' : 'shadow-none'
-        )}
-      >
-        <Container className="flex h-[var(--header-h)] items-center justify-between gap-4">
-          <Link href="/" className="shrink-0 flex items-center" aria-label="Student's Mess — Home">
-            <Image
-              src="/images/logo.png"
-              alt="Student's Mess Logo"
-              width={1000}
-              height={400}
-              sizes="170px"
-              priority
-              className="h-11 w-auto sm:h-12 lg:h-13"
+        <DesktopNav pathname={pathname} />
+
+        <div className="flex items-center gap-2 sm:gap-3">
+          <a
+            href={SITE_CONFIG.phoneHref}
+            onClick={() =>
+              trackEvent({ eventType: 'phone_call', buttonLocation: 'navbar_phone', intentTag: 'Navbar Call Tap' })
+            }
+            aria-label={`Call us on ${SITE_CONFIG.phoneDisplay}`}
+            className="inline-flex size-10 items-center justify-center rounded-full text-ivory/80 ring-1 ring-inset ring-white/15 transition-colors hover:text-ivory hover:ring-white/40 2xl:size-auto 2xl:gap-2 2xl:px-0 2xl:ring-0"
+          >
+            <Phone className="size-4" />
+            <span className="hidden text-[0.9375rem] 2xl:inline">{SITE_CONFIG.phoneDisplay}</span>
+          </a>
+          <ButtonLink href="/monthly-meal-plans" variant="accent" size="sm" className="hidden sm:inline-flex">
+            View meal plans
+          </ButtonLink>
+
+          <button
+            type="button"
+            aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="relative inline-flex size-10 items-center justify-center rounded-full bg-white/[0.08] text-ivory transition-colors hover:bg-white/15 xl:hidden"
+          >
+            <span
+              className={cn(
+                'absolute h-[1.5px] w-4.5 bg-current transition-transform duration-300',
+                mobileOpen ? 'rotate-45' : '-translate-y-[3.5px]'
+              )}
             />
-          </Link>
+            <span
+              className={cn(
+                'absolute h-[1.5px] w-4.5 bg-current transition-transform duration-300',
+                mobileOpen ? '-rotate-45' : 'translate-y-[3.5px]'
+              )}
+            />
+          </button>
+        </div>
+      </Container>
 
-          <DesktopNav pathname={pathname} />
-
-          <div className="flex items-center gap-2 sm:gap-3">
-            <a
-              href={SITE_CONFIG.phoneHref}
-              onClick={() =>
-                trackEvent({
-                  eventType: 'phone_call',
-                  buttonLocation: 'navbar_mobile_phone',
-                  intentTag: 'Navbar Mobile Call Tap',
-                })
-              }
-              aria-label={`Call us on ${SITE_CONFIG.phoneDisplay}`}
-              title="Call Us"
-              className="inline-flex size-10 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-[#C59B27] hover:text-[#C59B27] 2xl:hidden"
-            >
-              <Phone className="size-4" />
-            </a>
-            <a
-              href={SITE_CONFIG.phoneHref}
-              onClick={() =>
-                trackEvent({
-                  eventType: 'phone_call',
-                  buttonLocation: 'navbar_desktop_phone',
-                  intentTag: 'Navbar Desktop Call Tap',
-                })
-              }
-              className="hidden items-center gap-2 text-[0.875rem] font-semibold text-white transition-colors hover:text-[#C59B27] 2xl:flex"
-            >
-              <span className="inline-flex size-9 items-center justify-center rounded-full border border-white/20">
-                <Phone className="size-3.5" />
-              </span>
-              {SITE_CONFIG.phoneDisplay}
-            </a>
-            <span className="hidden sm:block">
-              <ButtonLink
-                href={SITE_CONFIG.whatsappDefaultUrl}
-                onClick={() =>
-                  trackEvent({
-                    eventType: 'whatsapp_click',
-                    buttonLocation: 'navbar_desktop_button',
-                    intentTag: 'Navbar WhatsApp Header',
-                  })
-                }
-                variant="whatsapp"
-                size="sm"
-                className="h-10! px-4! text-xs font-bold shadow-md hover:shadow-lg"
-                title="WhatsApp Us"
-              >
-                <WhatsAppIcon className="text-base mr-1.5" /> WhatsApp Us
-              </ButtonLink>
-            </span>
-
-            <button
-              type="button"
-              aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
-              aria-expanded={mobileOpen}
-              aria-controls="mobile-nav"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex size-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20 xl:hidden"
-            >
-              {mobileOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-            </button>
-          </div>
-        </Container>
-
-        <MobileNav open={mobileOpen} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
-      </header>
+    </header>
+    <MobileNav open={mobileOpen} pathname={pathname} onNavigate={() => setMobileOpen(false)} />
     </>
   );
 }

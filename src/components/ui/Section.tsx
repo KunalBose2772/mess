@@ -2,15 +2,17 @@ import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 import { Container } from './Container';
 
-export type SectionTone = 'white' | 'cream' | 'brand' | 'surface' | 'subtle' | 'dark';
+export type SectionTone = 'white' | 'cream' | 'brand' | 'surface' | 'subtle' | 'dark' | 'paper' | 'ivory';
 
 const TONE_CLASSES: Record<SectionTone, string> = {
   white: 'bg-white',
-  cream: 'bg-[#FAF7F2]',
   surface: 'bg-white',
-  subtle: 'bg-[#FAF7F2]',
-  brand: 'on-dark bg-[#0F2B18]',
-  dark: 'on-dark bg-[#0F2B18]',
+  ivory: 'bg-ivory',
+  cream: 'bg-ivory',
+  subtle: 'bg-paper',
+  paper: 'bg-paper',
+  brand: 'on-dark bg-brand-900',
+  dark: 'on-dark bg-brand-950',
 };
 
 interface SectionProps {
@@ -21,22 +23,28 @@ interface SectionProps {
   containerClassName?: string;
   /** Render children without the page-width container (for full-bleed content). */
   bleed?: boolean;
+  /** Smaller vertical padding for supporting sections. */
+  compact?: boolean;
 }
 
 /**
- * Standard page section. Owns the vertical rhythm (40px desktop / 20px mobile)
+ * Standard page section. Owns the vertical rhythm (120px desktop / 72px mobile)
  * and the background tone so individual sections never set their own padding.
  */
 export function Section({
   children,
-  tone = 'white',
+  tone = 'ivory',
   id,
   className,
   containerClassName,
   bleed = false,
+  compact = false,
 }: SectionProps) {
   return (
-    <section id={id} className={cn('section-y relative', TONE_CLASSES[tone], className)}>
+    <section
+      id={id}
+      className={cn(compact ? 'section-y-sm' : 'section-y', 'relative isolate', TONE_CLASSES[tone], className)}
+    >
       {bleed ? children : <Container className={containerClassName}>{children}</Container>}
     </section>
   );

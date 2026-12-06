@@ -1,25 +1,34 @@
+import { Star } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
 import { GoogleGIcon } from '@/components/ui/GoogleGIcon';
 import { Section } from '@/components/ui/Section';
-import { SectionHeader } from '@/components/ui/SectionHeader';
 import { SITE_CONFIG } from '@/data/site';
 
-/** Sends visitors to the real Google profile instead of restating ratings here. */
+/** Sends visitors to the real Google profile to read reviews, or to leave one. */
 export function GoogleReviewsSection() {
   return (
-    <Section tone="cream" className="border-b border-[#E8E2D8]">
-      <SectionHeader
-        eyebrow="Customer Reviews"
-        title="See What Diners Say on Google"
-        subtitle="Read reviews on our Google Business Profile, or share your own experience of our food and service."
-      />
-      <div className="flex justify-center">
-        <ButtonLink href={SITE_CONFIG.googleReviewsUrl} variant="primary">
-          <span className="inline-flex size-6 items-center justify-center rounded-full bg-white">
-            <GoogleGIcon size={14} />
-          </span>
-          <span>Read &amp; Write Google Reviews</span>
-        </ButtonLink>
+    <Section tone="paper" compact>
+      <div data-reveal className="mx-auto max-w-3xl text-center">
+        <div className="flex justify-center gap-1 text-gold-500" aria-hidden="true">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Star key={i} className="size-5 fill-current" />
+          ))}
+        </div>
+        <h2 className="text-h2 mt-4">
+          Don&apos;t take our word for it, <em>ask Ranchi</em>.
+        </h2>
+        <p className="text-lead text-soft mx-auto mt-4 max-w-xl">
+          Read honest reviews from students, families and offices on Google. Eaten with us? A short review helps other
+          people find home food.
+        </p>
+        <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+          <ButtonLink href={SITE_CONFIG.googleWriteReviewUrl} variant="primary" size="lg">
+            <Star className="size-4" /> Write a review
+          </ButtonLink>
+          <ButtonLink href={SITE_CONFIG.googleReviewsUrl} variant="secondary" size="lg">
+            <GoogleGIcon size={18} /> Read reviews on Google
+          </ButtonLink>
+        </div>
       </div>
     </Section>
   );

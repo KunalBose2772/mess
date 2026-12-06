@@ -1,57 +1,64 @@
-import { CheckCircle2, MessageCircle, ArrowLeft } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
+import { WhatsAppIcon } from '@/components/ui/Icons';
 import { Section } from '@/components/ui/Section';
-import { whatsappUrl } from '@/data/site';
+import { SITE_CONFIG, whatsappUrl } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
   title: "Thank You | Student's Mess Ranchi",
-  description:
-    'Thank you for contacting us. We have received your inquiry and will get back to you shortly.',
+  description: 'Thank you for contacting us. We have received your inquiry and will get back to you shortly.',
   path: '/thank-you',
   noIndex: true,
 });
 
 export default function ThankYouPage() {
   return (
-    <Section tone="subtle">
-      <div className="mx-auto my-6 max-w-xl rounded-2xl border border-[#E8E2D8] bg-white p-6 text-center shadow-card sm:p-10">
-        <span
-          aria-hidden="true"
-          className="mx-auto inline-flex size-16 items-center justify-center rounded-2xl bg-[#EEF7F1] text-[#0F2B18] border border-[#A3D9B8] shadow-2xs"
-        >
-          <CheckCircle2 className="size-8 text-[#C59B27]" />
+    <Section tone="paper">
+      <div className="mx-auto max-w-lg rounded-[1.5rem] border border-line bg-white p-5 text-center shadow-card sm:p-10">
+        <span className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-brand-900 text-gold-300">
+          <Check className="size-7" />
         </span>
-        <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2B18] mt-5">Inquiry Received!</h1>
-        <p className="mt-2 text-sm sm:text-base text-[#526055] leading-relaxed">
-          Your inquiry has been successfully transmitted to our kitchen coordinators.
-        </p>
-        <p className="mt-2 text-xs sm:text-sm text-[#768479]">
-          We review all submissions promptly. If you requested a bulk institutional quote, our team will prepare your custom menu estimate shortly.
+        <h1 className="text-h2 mt-5">
+          Thank you, we&apos;ve <em>got it</em>.
+        </h1>
+        <p className="mx-auto mt-3 max-w-sm text-[0.9375rem] text-soft">
+          We&apos;ll call you back shortly. Kitchen hours are 7:30 AM to 10:30 PM; requests after hours are answered
+          the next morning.
         </p>
 
-        <div className="mt-8 rounded-xl border border-[#A3D9B8] bg-[#EEF7F1]/80 p-5 sm:p-6 text-left">
-          <h2 className="font-display text-base font-bold text-[#0F2B18]">Prefer an Instant Reply?</h2>
-          <p className="mt-1 text-xs sm:text-sm text-[#334139] leading-relaxed">
-            Skip the queue! Connect directly with our dispatch manager on WhatsApp for immediate onboarding and answers.
-          </p>
+        <div className="mt-7 grid gap-2.5">
           <ButtonLink
-            href={whatsappUrl('Hi, I just submitted an inquiry on your website and would like an instant update.')}
+            href={whatsappUrl("Hi, I just sent an enquiry on your website and wanted a quick reply.")}
             variant="whatsapp"
             size="md"
-            className="mt-4 gap-2 w-full justify-center font-bold"
+            block
           >
-            <MessageCircle className="size-4" />
-            <span>Chat on WhatsApp</span>
+            <WhatsAppIcon className="size-4" /> Faster reply on WhatsApp
+          </ButtonLink>
+          <ButtonLink href="/todays-menu" variant="secondary" size="md" block>
+            This week&apos;s menu
           </ButtonLink>
         </div>
 
-        <div className="mt-6">
-          <ButtonLink href="/" variant="outline" size="sm" className="gap-1.5 font-bold">
-            <ArrowLeft className="size-3.5 text-[#0F2B18]" />
-            <span>Return to Homepage</span>
-          </ButtonLink>
-        </div>
+        <p className="mt-6 text-sm text-soft">
+          Or call{' '}
+          <a href={SITE_CONFIG.phoneHref} className="font-semibold text-brand-900 underline decoration-gold-300 underline-offset-4">
+            {SITE_CONFIG.phoneDisplay}
+          </a>
+        </p>
+
+        <p className="mt-5 border-t border-line pt-5 text-sm text-soft">
+          Already eating with us?{' '}
+          <a
+            href={SITE_CONFIG.googleWriteReviewUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-10 items-center font-semibold text-brand-900 underline decoration-gold-300 underline-offset-4"
+          >
+            Leave us a Google review
+          </a>
+        </p>
       </div>
     </Section>
   );

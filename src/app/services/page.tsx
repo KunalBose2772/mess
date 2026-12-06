@@ -1,115 +1,81 @@
-import type { ReactNode } from 'react';
-import Link from 'next/link';
-import {
-  ArrowRight,
-  Briefcase,
-  Building2,
-  Drumstick,
-  Factory,
-  GraduationCap,
-  HardHat,
-  HeartPulse,
-  Home,
-  Hotel,
-  Leaf,
-  Moon,
-  PartyPopper,
-  Sun,
-  Utensils,
-} from 'lucide-react';
-import { Card } from '@/components/ui/Card';
+import { ServiceLinkCard } from '@/components/services/ServiceLinkCard';
 import { CtaBanner } from '@/components/ui/CtaBanner';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { SERVICES_LIST } from '@/data/services';
-import { SITE_CONFIG } from '@/data/site';
+import { GROUP_SERVICES, PERSONAL_SERVICES } from '@/data/services';
+import { LOWEST_PER_MEAL, POLICY, formatInr } from '@/data/pricing';
+import { whatsappUrl } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
-  title: "All Food & Catering Services in Ranchi | Student's Mess",
+  title: "Tiffin, Mess & Catering Services in Ranchi | Student's Mess",
   description:
-    "Explore all 13 meal subscription, corporate lunch, student tiffin, and institutional catering services in Ranchi by Student's Mess.",
+    "Every service from Student's Mess, Ranchi: student tiffin, daily lunch and dinner, veg and non-veg meals, office and corporate lunch, PG and hostel supply, and event catering.",
   keywords:
-    'tiffin service in ranchi, mess in ranchi, corporate lunch ranchi, student tiffin ranchi, bulk catering ranchi',
+    'tiffin service in ranchi, mess in ranchi, corporate lunch ranchi, student tiffin ranchi, bulk catering ranchi, pg food supply ranchi, hostel mess ranchi',
   path: '/services',
 });
-
-function getServiceIcon(iconKey: string): ReactNode {
-  const map: Record<string, ReactNode> = {
-    'fa-briefcase': <Briefcase className="size-5 text-[#C59B27]" />,
-    'fa-building': <Building2 className="size-5 text-[#C59B27]" />,
-    'fa-home': <Home className="size-5 text-[#C59B27]" />,
-    'fa-hotel': <Hotel className="size-5 text-[#C59B27]" />,
-    'fa-graduation-cap': <GraduationCap className="size-5 text-[#C59B27]" />,
-    'fa-leaf': <Leaf className="size-5 text-[#C59B27]" />,
-    'fa-drumstick-bite': <Drumstick className="size-5 text-[#C59B27]" />,
-    'fa-sun': <Sun className="size-5 text-[#C59B27]" />,
-    'fa-moon': <Moon className="size-5 text-[#C59B27]" />,
-    'fa-hard-hat': <HardHat className="size-5 text-[#C59B27]" />,
-    'fa-briefcase-medical': <HeartPulse className="size-5 text-[#C59B27]" />,
-    'fa-industry': <Factory className="size-5 text-[#C59B27]" />,
-    'fa-glass-cheers': <PartyPopper className="size-5 text-[#C59B27]" />,
-    'fa-utensils': <Utensils className="size-5 text-[#C59B27]" />,
-  };
-  return map[iconKey] ?? <Utensils className="size-5 text-[#C59B27]" />;
-}
 
 export default function ServicesIndexPage() {
   return (
     <>
       <PageHero
-        eyebrow="Complete Culinary Services • Ranchi Mess"
-        title="Food & Catering Services in Ranchi"
+        eyebrow="Services"
+        title={
+          <>
+            One kitchen, <em>every kind of meal</em>.
+          </>
+        }
         breadcrumbs={[{ label: 'Services' }]}
-        subtitle="From daily student tiffins and office lunch deliveries to large-scale hostel, hospital, and event catering across Ranchi since 1999."
+        subtitle={`Daily tiffin for one person, or lunch for a whole office. Monthly plans from ${formatInr(LOWEST_PER_MEAL)} a meal, and custom quotes for groups of ${POLICY.deliveryMinGroup} or more.`}
       />
 
-      <Section tone="surface">
+      <Section tone="ivory">
         <SectionHeader
-          eyebrow="Institutional Specializations"
-          title="Tailored Meal Solutions for Every Requirement"
-          subtitle="Select a service below to explore detailed menus, pricing models, and ordering options."
+          align="split"
+          eyebrow="For you"
+          title={
+            <>
+              Meals for <em>one person</em>.
+            </>
+          }
+          subtitle="Monthly plans or single plates, with pickup from our Hindpiri kitchen."
         />
-
-        <div className="grid gap-4 md:grid-cols-2 lg:gap-6 xl:grid-cols-3">
-          {SERVICES_LIST.map((service) => (
-            <Card key={service.slug} as="article" interactive className="group relative flex h-full flex-col p-5 sm:p-6 border border-[#E8E2D8] bg-white shadow-card hover:border-[#C59B27]/70 transition-colors">
-              <div className="flex size-11 items-center justify-center rounded-xl bg-[#EEF7F1] text-[#0F2B18]">
-                {getServiceIcon(service.icon)}
-              </div>
-              <h3 className="font-display text-lg font-bold text-[#0F2B18] mt-4">
-                <Link href={`/services/${service.slug}`} className="after:absolute after:inset-0 hover:text-[#C59B27] transition-colors">
-                  {service.title}
-                </Link>
-              </h3>
-              <p className="text-xs font-bold text-[#C59B27] mt-1">{service.angle}</p>
-              <p className="text-xs text-[#526055] mt-2.5 flex-1 line-clamp-3 leading-relaxed">{service.description}</p>
-              <span className="mt-5 inline-flex items-center gap-1.5 border-t border-[#E8E2D8]/70 pt-3 text-xs font-bold text-[#0F2B18] group-hover:text-[#C59B27] transition-colors">
-                <span>Learn More &amp; Inquire</span>
-                <ArrowRight className="size-3.5 transition-transform duration-200 group-hover:translate-x-1 text-[#C59B27]" />
-              </span>
-            </Card>
+        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {PERSONAL_SERVICES.map((s, i) => (
+            <ServiceLinkCard key={s.slug} service={s} delay={(i % 3) * 60} />
           ))}
-        </div>
+        </ul>
+      </Section>
+
+      <Section tone="paper">
+        <SectionHeader
+          align="split"
+          eyebrow="For groups"
+          title={
+            <>
+              Teams, residents and <em>events</em>.
+            </>
+          }
+          subtitle={`Delivered hot to your address, from ${POLICY.deliveryMinGroup} people upward. Priced on headcount and frequency.`}
+        />
+        <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
+          {GROUP_SERVICES.map((s, i) => (
+            <ServiceLinkCard key={s.slug} service={s} delay={(i % 3) * 60} />
+          ))}
+        </ul>
       </Section>
 
       <CtaBanner
-        tone="dark"
         title={
           <>
-            Need a Customized Catering <span className="text-[#F3CF7A]">Setup?</span>
+            Not sure what fits? <span>Just ask</span>.
           </>
         }
-        subtitle="Contact our central kitchen directly to arrange customized portions, shift timings, or group billing."
-        primaryCta={{
-          href: '/bulk-orders#quote-form',
-          label: 'Request Institutional RFQ',
-        }}
-        secondaryCta={{
-          href: SITE_CONFIG.phoneHref,
-          label: `Call Us (${SITE_CONFIG.phoneDisplay})`,
-        }}
+        subtitle="Tell us how many people and which meals, and we'll suggest a plan and a price."
+        primaryCta={{ href: '/bulk-orders#quote-form', label: 'Get a group quote' }}
+        secondaryCta={{ href: whatsappUrl("Hi Student's Mess, which plan would suit me?"), label: 'Ask on WhatsApp' }}
       />
     </>
   );

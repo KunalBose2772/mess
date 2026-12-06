@@ -1,242 +1,230 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  ChevronRight,
-  CheckCircle2,
-  Info,
-  CreditCard,
-  Truck,
-  Leaf,
-  Drumstick,
-  Star,
-  Heart,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { ButtonLink } from '@/components/ui/Button';
-import { CheckList, type CheckListItem } from '@/components/ui/CheckList';
-import { IconBadge } from '@/components/ui/IconBadge';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { WhatsAppIcon } from '@/components/ui/Icons';
-import { whatsappUrl } from '@/data/site';
-import { trackEvent } from '@/lib/tracking';
+import { NonVegBadgeIcon, VegBadgeIcon } from '@/components/ui/Icons';
+import { EnquiryButton } from '@/components/enquiry/EnquiryButton';
+import { cn } from '@/lib/cn';
+import { LOWEST_THALI, MONTHLY_PRICES, formatInr, perMealPrice } from '@/data/pricing';
 
-interface Plan {
-  id: string;
-  title: string;
-  badge: string;
-  badgeIcon: ReactNode;
-  mainIcon: ReactNode;
-  image: string;
-  originalPrice: string;
-  price: string;
-  descText: string;
-  descHighlight: string;
-  features: ReactNode[];
-  footerText: string;
-  waMessage: string;
-  detailsHref: string;
+type Meals = 1 | 2 | 3;
+
+const MEAL_OPTIONS: Array<{ value: Meals; label: string; hint: string }> = [
+  { value: 1, label: '1 meal', hint: 'Lunch or dinner' },
+  { value: 2, label: '2 meals', hint: 'Lunch + dinner' },
+  { value: 3, label: '3 meals', hint: 'With breakfast' },
+];
+
+const PRICES = MONTHLY_PRICES;
+
+const DETAIL_HREF: Record<'veg' | 'nonveg', Record<Meals, string>> = {
+  veg: {
+    1: '/monthly-meal-plans/single-meal-plan',
+    2: '/monthly-meal-plans/veg-monthly-meal-plan',
+    3: '/monthly-meal-plans/full-board-meal-plan',
+  },
+  nonveg: {
+    1: '/monthly-meal-plans/single-meal-plan',
+    2: '/monthly-meal-plans/non-veg-monthly-meal-plan',
+    3: '/monthly-meal-plans/full-board-meal-plan',
+  },
+};
+
+const PLAN_COPY = {
+  veg: {
+    title: 'Vegetarian',
+    tagline: 'Everyday home food, with a special on every non-veg day.',
+    image: '/images/veg_plan.png',
+    imageAlt: 'Vegetarian thali with dal, paneer, sabzi, rice and roti',
+    features: [
+      'Rice, dal, seasonal sabzi, bhujia and 4 phulkas',
+      'Matar Paneer (Wed), Dal Bhaat Chokha & Veg Biryani (Fri), Shahi Paneer (Sun)',
+      'Salad, curd or raita and house pickle',
+    ],
+  },
+  nonveg: {
+    title: 'Non-vegetarian',
+    tagline: 'Everything in the veg plan, plus four non-veg meals a week.',
+    image: '/images/nonveg_plan.png',
+    imageAlt: 'Chicken curry with rice and roti',
+    features: [
+      'Rohu fish curry (Wed lunch) and egg curry (Fri lunch)',
+      'Hyderabadi chicken biryani (Fri dinner)',
+      'Dehati chicken curry (Sun dinner)',
+    ],
+  },
+} as const;
+
+function PlanCard({ kind, meals, featured }: { kind: 'veg' | 'nonveg'; meals: Meals; featured?: boolean }) {
+  const copy = PLAN_COPY[kind];
+  const price = PRICES[kind][meals];
+  const perMeal = perMealPrice(kind, meals);
+  const mealsText = meals === 1 ? '1 meal a day' : meals === 2 ? 'Lunch + dinner' : 'Breakfast, lunch + dinner';
+  const waMessage = `Hi Student's Mess, I'd like to subscribe to the ${copy.title} plan, ${mealsText} (${formatInr(price)}/month).`;
+
+  return (
+    <article
+      data-reveal
+      className={cn(
+        'group relative flex w-[86%] shrink-0 snap-center flex-col overflow-hidden rounded-[1.5rem] sm:w-[62%] lg:w-auto',
+        featured ? 'on-dark bg-brand-900 text-ivory shadow-lift' : 'on-light border border-line bg-white'
+      )}
+    >
+      <div className="zoom-media relative aspect-[16/9] overflow-hidden lg:aspect-[2/1]">
+        <Image src={copy.image} alt={copy.imageAlt} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
+        <div className="absolute left-5 top-5 flex items-center gap-2 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-brand-900 shadow-sm">
+          {kind === 'veg' ? <VegBadgeIcon size={14} /> : <NonVegBadgeIcon size={14} />}
+          {kind === 'veg' ? 'Pure veg' : 'Veg + non-veg'}
+        </div>
+        {featured && (
+          <div className="absolute right-5 top-5 rounded-full bg-gold-400 px-3 py-1.5 text-xs font-semibold text-brand-950">
+            Most chosen
+          </div>
+        )}
+      </div>
+
+      <div className="flex flex-1 flex-col p-5 sm:p-7">
+        <h3 className="text-h3">{copy.title}</h3>
+        <p className="mt-1 text-[0.9375rem] text-soft">{copy.tagline}</p>
+
+        <div className="mt-5 flex items-end gap-3">
+          <span key={price} className="animate-fade-up font-display text-[2.5rem] leading-none sm:text-[2.75rem] tracking-[-0.03em] text-heading">
+            {formatInr(price)}
+          </span>
+          <span className="pb-1.5 text-sm text-soft">/ month</span>
+        </div>
+        <p className="mt-2 text-sm text-soft">
+          {mealsText} · <span className="font-semibold text-heading">{formatInr(perMeal)} per meal</span>
+        </p>
+
+        <ul className="mt-5 space-y-2 border-t border-hairline pt-5 text-[0.9375rem]">
+          {copy.features.map((f) => (
+            <li key={f} className="flex gap-3">
+              <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-gold-500" />
+              <span>{f}</span>
+            </li>
+          ))}
+          {meals === 3 && (
+            <li className="flex gap-3">
+              <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-gold-500" />
+              <span>Hot breakfast daily: paratha, idli, kachori, poha, dhuska or puri</span>
+            </li>
+          )}
+        </ul>
+
+        <div className="mt-auto flex flex-col gap-2.5 pt-6 sm:flex-row">
+          <EnquiryButton
+            intent="subscribe"
+            title={`${copy.title} · ${mealsText}`}
+            summary={`${formatInr(price)} / month`}
+            waMessage={waMessage}
+            source="Plan card"
+            variant={featured ? 'accent' : 'primary'}
+            size="md"
+            className="shrink-0 sm:flex-1"
+          >
+            Subscribe <ArrowRight className="size-4" />
+          </EnquiryButton>
+          <ButtonLink
+            href={DETAIL_HREF[kind][meals]}
+            variant={featured ? 'outline-light' : 'secondary'}
+            size="md"
+            className="shrink-0 sm:flex-1"
+          >
+            Plan details
+          </ButtonLink>
+        </div>
+      </div>
+    </article>
+  );
 }
 
-const SHARED_FEATURES: CheckListItem[] = [
-  {
-    content: <strong>100% Advance Payment Required</strong>,
-  },
-  {
-    icon: <Info className="size-4 text-[#86630F]" />,
-    content: (
-      <>
-        <strong>Self-Pickup Available</strong> (Single Diner Plan)
-      </>
-    ),
-  },
-  {
-    icon: <Truck className="size-4 text-[#0F2B18]" />,
-    content: (
-      <>
-        <strong>Doorstep Tiffin Delivery</strong>: Groups of 5+ members
-      </>
-    ),
-  },
-];
+export function SubscriptionPlansGrid({ compareLink = true }: { compareLink?: boolean } = {}) {
+  const [meals, setMeals] = useState<Meals>(2);
 
-const PLANS: Plan[] = [
-  {
-    id: 'veg',
-    title: 'Standard Veg Plan',
-    badge: 'Most Popular',
-    badgeIcon: <Star className="size-3.5 fill-[#07170C] text-[#07170C]" />,
-    mainIcon: <Leaf className="size-5 text-emerald-700" />,
-    image: '/images/veg_plan.png',
-    originalPrice: '₹5,000',
-    price: '₹4,200',
-    descText: 'Healthy, rich everyday veg meals with Shahi Paneer, Veg Dum Biryani & seasonal delicacies. Includes both Lunch & Dinner.',
-    descHighlight: 'Just ₹70 per meal!',
-    features: [
-      <>
-        <strong>2 Wholesome Meals Daily</strong> (Lunch &amp; Dinner)
-      </>,
-      <>
-        <strong>Only ₹70 per meal</strong> (Rich Veg Replacements)
-      </>,
-      'Shahi Paneer + Veg Dum Biryani + Matar Paneer + Dal Bhaat Chokha',
-    ],
-    footerText: 'Nutritious & Wholesome. Enhanced Veg Delicacies.',
-    waMessage: "Hi, I'd like to subscribe to the Standard Veg Plan (₹4,200/month for 2 Meals Daily)",
-    detailsHref: '/monthly-meal-plans/veg-monthly-meal-plan',
-  },
-  {
-    id: 'nonveg',
-    title: 'Standard Non-Veg Plan',
-    badge: 'Customer Favorite',
-    badgeIcon: <Heart className="size-3.5 fill-[#07170C] text-[#07170C]" />,
-    mainIcon: <Drumstick className="size-5 text-amber-700" />,
-    image: '/images/nonveg_plan.png',
-    originalPrice: '₹5,400',
-    price: '₹4,500',
-    descText: 'High-protein meals featuring 4 Non-Veg feasts every week (Chicken, Fish & Eggs). Includes both Lunch & Dinner.',
-    descHighlight: 'Just ₹75 per meal!',
-    features: [
-      <>
-        <strong>2 Wholesome Meals Daily</strong> (Lunch &amp; Dinner)
-      </>,
-      <>
-        <strong>Only ₹75 per meal</strong> (4 Non-Veg Feasts Weekly!)
-      </>,
-      'Chicken Curry (Sun) + Biryani (Fri) + Fish (Wed) + Egg (Fri)',
-    ],
-    footerText: 'Fresh Local Cuts. 4 Non-Veg Feasts Weekly.',
-    waMessage:
-      "Hi, I'd like to subscribe to the Standard Non-Veg Plan (₹4,500/month for 2 Meals Daily with 4 Non-Veg meals/week)",
-    detailsHref: '/monthly-meal-plans/non-veg-monthly-meal-plan',
-  },
-];
-
-export function SubscriptionPlansGrid() {
   return (
-    <Section tone="cream" className="border-b border-[#E8E2D8]">
+    <Section tone="paper" id="plans">
       <SectionHeader
-        eyebrow="Monthly Subscriptions"
-        title="Affordable Mess Khana & Daily Lunch Box in Ranchi"
-        subtitle={
+        align="split"
+        eyebrow="Monthly plans"
+        title={
           <>
-            Authentic home-style cooking prepared fresh twice daily. Balanced daily{' '}
-            <strong>mess menu</strong> with seasonal vegetables, dal, hot phulkas, and rice. Dependable{' '}
-            <strong>tiffin services in Ranchi</strong> for students, PGs, and corporate teams.
+            One simple price. <em>Thirty days</em> of home food.
           </>
         }
+        subtitle="Pay once a month, pick up from our Hindpiri kitchen or get doorstep delivery for groups of five or more. Pause up to five days whenever you travel."
       />
 
-      <div className="grid gap-6 xl:grid-cols-2">
-        {PLANS.map((plan) => (
-          <article
-            key={plan.id}
-            className="flex flex-col overflow-hidden rounded-3xl border border-[#E8E2D8] bg-white shadow-sm transition-all hover:shadow-md"
-          >
-            <div className="grid flex-1 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-              <div className="relative min-h-56 md:min-h-full">
-                <Image
-                  src={plan.image}
-                  alt={`${plan.title} thali`}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 30vw"
-                  className="object-cover"
-                />
-                <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-[#C59B27] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#07170C] shadow-md">
-                  {plan.badgeIcon} {plan.badge}
-                </span>
-              </div>
-
-              <div className="flex flex-col p-5 sm:p-6">
-                <div className="flex items-start gap-3.5">
-                  <IconBadge icon={plan.mainIcon} tone="soft" size="md" />
-                  <div>
-                    <h3 className="font-display text-xl font-bold text-[#0F2B18]">{plan.title}</h3>
-                    <p className="mt-1 flex flex-wrap items-baseline gap-x-2">
-                      <s className="text-xs text-[#6A756E]">{plan.originalPrice}</s>
-                      <span className="font-display text-2xl font-bold leading-none text-[#0F2B18]">
-                        {plan.price}
-                      </span>
-                      <span className="text-xs text-[#6A756E]">/month</span>
-                    </p>
-                  </div>
-                </div>
-
-                <p className="mt-3 inline-flex items-center gap-1.5 self-start rounded-full bg-[#FBF4DE] px-3 py-0.5 text-xs font-semibold text-[#86630F]">
-                  <CheckCircle2 className="size-3.5 text-[#C59B27]" /> 2 Meals Daily (Lunch + Dinner)
-                </p>
-
-                <p className="mt-3 text-xs text-[#45514A] leading-relaxed">
-                  {plan.descText} <strong className="text-[#0F2B18]">{plan.descHighlight}</strong>
-                </p>
-
-                <CheckList
-                  size="sm"
-                  className="mb-5 mt-4"
-                  items={[...plan.features.map((content) => ({ content })), ...SHARED_FEATURES]}
-                />
-
-                <div className="mt-auto flex flex-col gap-2 pt-2">
-                  <ButtonLink
-                    href={whatsappUrl(plan.waMessage)}
-                    onClick={() =>
-                      trackEvent({
-                        eventType: 'whatsapp_click',
-                        buttonLocation: 'home_plans_grid',
-                        intentTag: `Subscribe: ${plan.title} (${plan.price})`,
-                      })
-                    }
-                    variant="accent"
-                    block
-                    className="font-bold text-xs sm:text-sm"
-                  >
-                    <WhatsAppIcon className="size-4 mr-2" /> Subscribe via WhatsApp
-                  </ButtonLink>
-                  <ButtonLink
-                    href={plan.detailsHref}
-                    variant="secondary"
-                    block
-                    className="text-xs font-semibold"
-                  >
-                    View Plan Details &amp; Weekly Schedule <ChevronRight className="size-3.5 ml-1" />
-                  </ButtonLink>
-                </div>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-t border-[#E8E2D8] bg-[#FAF7F2] px-5 py-3 text-xs">
-              <span className="flex items-center gap-1.5 font-medium text-[#0F2B18]">
-                <CheckCircle2 className="size-3.5 text-emerald-700" />
-                {plan.footerText}
-              </span>
-              <span className="flex items-center gap-1.5 font-bold uppercase tracking-wider text-[#86630F] text-[0.6875rem]">
-                <CreditCard className="size-3.5" /> 100% Advance Policy
-              </span>
-            </div>
-          </article>
-        ))}
+      {/* Meals-per-day switch */}
+      <div data-reveal className="mb-6 flex justify-center lg:justify-start">
+        <div role="radiogroup" aria-label="Meals per day" className="grid w-full grid-cols-3 rounded-full bg-white p-1 shadow-card ring-1 ring-line sm:inline-flex sm:w-auto sm:p-1.5">
+          {MEAL_OPTIONS.map((opt) => {
+            const active = meals === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setMeals(opt.value)}
+                className={cn(
+                  'relative flex min-h-11 cursor-pointer flex-col items-center justify-center rounded-full px-2 py-2 transition-colors duration-300 sm:px-7 sm:py-2.5',
+                  active ? 'bg-brand-900 text-ivory' : 'text-body hover:text-brand-900'
+                )}
+              >
+                <span className="text-[0.9375rem] font-semibold leading-tight">{opt.label}</span>
+                <span className={cn('hidden whitespace-nowrap text-xs leading-tight sm:block', active ? 'text-ivory/60' : 'text-muted')}>{opt.hint}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#E8E2D8] bg-white p-4 sm:p-5 shadow-xs">
-        <div>
-          <p className="font-display text-base font-bold text-[#0F2B18]">
-            Looking for 1-Meal Daily (₹2,200) or Full Board 3-Meal Subscriptions (₹6,000)?
-          </p>
-          <p className="text-xs text-[#6A756E] mt-0.5">
-            Explore single meal plans, breakfast additions, and corporate group catering options.
-          </p>
-        </div>
+      <div className="no-scrollbar -mx-[var(--gutter)] flex snap-x snap-mandatory gap-3 overflow-x-auto px-[var(--gutter)] pb-1 sm:gap-4 lg:mx-0 lg:grid lg:grid-cols-2 lg:gap-6 lg:overflow-visible lg:px-0 lg:pb-0">
+        <PlanCard kind="veg" meals={meals} />
+        <PlanCard kind="nonveg" meals={meals} featured />
+      </div>
+
+      <div data-reveal className="mt-5 grid gap-4 md:grid-cols-2">
         <Link
-          href="/monthly-meal-plans"
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0F2B18] hover:text-[#C59B27] transition-colors"
+          href="/monthly-meal-plans/corporate-group-meal-plan"
+          className="group flex items-center justify-between gap-6 rounded-[1.25rem] border border-line bg-white px-5 py-4 sm:px-6 transition-shadow duration-500 hover:shadow-lift"
         >
-          <span>Compare All 5 Tier Plans</span>
-          <ArrowRight className="size-3.5" />
+          <div>
+            <p className="font-display text-xl text-brand-900">Offices, PGs &amp; groups of 5+</p>
+            <p className="mt-1 text-sm text-soft">Doorstep delivery, custom timings and one monthly bill.</p>
+          </div>
+          <ArrowUpRight className="size-5 shrink-0 text-gold-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </Link>
+        <Link
+          href="/takeaway"
+          className="group flex items-center justify-between gap-6 rounded-[1.25rem] border border-line bg-white px-5 py-4 sm:px-6 transition-shadow duration-500 hover:shadow-lift"
+        >
+          <div>
+            <p className="font-display text-xl text-brand-900">Just want one meal?</p>
+            <p className="mt-1 text-sm text-soft">Takeaway thalis from {formatInr(LOWEST_THALI)}, no subscription needed.</p>
+          </div>
+          <ArrowUpRight className="size-5 shrink-0 text-gold-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </Link>
       </div>
+
+      <p data-reveal className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-soft lg:justify-start">
+        <span>100% advance payment</span>
+        <span aria-hidden="true" className="hidden size-1 rounded-full bg-sand sm:block" />
+        <span>Pause up to 5 days a month</span>
+        <span aria-hidden="true" className="hidden size-1 rounded-full bg-sand sm:block" />
+        <span>Self-pickup in Hindpiri · delivery for groups of 5+</span>
+        {compareLink && (
+          <Link href="/monthly-meal-plans" className="inline-flex min-h-11 items-center gap-1 font-semibold text-brand-900 hover:text-gold-700">
+            Compare all plans <ArrowRight className="size-3.5" />
+          </Link>
+        )}
+      </p>
     </Section>
   );
 }

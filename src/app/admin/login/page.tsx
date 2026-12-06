@@ -50,15 +50,15 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#07170C] flex items-center justify-center p-4 relative overflow-hidden">
+    <div className="min-h-screen bg-brand-950 flex items-center justify-center p-4 relative overflow-hidden">
       {/* Subtle atmospheric glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#C59B27]/15 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gold-500/15 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative w-full max-w-md">
         {/* Brand identity pill */}
         <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[#C59B27]/30 bg-[#0F2B18] backdrop-blur-md mb-4 shadow-sm">
-            <Utensils className="size-3.5 text-[#F3CF7A]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold-500/30 bg-brand-900 backdrop-blur-md mb-4 shadow-sm">
+            <Utensils className="size-3.5 text-gold-300" />
             <span className="text-xs uppercase tracking-widest font-bold text-white">
               Student&apos;s Mess Ranchi
             </span>
@@ -72,9 +72,9 @@ export default function AdminLoginPage() {
         </div>
 
         {/* Card */}
-        <div className="bg-[#0F2B18] border border-[#C59B27]/30 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
+        <div className="bg-brand-900 border border-gold-500/30 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-xl">
           <div className="flex items-center gap-3 mb-6 pb-5 border-b border-white/10">
-            <span className="flex size-10 items-center justify-center rounded-xl bg-white/10 border border-[#C59B27]/30 text-[#F3CF7A]">
+            <span className="flex size-10 items-center justify-center rounded-xl bg-white/10 border border-gold-500/30 text-gold-300">
               <ShieldCheck className="size-5" />
             </span>
             <div>
@@ -94,7 +94,7 @@ export default function AdminLoginPage() {
             <div>
               <label
                 htmlFor="username"
-                className="block text-xs font-bold uppercase tracking-wider text-[#F3CF7A] mb-1.5"
+                className="block text-xs font-bold uppercase tracking-wider text-gold-300 mb-1.5"
               >
                 Username
               </label>
@@ -109,7 +109,7 @@ export default function AdminLoginPage() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="admin"
-                  className="w-full rounded-xl border border-white/20 bg-[#07170C]/80 pl-10 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:border-[#C59B27] focus:outline-none focus:ring-1 focus:ring-[#C59B27] transition-colors"
+                  className="w-full rounded-xl border border-white/20 bg-brand-950/80 pl-10 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500 transition-colors"
                 />
               </div>
             </div>
@@ -117,7 +117,7 @@ export default function AdminLoginPage() {
             <div>
               <label
                 htmlFor="password"
-                className="block text-xs font-bold uppercase tracking-wider text-[#F3CF7A] mb-1.5"
+                className="block text-xs font-bold uppercase tracking-wider text-gold-300 mb-1.5"
               >
                 Password
               </label>
@@ -132,7 +132,7 @@ export default function AdminLoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••••••"
-                  className="w-full rounded-xl border border-white/20 bg-[#07170C]/80 pl-10 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:border-[#C59B27] focus:outline-none focus:ring-1 focus:ring-[#C59B27] transition-colors"
+                  className="w-full rounded-xl border border-white/20 bg-brand-950/80 pl-10 pr-4 py-2.5 text-sm text-white placeholder-white/40 focus:border-gold-500 focus:outline-none focus:ring-1 focus:ring-gold-500 transition-colors"
                 />
               </div>
             </div>
@@ -140,17 +140,17 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#C59B27] hover:bg-[#D4AF37] px-5 py-3 text-sm font-bold text-[#07170C] shadow-sm transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer"
+              className="w-full mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 hover:bg-gold-400 px-5 py-3 text-sm font-bold text-brand-950 shadow-sm transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer"
             >
               {loading ? (
                 <>
-                  <Loader2 className="size-4 animate-spin text-[#07170C]" />
+                  <Loader2 className="size-4 animate-spin text-brand-950" />
                   <span>Verifying Credentials...</span>
                 </>
               ) : (
                 <>
                   <span>Sign In to CRM Portal</span>
-                  <ArrowRight className="size-4 text-[#07170C]" />
+                  <ArrowRight className="size-4 text-brand-950" />
                 </>
               )}
             </button>

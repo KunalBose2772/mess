@@ -67,7 +67,7 @@ interface RecentEvent {
 
 const STATUS_OPTIONS: Array<{ value: Lead['status']; label: string; color: string }> = [
   { value: 'new', label: 'New Lead', color: 'bg-amber-500/10 text-amber-400 border-amber-500/30' },
-  { value: 'contacted', label: 'Contacted', color: 'bg-[#C59B27]/15 text-[#F3CF7A] border-[#C59B27]/40' },
+  { value: 'contacted', label: 'Contacted', color: 'bg-gold-500/15 text-gold-300 border-gold-500/40' },
   { value: 'menu_sent', label: 'Menu Sent', color: 'bg-purple-500/10 text-purple-400 border-purple-500/30' },
   { value: 'trial_active', label: 'Trial Active', color: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30' },
   { value: 'subscribed', label: 'Subscribed', color: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30' },
@@ -201,12 +201,12 @@ export default function AdminDashboardPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#07170C] text-white antialiased">
+    <div className="min-h-screen bg-brand-950 text-white antialiased">
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-30 border-b border-[#C59B27]/30 bg-[#0F2B18]/95 backdrop-blur-md px-4 sm:px-8 py-3.5">
+      <header className="sticky top-0 z-30 border-b border-gold-500/30 bg-brand-900/95 backdrop-blur-md px-4 sm:px-8 py-3.5">
         <div className="mx-auto flex max-w-7xl items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="flex size-9 items-center justify-center rounded-xl bg-[#C59B27] text-[#07170C] font-bold shadow-xs">
+            <div className="flex size-9 items-center justify-center rounded-xl bg-gold-500 text-brand-950 font-bold shadow-xs">
               <Utensils className="size-4" />
             </div>
             <div>
@@ -214,8 +214,8 @@ export default function AdminDashboardPage() {
                 <span className="font-display font-bold text-white text-base tracking-tight">
                   Student&apos;s Mess Ranchi
                 </span>
-                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#C59B27]/20 text-[#F3CF7A] border border-[#C59B27]/40 text-[10px] font-semibold uppercase tracking-wider">
-                  <span className="size-1.5 rounded-full bg-[#F3CF7A] animate-pulse" />
+                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-300 border border-gold-500/40 text-[10px] font-semibold uppercase tracking-wider">
+                  <span className="size-1.5 rounded-full bg-gold-300 animate-pulse" />
                   Live CRM
                 </span>
               </div>
@@ -233,7 +233,7 @@ export default function AdminDashboardPage() {
               className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3 py-2 text-xs font-semibold text-white hover:bg-white/20 transition-colors cursor-pointer"
               title="Refresh Data"
             >
-              <RefreshCw className={`size-3.5 ${loading ? 'animate-spin text-[#F3CF7A]' : ''}`} />
+              <RefreshCw className={`size-3.5 ${loading ? 'animate-spin text-gold-300' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
             </button>
 
@@ -241,7 +241,7 @@ export default function AdminDashboardPage() {
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#C59B27]/40 bg-[#C59B27]/20 px-3 py-2 text-xs font-semibold text-[#F3CF7A] hover:bg-[#C59B27]/30 transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-gold-500/40 bg-gold-500/20 px-3 py-2 text-xs font-semibold text-gold-300 hover:bg-gold-500/30 transition-colors"
             >
               <span className="hidden sm:inline">Public Website</span>
               <ExternalLink className="size-3" />
@@ -265,12 +265,12 @@ export default function AdminDashboardPage() {
         {/* KPI Telemetry Row */}
         <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Card 1: WhatsApp Clicks */}
-          <div className="rounded-2xl border border-[#C59B27]/30 bg-[#0F2B18] p-5 shadow-sm">
+          <div className="rounded-2xl border border-gold-500/30 bg-brand-900 p-5 shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs uppercase tracking-wider font-bold text-[#F3CF7A]">
+              <span className="text-xs uppercase tracking-wider font-bold text-gold-300">
                 WhatsApp Orders
               </span>
-              <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-[#F3CF7A] text-sm">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-gold-300 text-sm">
                 <MessageCircle className="size-4" />
               </span>
             </div>
@@ -283,12 +283,12 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Card 2: Phone Calls */}
-          <div className="rounded-2xl border border-[#C59B27]/30 bg-[#0F2B18] p-5 shadow-sm">
+          <div className="rounded-2xl border border-gold-500/30 bg-brand-900 p-5 shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs uppercase tracking-wider font-bold text-[#F3CF7A]">
+              <span className="text-xs uppercase tracking-wider font-bold text-gold-300">
                 Direct Phone Calls
               </span>
-              <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-[#F3CF7A] text-sm">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-gold-300 text-sm">
                 <Phone className="size-4" />
               </span>
             </div>
@@ -301,12 +301,12 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Card 3: Form Submissions */}
-          <div className="rounded-2xl border border-[#C59B27]/30 bg-[#0F2B18] p-5 shadow-sm">
+          <div className="rounded-2xl border border-gold-500/30 bg-brand-900 p-5 shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs uppercase tracking-wider font-bold text-[#F3CF7A]">
+              <span className="text-xs uppercase tracking-wider font-bold text-gold-300">
                 Callback &amp; RFQ Forms
               </span>
-              <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-[#F3CF7A] text-sm">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-gold-300 text-sm">
                 <FileText className="size-4" />
               </span>
             </div>
@@ -319,12 +319,12 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Card 4: Leads Total */}
-          <div className="rounded-2xl border border-[#C59B27]/30 bg-[#0F2B18] p-5 shadow-sm">
+          <div className="rounded-2xl border border-gold-500/30 bg-brand-900 p-5 shadow-sm">
             <div className="flex items-center justify-between mb-3">
-              <span className="text-xs uppercase tracking-wider font-bold text-[#F3CF7A]">
+              <span className="text-xs uppercase tracking-wider font-bold text-gold-300">
                 Total Pipeline Leads
               </span>
-              <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-[#F3CF7A] text-sm">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-white/10 text-gold-300 text-sm">
                 <Users className="size-4" />
               </span>
             </div>
@@ -332,11 +332,11 @@ export default function AdminDashboardPage() {
               {stats ? stats.total : '—'}
             </div>
             <div className="flex items-center gap-2 mt-1">
-              <span className="text-[11px] text-[#A3D9B8] font-bold">
+              <span className="text-[11px] text-brand-200 font-bold">
                 {stats?.subscribed || 0} Subscribed
               </span>
               <span className="text-[11px] text-white/40">•</span>
-              <span className="text-[11px] text-[#F3CF7A] font-bold">
+              <span className="text-[11px] text-gold-300 font-bold">
                 {stats?.new || 0} New
               </span>
             </div>
@@ -344,12 +344,12 @@ export default function AdminDashboardPage() {
         </section>
 
         {/* Lead Pipeline & Management */}
-        <section className="rounded-2xl border border-[#C59B27]/30 bg-[#0F2B18] p-5 sm:p-7 shadow-xl space-y-6">
+        <section className="rounded-2xl border border-gold-500/30 bg-brand-900 p-5 sm:p-7 shadow-xl space-y-6">
           {/* Header + Tabs + Search */}
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between border-b border-white/10 pb-5">
             <div>
               <h2 className="text-lg sm:text-xl font-display font-bold text-white flex items-center gap-2.5">
-                <Layers className="size-5 text-[#F3CF7A]" />
+                <Layers className="size-5 text-gold-300" />
                 <span>Customer Inquiry Pipeline</span>
               </h2>
               <p className="text-xs text-white/70 mt-0.5">
@@ -367,7 +367,7 @@ export default function AdminDashboardPage() {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search name, phone, plan..."
-                className="w-full rounded-xl border border-white/20 bg-[#07170C]/80 pl-9 pr-3 py-2 text-xs text-white placeholder-white/40 focus:border-[#C59B27] focus:outline-none"
+                className="w-full rounded-xl border border-white/20 bg-brand-950/80 pl-9 pr-3 py-2 text-xs text-white placeholder-white/40 focus:border-gold-500 focus:outline-none"
               />
             </div>
           </div>
@@ -391,7 +391,7 @@ export default function AdminDashboardPage() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`rounded-xl px-3 py-1.5 text-xs font-bold transition-all cursor-pointer ${
                     active
-                      ? 'bg-[#C59B27] text-[#07170C] shadow-xs'
+                      ? 'bg-gold-500 text-brand-950 shadow-xs'
                       : 'bg-white/10 text-white hover:bg-white/20'
                   }`}
                 >
@@ -404,7 +404,7 @@ export default function AdminDashboardPage() {
           {/* Leads Table / Grid */}
           {loading ? (
             <div className="py-16 text-center text-white/70">
-              <Loader2 className="size-7 animate-spin text-[#F3CF7A] mx-auto mb-2" />
+              <Loader2 className="size-7 animate-spin text-gold-300 mx-auto mb-2" />
               <p className="text-xs">Loading live pipeline inquiries...</p>
             </div>
           ) : filteredLeads.length === 0 ? (
@@ -428,7 +428,7 @@ export default function AdminDashboardPage() {
                 return (
                   <div
                     key={lead.id}
-                    className="rounded-2xl border border-white/10 bg-[#07170C]/80 p-4 sm:p-5 transition-all hover:border-[#C59B27]/50"
+                    className="rounded-2xl border border-white/10 bg-brand-950/80 p-4 sm:p-5 transition-all hover:border-gold-500/50"
                   >
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                       {/* Left: Customer Info */}
@@ -445,7 +445,7 @@ export default function AdminDashboardPage() {
                                 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                                 : lead.channel === 'call' || lead.channel === 'phone_call'
                                 ? 'bg-amber-500/10 text-amber-400 border-amber-500/30'
-                                : 'bg-[#C59B27]/20 text-[#F3CF7A] border-[#C59B27]/40'
+                                : 'bg-gold-500/20 text-gold-300 border-gold-500/40'
                             }`}
                           >
                             {lead.channel === 'whatsapp' || lead.channel === 'whatsapp_click' ? (
@@ -473,30 +473,30 @@ export default function AdminDashboardPage() {
                           {lead.phone && (
                             <a
                               href={`tel:${lead.phone}`}
-                              className="hover:text-[#F3CF7A] font-mono flex items-center gap-1 font-bold"
+                              className="hover:text-gold-300 font-mono flex items-center gap-1 font-bold"
                             >
-                              <Phone className="size-3 text-[#F3CF7A]" />
+                              <Phone className="size-3 text-gold-300" />
                               {lead.phone}
                             </a>
                           )}
                           {lead.email && (
                             <a
                               href={`mailto:${lead.email}`}
-                              className="hover:text-[#F3CF7A] flex items-center gap-1"
+                              className="hover:text-gold-300 flex items-center gap-1"
                             >
-                              <Mail className="size-3 text-[#F3CF7A]" />
+                              <Mail className="size-3 text-gold-300" />
                               {lead.email}
                             </a>
                           )}
                           {lead.organization && (
                             <span className="flex items-center gap-1 text-white/70">
-                              <Building2 className="size-3 text-[#F3CF7A]" />
+                              <Building2 className="size-3 text-gold-300" />
                               {lead.organization}
                             </span>
                           )}
                           {lead.area && (
                             <span className="flex items-center gap-1 text-white/70">
-                              <MapPin className="size-3 text-[#F3CF7A]" />
+                              <MapPin className="size-3 text-gold-300" />
                               {lead.area}
                             </span>
                           )}
@@ -506,7 +506,7 @@ export default function AdminDashboardPage() {
                         {lead.plan_interest && (
                           <p className="text-xs text-white/80">
                             <span className="text-white/60">Requirement: </span>
-                            <span className="font-bold text-[#F3CF7A]">{lead.plan_interest}</span>
+                            <span className="font-bold text-gold-300">{lead.plan_interest}</span>
                           </p>
                         )}
 
@@ -517,7 +517,7 @@ export default function AdminDashboardPage() {
                               value={noteDraft}
                               onChange={(e) => setNoteDraft(e.target.value)}
                               placeholder="Write internal notes (e.g. Hosteler at Lalpur, requested Jain food, called twice)..."
-                              className="w-full rounded-xl border border-white/20 bg-[#07170C]/90 p-2.5 text-xs text-white placeholder-white/40 focus:border-[#C59B27] focus:outline-none"
+                              className="w-full rounded-xl border border-white/20 bg-brand-950/90 p-2.5 text-xs text-white placeholder-white/40 focus:border-gold-500 focus:outline-none"
                               rows={2}
                             />
                             <div className="flex items-center gap-2">
@@ -525,7 +525,7 @@ export default function AdminDashboardPage() {
                                 type="button"
                                 onClick={() => handleSaveNotes(lead.id)}
                                 disabled={isUpdating}
-                                className="rounded-lg bg-[#C59B27] px-3 py-1 text-xs font-bold text-[#07170C] hover:bg-[#D4AF37] cursor-pointer"
+                                className="rounded-lg bg-gold-500 px-3 py-1 text-xs font-bold text-brand-950 hover:bg-gold-400 cursor-pointer"
                               >
                                 Save Note
                               </button>
@@ -551,7 +551,7 @@ export default function AdminDashboardPage() {
                                 setEditingNotesId(lead.id);
                                 setNoteDraft(lead.notes || '');
                               }}
-                              className="text-[11px] text-[#F3CF7A] hover:text-[#C59B27] underline underline-offset-2 cursor-pointer"
+                              className="text-[11px] text-gold-300 hover:text-gold-500 underline underline-offset-2 cursor-pointer"
                             >
                               {lead.notes ? 'Edit Note' : '+ Add Internal Note'}
                             </button>
@@ -566,10 +566,10 @@ export default function AdminDashboardPage() {
                           value={lead.status}
                           disabled={isUpdating}
                           onChange={(e) => handleStatusChange(lead.id, e.target.value)}
-                          className="rounded-xl border border-white/20 bg-[#07170C] px-3 py-2 text-xs font-bold text-white focus:border-[#C59B27] focus:outline-none cursor-pointer"
+                          className="rounded-xl border border-white/20 bg-brand-950 px-3 py-2 text-xs font-bold text-white focus:border-gold-500 focus:outline-none cursor-pointer"
                         >
                           {STATUS_OPTIONS.map((opt) => (
-                            <option key={opt.value} value={opt.value} className="bg-[#07170C] text-white">
+                            <option key={opt.value} value={opt.value} className="bg-brand-950 text-white">
                               {opt.label}
                             </option>
                           ))}
@@ -611,9 +611,9 @@ export default function AdminDashboardPage() {
         {/* Analytics Breakdown & Attribution */}
         <section className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Top Converting Landing Pages */}
-          <div className="rounded-2xl border border-[#C59B27]/30 bg-[#0F2B18] p-5 sm:p-6 shadow-xl">
+          <div className="rounded-2xl border border-gold-500/30 bg-brand-900 p-5 sm:p-6 shadow-xl">
             <h3 className="text-base font-display font-bold text-white flex items-center gap-2 mb-4">
-              <TrendingUp className="size-4 text-[#F3CF7A]" />
+              <TrendingUp className="size-4 text-gold-300" />
               <span>Top Conversion Pages</span>
             </h3>
             <div className="space-y-2.5">
@@ -621,12 +621,12 @@ export default function AdminDashboardPage() {
                 eventStats.byPage.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between rounded-xl bg-[#07170C]/80 px-3.5 py-2.5 text-xs border border-white/10"
+                    className="flex items-center justify-between rounded-xl bg-brand-950/80 px-3.5 py-2.5 text-xs border border-white/10"
                   >
                     <span className="font-mono text-white/80 truncate max-w-[280px]">
                       {item.source_page || '/'}
                     </span>
-                    <span className="font-bold text-[#F3CF7A] bg-white/10 border border-[#C59B27]/30 px-2 py-0.5 rounded-md">
+                    <span className="font-bold text-gold-300 bg-white/10 border border-gold-500/30 px-2 py-0.5 rounded-md">
                       {item.count} conversions
                     </span>
                   </div>
@@ -640,9 +640,9 @@ export default function AdminDashboardPage() {
           </div>
 
           {/* Live Recent Events Stream */}
-          <div className="rounded-2xl border border-[#C59B27]/30 bg-[#0F2B18] p-5 sm:p-6 shadow-xl">
+          <div className="rounded-2xl border border-gold-500/30 bg-brand-900 p-5 sm:p-6 shadow-xl">
             <h3 className="text-base font-display font-bold text-white flex items-center gap-2 mb-4">
-              <Calendar className="size-4 text-[#F3CF7A]" />
+              <Calendar className="size-4 text-gold-300" />
               <span>Live Telemetry Stream</span>
             </h3>
             <div className="space-y-2 max-h-[280px] overflow-y-auto pr-1">
@@ -650,7 +650,7 @@ export default function AdminDashboardPage() {
                 recentEvents.slice(0, 10).map((ev) => (
                   <div
                     key={ev.id}
-                    className="flex items-center justify-between rounded-xl border border-white/10 bg-[#07170C]/80 px-3 py-2 text-xs"
+                    className="flex items-center justify-between rounded-xl border border-white/10 bg-brand-950/80 px-3 py-2 text-xs"
                   >
                     <div className="flex items-center gap-2 truncate">
                       <span
@@ -658,7 +658,7 @@ export default function AdminDashboardPage() {
                           ev.event_type === 'whatsapp_click'
                             ? 'bg-[#128C4B]'
                             : ev.event_type === 'phone_call'
-                            ? 'bg-[#C59B27]'
+                            ? 'bg-gold-500'
                             : 'bg-purple-400'
                         }`}
                       />

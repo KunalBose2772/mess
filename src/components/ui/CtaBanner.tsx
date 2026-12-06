@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import { ButtonLink } from './Button';
 import { Section, type SectionTone } from './Section';
 
@@ -14,34 +15,42 @@ interface CtaBannerProps {
   secondaryCta?: CtaConfig;
   /** Background of the section the banner card sits in. */
   tone?: Exclude<SectionTone, 'brand'>;
+  image?: string;
 }
 
-/** Closing call-to-action card used at the bottom of most pages. */
+/** Closing call-to-action: a photographic dark panel. Used at the bottom of most pages. */
 export function CtaBanner({
   title,
   subtitle,
   primaryCta,
   secondaryCta,
-  tone = 'white',
+  tone = 'ivory',
+  image = '/images/hero.png',
 }: CtaBannerProps) {
   return (
-    <Section tone={tone}>
-      <div className="on-dark relative isolate overflow-hidden rounded-3xl bg-[#0F2B18] border border-[#C59B27]/30 px-6 py-10 text-center sm:px-12 sm:py-14 lg:py-16 shadow-xl">
+    <Section tone={tone} compact>
+      <div
+        data-reveal
+        className="on-dark grain relative isolate overflow-hidden rounded-[1.5rem] bg-brand-950 px-5 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-16"
+      >
+        <Image src={image} alt="" fill sizes="100vw" className="-z-20 object-cover opacity-45" />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_70%_50%_at_50%_0%,rgba(197,155,39,0.22),transparent_70%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(100deg,rgb(8_26_16/0.96)_0%,rgb(8_26_16/0.82)_45%,rgb(8_26_16/0.35)_100%)]"
         />
-        <h2 className="text-h2 mx-auto max-w-3xl font-display font-bold tracking-tight text-white [&_.text-accent]:text-[#F3CF7A]">{title}</h2>
-        <p className="text-lead text-white/85 mx-auto mt-3 sm:mt-4 max-w-2xl leading-relaxed">{subtitle}</p>
-        <div className="mt-6 sm:mt-8 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
-          <ButtonLink href={primaryCta.href} variant="accent" size="lg" className="w-full sm:w-auto font-bold">
-            {primaryCta.label}
-          </ButtonLink>
-          {secondaryCta && (
-            <ButtonLink href={secondaryCta.href} variant="outline-light" size="lg" className="w-full sm:w-auto">
-              {secondaryCta.label}
+        <div className="relative max-w-2xl">
+          <h2 className="text-h2 text-ivory [&_.text-accent]:text-gold-300 [&_span]:text-gold-300">{title}</h2>
+          <p className="text-lead mt-3 text-ivory/70">{subtitle}</p>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <ButtonLink href={primaryCta.href} variant="accent" size="lg" className="w-full sm:w-auto">
+              {primaryCta.label}
             </ButtonLink>
-          )}
+            {secondaryCta && (
+              <ButtonLink href={secondaryCta.href} variant="outline-light" size="lg" className="w-full sm:w-auto">
+                {secondaryCta.label}
+              </ButtonLink>
+            )}
+          </div>
         </div>
       </div>
     </Section>

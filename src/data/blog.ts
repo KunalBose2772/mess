@@ -14,7 +14,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Living away from home for IAS coaching or university studies? Skip skipped breakfasts, digestion issues, and expensive delivery bills. Here are five signs that it is time to subscribe to home-style daily tiffin plans.',
     content: `<p>Living away from family is a major transition, especially when it comes to managing your daily nutrition. In Ranchi, thousands of student residents and young professionals face the dilemma of daily cooking or eating oily restaurant food. If you are experiencing any of the following signs, it is time to transition to a structured monthly tiffin plan.</p>
       <h2>1. You Are Constantly Skipping Breakfast or Dinner</h2>
-      <p>Due to heavy schedules at coaching classes in Lalpur or late-night study sessions, cooking meals takes a back seat. Skipping meals triggers physical fatigue and decreases focus. A monthly plan guarantees hot food is ready at your door exactly when you need it.</p>
+      <p>Due to heavy schedules at coaching classes in Lalpur or late-night study sessions, cooking meals takes a back seat. Skipping meals triggers physical fatigue and decreases focus. A monthly plan means a hot meal is ready for you at every meal time.</p>
       <h2>2. Your Budget is Melting Away on Food Delivery Apps</h2>
       <p>Ordering meals via quick commerce or food aggregators daily leads to significant monthly bills. A dedicated monthly meal subscription provides a cost-effective alternative at a fraction of the cost.</p>
       <h2>3. You Are Facing Regular Digestion Issues</h2>
@@ -52,11 +52,11 @@ export const BLOG_POSTS: BlogPost[] = [
       'How we scale production to feed corporate teams hygienically, safely, and on time every day.',
     content: `<p>Managing lunch for an office team of 10 to 100+ employees in Ranchi often becomes an administrative headache. When employees order individually, delivery riders trickle in at different times, work gets disrupted, and staff nutrition is inconsistent. Here is how organized bulk meal catering streamlines the entire process.</p>
       <h2>1. Synchronized Delivery Before the Lunch Hour</h2>
-      <p>Corporate meal deliveries operate on strict schedules. Hot meals are packed in temperature-controlled insulated carriers and delivered directly to your company reception or pantry 15 minutes before the scheduled lunch break.</p>
+      <p>Corporate meal deliveries operate on strict schedules. Hot meals are packed in sealed containers and delivered to your reception or pantry before the lunch break.</p>
       <h2>2. Leak-Proof, Hygienically Compartmentalized Packaging</h2>
       <p>Each employee receives a tamper-evident, compartmentalized food tray. Dal, dry sabzi, gravies, rotis, and rice remain separated, keeping meals appetizing, mess-free, and effortless to distribute.</p>
       <h2>3. Transparent HR Invoicing &amp; Flexible Staff Counts</h2>
-      <p>Corporate accounts benefit from itemized monthly invoicing, GST compliance, and attendance-based scaling. If team headcount changes, a simple 24-hour notification adjusts the daily meal count.</p>`,
+      <p>Corporate accounts get one monthly bill and a count that follows attendance. If headcount changes, 12 hours' notice adjusts the daily meal count.</p>`,
   },
   {
     slug: 'what-makes-a-meal-healthy-home-cooking-perspective',
@@ -83,3 +83,15 @@ export function getBlogPostBySlug(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);
 }
 
+
+/** Cover image for each post (falls back to the thali photo). */
+const BLOG_COVERS: Record<string, string> = {
+  '5-signs-you-need-a-monthly-tiffin-plan-in-ranchi': '/images/thali_top.png',
+  'home-style-food-vs-restaurant-food-ranchi': '/images/veg_plan.png',
+  'how-bulk-meal-catering-works-for-offices-in-ranchi': '/images/gallery_boxes.png',
+  'what-makes-a-meal-healthy-home-cooking-perspective': '/images/gallery_prep.png',
+};
+
+export function blogCover(slug: string) {
+  return BLOG_COVERS[slug] ?? '/images/thali_top.png';
+}

@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/Button';
 import { Field, FieldRow, FormError, Honeypot } from '@/components/ui/Field';
+import { normalizeIndianMobile, PHONE_ERROR } from '@/lib/phone';
 
 export function BulkQuoteForm() {
   const router = useRouter();
@@ -23,11 +24,16 @@ export function BulkQuoteForm() {
     }
 
     const name = String(data.get('name') ?? '').trim();
-    const phone = String(data.get('phone') ?? '').trim();
+    const phone = normalizeIndianMobile(String(data.get('phone') ?? ''));
     const location = String(data.get('location') ?? '').trim();
 
-    if (!name || !phone || !location) {
-      setError('Please fill in all mandatory fields (Name, Phone, Location).');
+    if (!phone) {
+      setError(PHONE_ERROR);
+      document.getElementById('quote_phone')?.focus();
+      return;
+    }
+    if (!name || !location) {
+      setError('Please fill in your name and delivery area.');
       return;
     }
 
@@ -63,12 +69,12 @@ export function BulkQuoteForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-3.5">
       <FormError message={error} />
       <Honeypot />
 
       <FieldRow>
-        <Field label="Your Name" htmlFor="quote_name" required>
+        <Field label="Your name" htmlFor="quote_name" required>
           <input
             type="text"
             id="quote_name"
@@ -79,7 +85,7 @@ export function BulkQuoteForm() {
             className="field-control"
           />
         </Field>
-        <Field label="Organization / Company Name" htmlFor="quote_org">
+        <Field label="Organisation" optional htmlFor="quote_org">
           <input
             type="text"
             id="quote_org"
@@ -92,19 +98,19 @@ export function BulkQuoteForm() {
       </FieldRow>
 
       <FieldRow>
-        <Field label="Phone Number" htmlFor="quote_phone" required>
+        <Field label="Mobile number" htmlFor="quote_phone" required>
           <input
             type="tel"
             id="quote_phone"
             name="phone"
             required
-            autoComplete="tel"
-            inputMode="tel"
-            placeholder="99341 23456"
+            autoComplete="tel-national"
+            inputMode="numeric"
+            placeholder="98765 43210"
             className="field-control"
           />
         </Field>
-        <Field label="Email Address" htmlFor="quote_email">
+        <Field label="Email" optional htmlFor="quote_email">
           <input
             type="email"
             id="quote_email"
@@ -117,7 +123,7 @@ export function BulkQuoteForm() {
       </FieldRow>
 
       <FieldRow>
-        <Field label="Delivery Frequency" htmlFor="quote_type" required>
+        <Field label="Type of order" htmlFor="quote_type" required>
           <select id="quote_type" name="type" required className="field-control">
             <option value="Daily Subscription">Daily Meal Plan (Contract)</option>
             <option value="Weekly Plan">Weekly Meal Program</option>
@@ -125,7 +131,7 @@ export function BulkQuoteForm() {
             <option value="Trial Requested">3-Day Trial Session</option>
           </select>
         </Field>
-        <Field label="Approx. Meals Count per Delivery" htmlFor="quote_meals" required>
+        <Field label="Meals per delivery (approx.)" htmlFor="quote_meals" required>
           <input
             type="number"
             id="quote_meals"
@@ -140,14 +146,14 @@ export function BulkQuoteForm() {
       </FieldRow>
 
       <FieldRow>
-        <Field label="Dietary Preference" htmlFor="quote_diet" required>
+        <Field label="Food preference" htmlFor="quote_diet" required>
           <select id="quote_diet" name="diet" required className="field-control">
             <option value="Vegetarian Only">100% Vegetarian</option>
             <option value="Non-Vegetarian Only">Non-Vegetarian Only</option>
             <option value="Both (Veg & Non-Veg Mixed)">Both Veg &amp; Non-Veg (Mixed counts)</option>
           </select>
         </Field>
-        <Field label="Delivery Location (Area in Ranchi)" htmlFor="quote_location" required>
+        <Field label="Delivery area in Ranchi" htmlFor="quote_location" required>
           <input
             type="text"
             id="quote_location"
@@ -160,20 +166,20 @@ export function BulkQuoteForm() {
       </FieldRow>
 
       <Field
-        label="Detailed Requirements (Menu preferences, delivery hours, etc.)"
+        label="Anything else" optional
         htmlFor="quote_message"
       >
         <textarea
           id="quote_message"
           name="message"
-          rows={4}
-          placeholder="Enter details..."
+          rows={3}
+          placeholder="Menu preferences, delivery times, start date…"
           className="field-control"
         />
       </Field>
 
-      <Button type="submit" disabled={submitting} variant="accent" size="lg" block>
-        {submitting ? 'Submitting...' : 'Submit Quote Request'}
+      <Button type="submit" disabled={submitting} variant="accent" size="md" block className="!mt-5">
+        {submitting ? 'Sending…' : 'Get my quote'}
       </Button>
     </form>
   );
