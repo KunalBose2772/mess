@@ -308,11 +308,11 @@ export function MenuInteractiveView() {
                 onClick={() => setVegOnly((x) => !x)}
                 className="inline-flex min-h-11 cursor-pointer items-center gap-2.5 text-sm font-medium text-body"
               >
-                <span className={cn('relative h-6 w-11 rounded-full transition-colors', vegOnly ? 'bg-veg' : 'bg-sand')}>
+                <span className={cn('relative h-6 w-11 shrink-0 rounded-full transition-colors', vegOnly ? 'bg-veg' : 'bg-sand')}>
                   <span
                     className={cn(
-                      'absolute top-0.5 size-5 rounded-full bg-white shadow transition-transform',
-                      vegOnly ? 'translate-x-[1.375rem]' : 'translate-x-0.5'
+                      'absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow-sm ring-1 ring-black/5 transition-transform',
+                      vegOnly ? 'translate-x-5' : 'translate-x-0'
                     )}
                   />
                 </span>

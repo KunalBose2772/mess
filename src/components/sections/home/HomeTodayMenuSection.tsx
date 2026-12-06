@@ -132,14 +132,14 @@ export function HomeTodayMenuSection() {
         >
           <span
             className={cn(
-              'relative h-6 w-11 rounded-full transition-colors duration-300',
+              'relative h-6 w-11 shrink-0 rounded-full transition-colors duration-300',
               vegOnly ? 'bg-veg' : 'bg-sand'
             )}
           >
             <span
               className={cn(
-                'absolute top-0.5 size-5 rounded-full bg-white shadow transition-transform duration-300',
-                vegOnly ? 'translate-x-[1.375rem]' : 'translate-x-0.5'
+                'absolute left-0.5 top-0.5 size-5 rounded-full bg-white shadow-sm ring-1 ring-black/5 transition-transform duration-300',
+                vegOnly ? 'translate-x-5' : 'translate-x-0'
               )}
             />
           </span>
