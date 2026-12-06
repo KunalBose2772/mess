@@ -24,6 +24,8 @@ export const SITE_CONFIG = {
   defaultKeywords:
     'tiffin services near me, mess menu, mess in ranchi, tiffin service in ranchi, lunch box meals near me, lunch box service, lunch service, lunch box ranchi, lunchbox ranchi, best tiffin service ranchi, ranchi mess service, mess khana',
   logoUrl: 'https://studentsmessranchi.in/images/logo.png',
+  /** 1200x630 social share image (WhatsApp, Facebook, X previews). */
+  ogImageUrl: 'https://studentsmessranchi.in/images/og-image.jpg',
 };
 
 export function whatsappUrl(message: string): string {

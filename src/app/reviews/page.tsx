@@ -66,6 +66,25 @@ export default function ReviewsPage() {
                 Which dish, which plan, how long you’ve eaten with us.
               </StepCard>
             </div>
+
+            {/* On a computer? Scan with your phone instead of typing. Hidden on phones (they tap the button). */}
+            <div className="mt-8 hidden items-center gap-6 rounded-[1.25rem] border border-line bg-white p-5 md:flex">
+              {/* eslint-disable-next-line @next/next/no-img-element -- tiny static SVG, no optimisation needed */}
+              <img
+                src="/images/review-qr.svg"
+                alt="QR code that opens the Google review form for Student's Mess"
+                width={132}
+                height={132}
+                className="size-[8.25rem] shrink-0 rounded-lg"
+              />
+              <div>
+                <p className="eyebrow">On a computer?</p>
+                <h3 className="mt-1 font-display text-xl text-brand-900">Scan to review on your phone</h3>
+                <p className="mt-1.5 text-[0.9375rem] text-soft">
+                  Point your phone camera at the code. It opens our Google review box straight away.
+                </p>
+              </div>
+            </div>
           </div>
 
           <aside data-reveal className="flex flex-col gap-3 lg:col-span-5">

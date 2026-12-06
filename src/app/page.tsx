@@ -16,7 +16,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: "Best Tiffin Service in Ranchi & Mess in Ranchi | Student's Mess",
   description:
-    "Searching for top tiffin services near me or best mess in Ranchi? Student's Mess provides daily rotating mess menu, hygienic lunch box service, and nutritious lunch box meals near me across Ranchi.",
+    "Best tiffin service and mess in Ranchi since 1999. Home-style veg & non-veg lunch box meals, monthly plans from ₹67 a meal, and a daily rotating mess menu.",
   path: '/',
 });
 

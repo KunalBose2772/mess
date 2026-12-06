@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   return buildMetadata({
     title: `Best Mess & Tiffin Service in ${area.name}, Ranchi | Student's Mess`,
-    description: `Looking for the best mess in ${area.name} Ranchi or top tiffin services near me? Student's Mess offers daily rotating mess menu, hygienic lunch box service, and nutritious lunch box meals near me. Call +91 88934 89649.`,
+    description: `Best mess and tiffin service in ${area.name}, Ranchi since 1999. Home-style veg & non-veg lunch box meals, monthly plans from ₹67 a meal. Call +91 88934 89649.`,
     keywords: `mess in ${area.name.toLowerCase()} ranchi, tiffin services near me, mess menu, mess in ranchi, tiffin service in ranchi, lunch box meals near me, lunch box service, lunch service, lunch box ranchi, lunchbox ranchi, best tiffin service ranchi, ranchi mess service, mess khana`,
     path: `/mess-and-tiffin-service-in-${slug}-ranchi`,
   });

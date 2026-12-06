@@ -22,6 +22,9 @@ export function buildMetadata({
     title,
     description,
     keywords,
+    authors: [{ name: SITE_CONFIG.name, url: SITE_CONFIG.baseUrl }],
+    creator: SITE_CONFIG.name,
+    publisher: SITE_CONFIG.name,
     robots: noIndex ? { index: false, follow: false } : { index: true, follow: true },
     alternates: {
       canonical: canonicalUrl,
@@ -35,8 +38,10 @@ export function buildMetadata({
       type: 'website',
       images: [
         {
-          url: SITE_CONFIG.logoUrl,
-          alt: "Student's Mess Ranchi",
+          url: SITE_CONFIG.ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: "Home-style thali with rice, dal, paneer, sabzi and rotis at Student's Mess, Ranchi",
         },
       ],
     },
@@ -44,7 +49,7 @@ export function buildMetadata({
       card: 'summary_large_image',
       title,
       description,
-      images: [SITE_CONFIG.logoUrl],
+      images: [SITE_CONFIG.ogImageUrl],
     },
   };
 }
