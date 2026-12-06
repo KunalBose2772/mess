@@ -41,29 +41,29 @@
     {
       "name": "Dehati Chicken Curry Thali",
       "price": "150",
-      "description": "Ranchi style slow-cooked spicy chicken curry (3 pieces) made with authentic local whole spices, served with fresh Basmati Rice or 4 Chapatis, Dal Fry, crispy bhujia, salad, and pickle.",
-      "items": ["Dehati Chicken (3pcs)", "Basmati Rice or 4 Chapatis", "Yellow Dal", "Crispy Bhujia", "Salad", "Pickle"],
+      "description": "Ranchi style slow-cooked spicy chicken curry made with authentic local whole spices, served with fresh Basmati Rice or 4 Chapatis, Dal Fry, crispy bhujia, salad, and pickle.",
+      "items": ["Dehati Chicken Curry", "Basmati Rice or 4 Chapatis", "Yellow Dal", "Crispy Bhujia", "Salad", "Pickle"],
       "badge": "Sunday Special"
     },
     {
       "name": "Hyderabadi Chicken Dum Biryani",
       "price": "150",
-      "description": "Aromatic dum-cooked basmati biryani with marinated tender chicken pieces, caramelized onions, mint, and saffron, accompanied by spiced cucumber raita and rich salan.",
+      "description": "Aromatic dum-cooked basmati biryani with marinated tender chicken, caramelized onions, mint, and saffron, accompanied by spiced cucumber raita and rich salan.",
       "items": ["Chicken Dum Biryani", "Cucumber Raita", "Mirchi Salan", "Salad"],
       "badge": "Friday Night Special"
     },
     {
       "name": "Ranchi Rohu Fish Curry Thali",
       "price": "140",
-      "description": "Fresh Rohu fish (2 pieces) prepared in traditional Jharkhand mustard-garlic-tomato gravy, served with hot steamed rice, crispy bhujia, lemon, sliced onions, and papad.",
-      "items": ["Rohu Fish (2pcs)", "Steamed Rice", "Fish Gravy", "Crispy Bhujia", "Salad", "Papad"],
+      "description": "Fresh Rohu fish prepared in traditional Jharkhand mustard-garlic-tomato gravy, served with hot steamed rice, crispy bhujia, lemon, sliced onions, and papad.",
+      "items": ["Rohu Fish Curry", "Steamed Rice", "Fish Gravy", "Crispy Bhujia", "Salad", "Papad"],
       "badge": "Wednesday Special"
     },
     {
       "name": "Homestyle Egg Curry Thali",
       "price": "110",
-      "description": "Two pan-fried hard-boiled eggs simmered in rich tomato-onion gravy, served alongside steamed Basmati Rice, 4 wheat rotis, dal fry, crispy bhujia, and green salad.",
-      "items": ["Egg Curry (2 Eggs)", "Steamed Rice or 4 Chapatis", "Dal Fry", "Crispy Bhujia", "Salad", "Pickle"],
+      "description": "Pan-fried hard-boiled eggs simmered in rich tomato-onion gravy, served alongside steamed Basmati Rice, 4 wheat rotis, dal fry, crispy bhujia, and green salad.",
+      "items": ["Egg Curry", "Steamed Rice or 4 Chapatis", "Dal Fry", "Crispy Bhujia", "Salad", "Pickle"],
       "badge": "Friday Special"
     }
   ]

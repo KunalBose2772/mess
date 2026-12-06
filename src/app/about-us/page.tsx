@@ -42,7 +42,7 @@ const VALUES = [
   {
     icon: <Wallet className="size-5 text-[#C59B27]" />,
     title: 'Fair Affordability',
-    desc: 'Keeping wholesome meals affordable for students and professionals, starting at just ₹66 per meal.',
+    desc: 'Keeping wholesome meals affordable for students and professionals, starting at ₹70 per meal.',
   },
   {
     icon: <RefreshCw className="size-5 text-[#C59B27]" />,
@@ -72,7 +72,7 @@ const TEAM = [
     icon: <UserCheck className="size-8 text-[#C59B27]" />,
     title: 'Operations & Logistics Manager',
     role: 'Kitchen Hygiene & Route Logistics',
-    bio: 'Ensures strict compliance with FSSAI safety standards, monitors insulated packaging temperatures, and coordinates dispatch across 15 Ranchi delivery routes.',
+    bio: 'Oversees kitchen safety routines, monitors insulated packaging temperatures, and coordinates dispatch across 15 Ranchi delivery routes.',
   },
 ];
 
@@ -211,7 +211,7 @@ export default function AboutPage() {
             </h2>
             <p className="mt-3.5 text-xs sm:text-sm text-stone-300 leading-relaxed">
               We maintain commercial-scale cleanliness protocols with residential care. Here is how
-              we guarantee food safety for hundreds of daily subscribers:
+              we look after food safety every day:
             </p>
             <CheckList
               className="mt-6 text-stone-200"
@@ -233,7 +233,7 @@ export default function AboutPage() {
                 <ShieldAlert className="size-6 text-[#C59B27] shrink-0" />
                 <div>
                   <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-[#C59B27]">
-                    FSSAI Certified Protocols
+                    Daily Hygiene Protocols
                   </p>
                   <p className="text-xs font-bold text-white">100% RO Filtered &amp; Daily Sanitized</p>
                 </div>

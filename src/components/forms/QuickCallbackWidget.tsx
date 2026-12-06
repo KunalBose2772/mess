@@ -156,8 +156,8 @@ export function QuickCallbackWidget() {
                         onChange={(e) => setPlan(e.target.value)}
                         className="w-full rounded-xl border border-[#E8E2D8] bg-[#FCFBF7] px-3 py-2.5 text-xs text-[#0F1E13] outline-none"
                       >
-                        <option value="veg-monthly">Veg Plan (₹4,000/mo)</option>
-                        <option value="non-veg-monthly">Non-Veg (₹4,200/mo)</option>
+                        <option value="veg-monthly">Veg Plan (₹4,200/mo)</option>
+                        <option value="non-veg-monthly">Non-Veg (₹4,500/mo)</option>
                         <option value="single-meal">1 Meal Daily (₹2,200)</option>
                         <option value="full-board">Full Board (3 Meals)</option>
                         <option value="bulk-pg">Bulk / Hostel / Office</option>

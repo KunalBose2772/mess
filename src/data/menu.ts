@@ -74,7 +74,7 @@ export const WEEKLY_MENU_SCHEDULE: DayMenuSchedule[] = [
     },
     lunch: {
       mainSabzi: 'Matar Paneer Masala (Pure Veg Specialty)',
-      nonVegOption: 'Ranchi Rohu Fish Curry (2 pcs in mustard-tomato gravy)',
+      nonVegOption: 'Ranchi Rohu Fish Curry (in mustard-tomato gravy)',
       dal: 'Yellow Moong-Masoor Dal Fry',
       bread: '4 Hot Tawa Rotis',
       rice: 'Steamed Basmati Rice',
@@ -131,7 +131,7 @@ export const WEEKLY_MENU_SCHEDULE: DayMenuSchedule[] = [
     },
     lunch: {
       mainSabzi: 'Jharkhand Heritage Dal Bhaat Chokha (Veg Specialty)',
-      nonVegOption: 'Homestyle Spiced Egg Curry (2 pan-fried eggs in onion-tomato gravy)',
+      nonVegOption: 'Homestyle Spiced Egg Curry (pan-fried eggs in onion-tomato gravy)',
       dal: 'Traditional Arhar Dal with Ghee Tadka',
       bread: '4 Phulka Rotis',
       rice: 'Steamed Basmati Rice',
@@ -141,7 +141,7 @@ export const WEEKLY_MENU_SCHEDULE: DayMenuSchedule[] = [
     },
     dinner: {
       mainSabzi: 'Royal Shahi Veg Dum Biryani (Paneer & Vegetables in dum)',
-      nonVegOption: 'Hyderabadi Chicken Dum Biryani (Fragrant basmati rice with tender chicken pieces)',
+      nonVegOption: 'Hyderabadi Chicken Dum Biryani (Fragrant basmati rice with tender chicken)',
       dal: 'Spiced Mirchi Salan Gravy',
       bread: '2 Butter Rotis (Optional with Biryani)',
       rice: 'Fragrant Dum-Cooked Basmati Rice',
@@ -200,7 +200,7 @@ export const WEEKLY_MENU_SCHEDULE: DayMenuSchedule[] = [
     },
     dinner: {
       mainSabzi: 'Shahi Paneer Butter Masala with Gulab Jamun (Veg Specialty)',
-      nonVegOption: 'Authentic Ranchi Dehati Chicken Curry (3 pcs slow-cooked in local spices)',
+      nonVegOption: 'Authentic Ranchi Dehati Chicken Curry (slow-cooked in local spices)',
       dal: 'Yellow Dal Fry',
       bread: '4 Hot Butter Rotis',
       rice: 'Steamed Basmati Rice',
@@ -247,8 +247,8 @@ export function formatDayMenuShareText(schedule: DayMenuSchedule): string {
     schedule.dinner.special ? `• Special: ${schedule.dinner.special}` : '',
     '',
     `Student's Mess, Ranchi (Serving Since 1999)`,
-    `Order / Book Tiffin: +91 6201016720`,
-    `View Live Menu: https://studentsmess.com/todays-menu`,
+    `Order / Book Tiffin: +91 88934 89649`,
+    `View Live Menu: https://studentsmessranchi.in/todays-menu`,
   ].filter(Boolean);
 
   return lines.join('\n');
@@ -273,8 +273,8 @@ export function formatWeeklyMenuShareText(): string {
   }
 
   lines.push(`Student's Mess Ranchi`);
-  lines.push(`Order / Subscription Inquiries: +91 6201016720`);
-  lines.push(`Website: https://studentsmess.com/todays-menu`);
+  lines.push(`Order / Subscription Inquiries: +91 88934 89649`);
+  lines.push(`Website: https://studentsmessranchi.in/todays-menu`);
 
   return lines.join('\n');
 }

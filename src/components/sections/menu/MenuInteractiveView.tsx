@@ -101,16 +101,16 @@ export function MenuInteractiveView() {
           ========================================================================= */}
       <div className="print-only">
         <div style={{ textAlign: 'center', borderBottom: '2px solid #0F2B18', paddingBottom: '6px', marginBottom: '8px' }}>
-          <h1 style={{ fontSize: '15pt', fontWeight: 'bold', margin: '0 0 2px 0', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#0F2B18' }}>
+          <p style={{ fontSize: '15pt', fontWeight: 'bold', margin: '0 0 2px 0', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#0F2B18' }}>
             STUDENT&apos;S MESS &amp; CATERING SERVICES &bull; RANCHI
-          </h1>
+          </p>
           <p style={{ fontSize: '8.5pt', margin: 0, fontWeight: '600', color: '#C59B27' }}>
             {vegOnly
               ? 'ESTABLISHED 1999 • CENTRAL KITCHEN OFFICIAL 100% PURE VEGETARIAN ROTATING MENU & NUTRITION SCHEDULE'
               : 'ESTABLISHED 1999 • CENTRAL KITCHEN OFFICIAL WEEKLY ROTATING MENU & NUTRITION SCHEDULE'}
           </p>
           <p style={{ fontSize: '7.5pt', margin: '2px 0 0 0', color: '#526055' }}>
-            Service Timings: Lunch 11:30 AM &ndash; 3:30 PM &bull; Dinner 7:30 PM &ndash; 10:30 PM &bull; Telephone: +91 6201016720 &bull; Website: https://studentsmess.com
+            Service Timings: Lunch 11:30 AM &ndash; 3:30 PM &bull; Dinner 7:30 PM &ndash; 10:30 PM &bull; Telephone: +91 88934 89649 &bull; Website: https://studentsmessranchi.in
           </p>
         </div>
 
@@ -170,7 +170,7 @@ export function MenuInteractiveView() {
             <strong>Thali Tariff:</strong> Veg R.D.S.B: &#8377;90 &bull; Paneer Special: &#8377;130 &bull; Dal Bhaat Chokha: &#8377;80 &bull; Breakfast: &#8377;60 {!vegOnly && <>&bull; Egg Thali: &#8377;110 &bull; Fish Thali: &#8377;140 &bull; Chicken Thali: &#8377;150 &bull; Chicken Biryani: &#8377;150</>}
           </div>
           <div>
-            <strong>Monthly Subscriptions:</strong> 1 Meal/Day: &#8377;2,200/mo (Veg) / &#8377;2,400/mo (Non-Veg) &bull; 2 Meals/Day: &#8377;4,000/mo (Veg) / &#8377;4,200/mo (Non-Veg) &bull; 3 Meals (Full Board): &#8377;5,800/mo / &#8377;6,000/mo
+            <strong>Monthly Subscriptions:</strong> 1 Meal/Day: &#8377;2,200/mo (Veg) / &#8377;2,500/mo (Non-Veg) &bull; 2 Meals/Day: &#8377;4,200/mo (Veg) / &#8377;4,500/mo (Non-Veg) &bull; 3 Meals (Full Board): &#8377;6,000/mo / &#8377;6,300/mo
           </div>
         </div>
         <div style={{ marginTop: '3px', textAlign: 'center', fontSize: '6pt', color: '#526055' }}>
@@ -382,7 +382,7 @@ export function MenuInteractiveView() {
 
                 <div className="mt-3 sm:mt-0 flex items-center gap-2">
                   <ButtonLink
-                    href={`https://api.whatsapp.com/send?phone=916201016720&text=${encodeURIComponent(
+                    href={`https://api.whatsapp.com/send?phone=918893489649&text=${encodeURIComponent(
                       `Hello, I would like to inquire about ${vegOnly ? 'pure vegetarian ' : ''}meals for ${activeSchedule.dayName} at Student's Mess Ranchi.`
                     )}`}
                     variant="primary"
@@ -454,7 +454,7 @@ export function MenuInteractiveView() {
                       <p className="font-display text-xl font-bold text-[#0F2B18]">₹60 <span className="text-xs font-normal text-[#526055]">/ plate</span></p>
                     </div>
                     <a
-                      href={`https://api.whatsapp.com/send?phone=916201016720&text=${encodeURIComponent(
+                      href={`https://api.whatsapp.com/send?phone=918893489649&text=${encodeURIComponent(
                         `Hello Student's Mess, I want to book Breakfast on ${activeSchedule.dayName}: ${activeSchedule.breakfast.title}`
                       )}`}
                       target="_blank"
@@ -558,7 +558,7 @@ export function MenuInteractiveView() {
                       <p className="font-display text-xl font-bold text-[#0F2B18]">₹90 <span className="text-xs font-normal text-[#526055]">/ meal</span></p>
                     </div>
                     <a
-                      href={`https://api.whatsapp.com/send?phone=916201016720&text=${encodeURIComponent(
+                      href={`https://api.whatsapp.com/send?phone=918893489649&text=${encodeURIComponent(
                         `Hello Student's Mess, I want to book ${vegOnly ? 'Pure Veg ' : ''}Lunch on ${activeSchedule.dayName}: ${activeSchedule.lunch.mainSabzi}`
                       )}`}
                       target="_blank"
@@ -664,7 +664,7 @@ export function MenuInteractiveView() {
                       </p>
                     </div>
                     <a
-                      href={`https://api.whatsapp.com/send?phone=916201016720&text=${encodeURIComponent(
+                      href={`https://api.whatsapp.com/send?phone=918893489649&text=${encodeURIComponent(
                         `Hello Student's Mess, I want to book ${vegOnly ? 'Pure Veg ' : ''}Dinner on ${activeSchedule.dayName}: ${activeSchedule.dinner.mainSabzi}`
                       )}`}
                       target="_blank"
@@ -863,7 +863,7 @@ export function MenuInteractiveView() {
                       </div>
                       <div className="rounded-xl bg-white/10 border border-[#C59B27]/30 p-3">
                         <strong className="block text-[#F3CF7A] font-bold uppercase text-[0.6875rem]">2 Meals Daily (Lunch AND Dinner)</strong>
-                        <span className="text-lg font-bold font-display text-white mt-0.5 block">₹4,000 &ndash; ₹4,200 <span className="text-xs font-normal text-white/70">/ month</span></span>
+                        <span className="text-lg font-bold font-display text-white mt-0.5 block">₹4,200 &ndash; ₹4,500 <span className="text-xs font-normal text-white/70">/ month</span></span>
                       </div>
                     </div>
                   </div>
@@ -873,7 +873,7 @@ export function MenuInteractiveView() {
                       Explore Monthly Plans
                     </ButtonLink>
                     <ButtonLink
-                      href={`https://api.whatsapp.com/send?phone=916201016720&text=${encodeURIComponent(
+                      href={`https://api.whatsapp.com/send?phone=918893489649&text=${encodeURIComponent(
                         'Hello Student’s Mess, I want to book a trial meal.'
                       )}`}
                       variant="outline-light"
@@ -965,7 +965,7 @@ function ThaliExecutiveCard({ item, isNonVeg = false }: { item: MenuItem; isNonV
 
       <div className="mt-5 border-t border-[#E8E2D8]/60 pt-4">
         <a
-          href={`https://api.whatsapp.com/send?phone=916201016720&text=${encodeURIComponent(
+          href={`https://api.whatsapp.com/send?phone=918893489649&text=${encodeURIComponent(
             `Hello Student's Mess, I would like to order the ${item.name} (₹${item.price}).`
           )}`}
           target="_blank"

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
-import { dbService } from '@/lib/db';
 import { appendLeadCsv, cleanInput } from '@/lib/leads';
+import { sendLeadEmail } from '@/lib/mailer';
+import { storeLead } from '@/lib/store-lead';
 
 export async function POST(request: Request) {
   try {
@@ -38,7 +39,7 @@ export async function POST(request: Request) {
     ]);
 
     // Also persist in CRM database
-    dbService.createLead({
+    const stored = await storeLead({
       channel: 'Web Contact Form',
       name: name,
       phone: phone,
@@ -47,6 +48,25 @@ export async function POST(request: Request) {
       status: 'new',
       notes: message,
     });
+
+    const emailed = await sendLeadEmail({
+      subject: `Website enquiry from ${name}`,
+      replyTo: email,
+      fields: [
+        ['Name', name],
+        ['Phone', phone],
+        ['Email', email],
+        ['Interested in', subject],
+        ['Message', message],
+      ],
+    });
+
+    if (!emailed && !stored) {
+      return NextResponse.json(
+        { ok: false, error: 'We could not send your request. Please call or WhatsApp +91 88934 89649.' },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({ ok: true, redirectTo: '/thank-you' });
   } catch {

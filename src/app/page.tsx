@@ -8,7 +8,7 @@ import { BulkSpotlightSection } from '@/components/sections/home/BulkSpotlightSe
 import { TakeawaySection } from '@/components/sections/home/TakeawaySection';
 import { AreasCoverageSection } from '@/components/sections/home/AreasCoverageSection';
 import { GalleryBentoSection } from '@/components/sections/home/GalleryBentoSection';
-import { TestimonialsMarquee } from '@/components/sections/home/TestimonialsMarquee';
+import { GoogleReviewsSection } from '@/components/sections/home/GoogleReviewsSection';
 import { HomeLeadSection } from '@/components/sections/home/HomeLeadSection';
 import { HomeFaqSection } from '@/components/sections/home/HomeFaqSection';
 import { CtaBanner } from '@/components/ui/CtaBanner';
@@ -34,7 +34,7 @@ export default function HomePage() {
       <TakeawaySection />
       <AreasCoverageSection />
       <GalleryBentoSection />
-      <TestimonialsMarquee />
+      <GoogleReviewsSection />
       <HomeLeadSection />
       <HomeFaqSection />
       <CtaBanner
@@ -43,7 +43,7 @@ export default function HomePage() {
             Ready for Fresh, Hygienic &amp; <span className="text-accent">Home-Style Meals?</span>
           </>
         }
-        subtitle="Join hundreds of satisfied students, corporate teams, and hostel residents in Ranchi today. Subscribe to a monthly plan or request an institutional bulk quote."
+        subtitle="For students, corporate teams, and hostel residents in Ranchi. Subscribe to a monthly plan or request an institutional bulk quote."
         primaryCta={{
           href: '/bulk-orders#quote-form',
           label: (

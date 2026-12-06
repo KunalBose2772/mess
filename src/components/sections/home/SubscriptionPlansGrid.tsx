@@ -71,21 +71,21 @@ const PLANS: Plan[] = [
     badgeIcon: <Star className="size-3.5 fill-[#07170C] text-[#07170C]" />,
     mainIcon: <Leaf className="size-5 text-emerald-700" />,
     image: '/images/veg_plan.png',
-    originalPrice: '₹4,800',
-    price: '₹4,000',
+    originalPrice: '₹5,000',
+    price: '₹4,200',
     descText: 'Healthy, rich everyday veg meals with Shahi Paneer, Veg Dum Biryani & seasonal delicacies. Includes both Lunch & Dinner.',
-    descHighlight: 'Just ₹66 per meal!',
+    descHighlight: 'Just ₹70 per meal!',
     features: [
       <>
         <strong>2 Wholesome Meals Daily</strong> (Lunch &amp; Dinner)
       </>,
       <>
-        <strong>Only ₹66 per meal</strong> (Rich Veg Replacements)
+        <strong>Only ₹70 per meal</strong> (Rich Veg Replacements)
       </>,
       'Shahi Paneer + Veg Dum Biryani + Matar Paneer + Dal Bhaat Chokha',
     ],
     footerText: 'Nutritious & Wholesome. Enhanced Veg Delicacies.',
-    waMessage: "Hi, I'd like to subscribe to the Standard Veg Plan (₹4,000/month for 2 Meals Daily)",
+    waMessage: "Hi, I'd like to subscribe to the Standard Veg Plan (₹4,200/month for 2 Meals Daily)",
     detailsHref: '/monthly-meal-plans/veg-monthly-meal-plan',
   },
   {
@@ -95,22 +95,22 @@ const PLANS: Plan[] = [
     badgeIcon: <Heart className="size-3.5 fill-[#07170C] text-[#07170C]" />,
     mainIcon: <Drumstick className="size-5 text-amber-700" />,
     image: '/images/nonveg_plan.png',
-    originalPrice: '₹5,000',
-    price: '₹4,200',
+    originalPrice: '₹5,400',
+    price: '₹4,500',
     descText: 'High-protein meals featuring 4 Non-Veg feasts every week (Chicken, Fish & Eggs). Includes both Lunch & Dinner.',
-    descHighlight: 'Just ₹70 per meal!',
+    descHighlight: 'Just ₹75 per meal!',
     features: [
       <>
         <strong>2 Wholesome Meals Daily</strong> (Lunch &amp; Dinner)
       </>,
       <>
-        <strong>Only ₹70 per meal</strong> (4 Non-Veg Feasts Weekly!)
+        <strong>Only ₹75 per meal</strong> (4 Non-Veg Feasts Weekly!)
       </>,
       'Chicken Curry (Sun) + Biryani (Fri) + Fish (Wed) + Egg (Fri)',
     ],
     footerText: 'Fresh Local Cuts. 4 Non-Veg Feasts Weekly.',
     waMessage:
-      "Hi, I'd like to subscribe to the Standard Non-Veg Plan (₹4,200/month for 2 Meals Daily with 4 Non-Veg meals/week)",
+      "Hi, I'd like to subscribe to the Standard Non-Veg Plan (₹4,500/month for 2 Meals Daily with 4 Non-Veg meals/week)",
     detailsHref: '/monthly-meal-plans/non-veg-monthly-meal-plan',
   },
 ];

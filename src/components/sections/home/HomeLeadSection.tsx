@@ -20,7 +20,7 @@ const LEAD_CARDS = [
   {
     icon: <IndianRupee className="size-5 text-[#C59B27]" />,
     title: 'Transparent Pricing',
-    desc: 'Two wholesome home-style meals daily starting at ₹4,000/mo (just ₹66/meal).',
+    desc: 'Two wholesome home-style meals daily starting at ₹4,200/mo (₹70/meal).',
   },
   {
     icon: <CreditCard className="size-5 text-[#C59B27]" />,
@@ -45,7 +45,7 @@ export function HomeLeadSection() {
             <span className="text-[#C59B27]">Home-Style Meals</span>
           </h2>
           <p className="mt-3.5 text-xs sm:text-sm text-[#45514A] leading-relaxed max-w-xl">
-            Join hundreds of university students, banking professionals, and coaching aspirants who trust our kitchen daily. Fill out the quick form to request a callback or book your trial meal.
+            Meals for university students, banking professionals, and coaching aspirants. Fill out the quick form to request a callback or book your trial meal.
           </p>
 
           {/* Real Meal Dispatch Image Showcase */}

@@ -108,9 +108,9 @@ const PRICING_PLANS: PricingPlan[] = [
     imageAlt: 'Authentic homestyle vegetarian thali with basmati rice, dal fry, roti, and seasonal subzi',
     prices: [
       { label: '1 Meal Daily:', value: '₹2,200', freq: '/mo' },
-      { label: '2 Meals Daily:', value: '₹4,000', freq: '/mo', highlight: true },
+      { label: '2 Meals Daily:', value: '₹4,200', freq: '/mo', highlight: true },
     ],
-    valueNote: 'Only ₹66/meal (Includes Rich Veg Delicacies!)',
+    valueNote: 'Only ₹70/meal (Includes Rich Veg Delicacies!)',
     features: [
       { content: 'Steamed Basmati Rice & Crispy Aloo Bhujia' },
       { content: '4 Fresh Whole-Wheat Chapatis' },
@@ -133,7 +133,7 @@ const PRICING_PLANS: PricingPlan[] = [
     cta: {
       label: 'Subscribe via WhatsApp',
       href: whatsappUrl(
-        "Hi, I'd like to subscribe to the Standard Vegetarian plan (2 Meals Daily ₹4,000/month)"
+        "Hi, I'd like to subscribe to the Standard Vegetarian plan (2 Meals Daily ₹4,200/month)"
       ),
       variant: 'primary',
     },
@@ -147,10 +147,10 @@ const PRICING_PLANS: PricingPlan[] = [
     imageAlt: 'Authentic Ranchi Dehati chicken curry thali with rice, roti, and accompaniments',
     featured: true,
     prices: [
-      { label: '1 Meal Daily:', value: '₹2,400', freq: '/mo' },
-      { label: '2 Meals Daily:', value: '₹4,200', freq: '/mo', highlight: true },
+      { label: '1 Meal Daily:', value: '₹2,500', freq: '/mo' },
+      { label: '2 Meals Daily:', value: '₹4,500', freq: '/mo', highlight: true },
     ],
-    valueNote: 'Only ₹70/meal (Includes 4 Non-Veg Feasts/Week!)',
+    valueNote: 'Only ₹75/meal (Includes 4 Non-Veg Feasts/Week!)',
     features: [
       { content: 'Includes everything in the Vegetarian Plan' },
       {
@@ -174,7 +174,7 @@ const PRICING_PLANS: PricingPlan[] = [
     cta: {
       label: 'Subscribe via WhatsApp',
       href: whatsappUrl(
-        "Hi, I'd like to subscribe to the Standard Non-Vegetarian plan (2 Meals Daily ₹4,200/month with 4 Non-Veg Meals/Week)"
+        "Hi, I'd like to subscribe to the Standard Non-Vegetarian plan (2 Meals Daily ₹4,500/month with 4 Non-Veg Meals/Week)"
       ),
       variant: 'accent',
     },
@@ -187,7 +187,7 @@ const PRICING_PLANS: PricingPlan[] = [
     image: '/images/thali_top.png',
     imageAlt: 'Wholesome balanced Indian thali meal presentation',
     prices: [
-      { label: '3 Meals Daily (Full Board):', value: '₹5,800 - ₹6,000', freq: '/mo' },
+      { label: '3 Meals Daily (Full Board):', value: '₹6,000 - ₹6,300', freq: '/mo' },
       { label: 'Breakfast Add-on:', value: '₹1,800', freq: '/mo' },
     ],
     description:
@@ -202,7 +202,7 @@ const PRICING_PLANS: PricingPlan[] = [
     cta: {
       label: 'Inquire Full Board on WhatsApp',
       href: whatsappUrl(
-        "Hi, I'd like to inquire/subscribe to the Full Board (3 Meals Daily: Breakfast + Lunch + Dinner ₹5,800-₹6,000/month)"
+        "Hi, I'd like to inquire/subscribe to the Full Board (3 Meals Daily: Breakfast + Lunch + Dinner ₹6,000-₹6,300/month)"
       ),
       variant: 'secondary',
     },
@@ -229,7 +229,7 @@ const WEEKLY_ROTATION = [
     day: 'Wednesday',
     breakfast: 'Khasta Kachori with Tangy Aloo Masala Gravy',
     veg: 'Matar Paneer Masala + Yellow Dal + Steamed Rice + Roti + Bhujia',
-    nonVeg: 'Ranchi Rohu Fish Curry (2 pcs mustard gravy) + Rice + Bhujia',
+    nonVeg: 'Ranchi Rohu Fish Curry (mustard gravy) + Rice + Bhujia',
     dinner: 'Homestyle Seasonal Sabzi + Dal Fry + 4 Chapatis',
   },
   {
@@ -243,7 +243,7 @@ const WEEKLY_ROTATION = [
     day: 'Friday',
     breakfast: 'Poha & Vegetable Upma with Roasted Peanuts',
     veg: 'Jharkhand Heritage Dal Bhaat Chokha with Desi Ghee Tadka + Papad',
-    nonVeg: 'Egg Curry Lunch (2 eggs) & Hyderabadi Chicken Dum Biryani Dinner',
+    nonVeg: 'Egg Curry Lunch & Hyderabadi Chicken Dum Biryani Dinner',
     dinner: 'Hyderabadi Chicken Dum Biryani (Non-Veg) / Royal Veg Dum Biryani (Veg) + Raita',
   },
   {
@@ -257,7 +257,7 @@ const WEEKLY_ROTATION = [
     day: 'Sunday',
     breakfast: 'Garma-Garam Puri Sabji with Halwa / Sweet',
     veg: 'Seasonal Sabzi (R.D.S.B) + Jeera Pulao + Dal Tadka + Bhujia + Salad',
-    nonVeg: 'Dehati Chicken Curry Dinner (3 pcs) + 4 Butter Rotis + Rice + Sweet',
+    nonVeg: 'Dehati Chicken Curry Dinner + 4 Butter Rotis + Rice + Sweet',
     dinner: 'Shahi Paneer Butter Masala (Veg) / Ranchi Chicken Curry (Non-Veg) + Sweet',
   },
 ];
@@ -408,7 +408,7 @@ export default function MonthlyPlansPage() {
             Looking for dependable <strong>tiffin services near me</strong> or an authentic{' '}
             <strong>mess in Ranchi</strong>? Our monthly subscriptions provide wholesome{' '}
             <strong>lunch box service</strong>, daily rotating <strong>mess menu</strong>, and warm
-            home-style comfort starting at just ₹66 per meal.
+            home-style comfort starting at just ₹70 per meal.
           </>
         }
       />
@@ -418,7 +418,7 @@ export default function MonthlyPlansPage() {
         <SectionHeader
           eyebrow="Value & Benefits"
           title="Why Choose a Monthly Subscription?"
-          subtitle="Simplify your nutrition, protect your digestive health, and focus 100% on your studies or career."
+          subtitle="Simplify your nutrition, enjoy home-style food, and focus 100% on your studies or career."
         />
         <div className="grid gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
           {BENEFITS.map((b) => (

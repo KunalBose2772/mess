@@ -65,7 +65,7 @@ export default async function DedicatedPlanPage({ params }: Props) {
     offers: {
       '@type': 'Offer',
       priceCurrency: 'INR',
-      price: plan.price.replace(/[^\d]/g, '') || '4000',
+      price: plan.price.replace(/[^\d]/g, '') || '4200',
       availability: 'https://schema.org/InStock',
       url: `${SITE_CONFIG.baseUrl}/monthly-meal-plans/${plan.slug}`,
       seller: {

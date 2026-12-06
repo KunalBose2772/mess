@@ -35,7 +35,7 @@ export function HomeTodayMenuSection() {
         title="Today's Live Mess Menu & Fresh Meal Schedule"
         subtitle={
           <>
-            Prepared fresh twice daily in Lalpur, Ranchi with 100% RO-purified water and zero soda
+            Prepared fresh daily at our Hindpiri kitchen in Ranchi with 100% RO-purified water and zero soda
             or artificial colors. Tap any day below to view the full three-course menu.
           </>
         }
@@ -245,7 +245,7 @@ export function HomeTodayMenuSection() {
                 </p>
               </div>
               <ButtonLink
-                href={`https://api.whatsapp.com/send?phone=916201016720&text=${encodeURIComponent(
+                href={`https://api.whatsapp.com/send?phone=918893489649&text=${encodeURIComponent(
                   `Hello Student's Mess, I want to book Breakfast on ${activeSchedule.dayName}: ${activeSchedule.breakfast.title}`
                 )}`}
                 onClick={() =>
@@ -278,7 +278,7 @@ export function HomeTodayMenuSection() {
                 </h3>
                 <p className="text-[0.6875rem] text-[#F5EACB] flex items-center gap-1.5 mt-0.5 font-medium">
                   <Clock className="size-3" />
-                  <span>12:00 PM – 3:30 PM</span>
+                  <span>11:30 AM – 3:30 PM</span>
                 </p>
               </div>
             </div>
@@ -336,11 +336,11 @@ export function HomeTodayMenuSection() {
               <div>
                 <span className="text-[0.625rem] text-[#6A756E] uppercase font-semibold block">Included In</span>
                 <p className="font-display text-sm font-bold text-[#0F2B18]">
-                  Monthly Plans <span className="text-xs font-normal text-[#6A756E]">(₹4,000/mo)</span>
+                  Monthly Plans <span className="text-xs font-normal text-[#6A756E]">(₹4,200/mo)</span>
                 </p>
               </div>
               <ButtonLink
-                href={`https://api.whatsapp.com/send?phone=916201016720&text=${encodeURIComponent(
+                href={`https://api.whatsapp.com/send?phone=918893489649&text=${encodeURIComponent(
                   `Hello Student's Mess, I want to book Lunch on ${activeSchedule.dayName} (${vegOnly ? 'Pure Veg' : 'Standard Menu'})`
                 )}`}
                 onClick={() =>
@@ -431,11 +431,11 @@ export function HomeTodayMenuSection() {
               <div>
                 <span className="text-[0.625rem] text-[#6A756E] uppercase font-semibold block">Included In</span>
                 <p className="font-display text-sm font-bold text-[#0F2B18]">
-                  Monthly Plans <span className="text-xs font-normal text-[#6A756E]">(₹4,000/mo)</span>
+                  Monthly Plans <span className="text-xs font-normal text-[#6A756E]">(₹4,200/mo)</span>
                 </p>
               </div>
               <ButtonLink
-                href={`https://api.whatsapp.com/send?phone=916201016720&text=${encodeURIComponent(
+                href={`https://api.whatsapp.com/send?phone=918893489649&text=${encodeURIComponent(
                   `Hello Student's Mess, I want to book Dinner on ${activeSchedule.dayName} (${vegOnly ? 'Pure Veg' : 'Standard Menu'})`
                 )}`}
                 onClick={() =>

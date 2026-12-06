@@ -42,7 +42,7 @@ const COMBOS = [
     price: '₹150',
     image: '/images/nonveg_plan.png',
     imageAlt: 'Authentic slow-cooked Ranchi style chicken curry combo',
-    desc: 'Authentic slow-cooked Ranchi style chicken curry (3 pieces), served alongside basmati rice or 4 hot chapatis, dal, crispy bhujia, and salad.',
+    desc: 'Authentic slow-cooked Ranchi style chicken curry, served alongside basmati rice or 4 hot chapatis, dal, crispy bhujia, and salad.',
   },
   {
     tag: 'Fish Special',
@@ -50,7 +50,7 @@ const COMBOS = [
     price: '₹140',
     image: '/images/thali_top.png',
     imageAlt: 'Traditional Ranchi mustard Rohu fish curry combo',
-    desc: 'Fresh Rohu fish curry (2 pieces) in authentic mustard-garlic-tomato gravy, served with steamed rice, crispy bhujia, salad, and lemon.',
+    desc: 'Fresh Rohu fish curry in authentic mustard-garlic-tomato gravy, served with steamed rice, crispy bhujia, salad, and lemon.',
   },
   {
     tag: 'Egg Special',
@@ -58,7 +58,7 @@ const COMBOS = [
     price: '₹110',
     image: '/images/thali_top.png',
     imageAlt: 'Spiced homestyle egg curry combo meal',
-    desc: 'Fried hard-boiled eggs (2 pieces) simmered in local tomato-onion gravy, paired with rice or 4 wheat chapatis, dal, crispy bhujia, and salad.',
+    desc: 'Fried hard-boiled eggs simmered in local tomato-onion gravy, paired with rice or 4 wheat chapatis, dal, crispy bhujia, and salad.',
   },
 ];
 

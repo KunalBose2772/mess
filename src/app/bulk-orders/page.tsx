@@ -56,7 +56,7 @@ const TRUST_FACTORS = [
   { icon: <UtensilsCrossed className="size-5 text-[#C59B27]" />, title: 'Consistent Taste', desc: 'Family-monitored recipes and quality spices ground fresh daily.' },
   { icon: <Sliders className="size-5 text-[#C59B27]" />, title: 'Flexible Scalability', desc: 'Easily scale portion counts up or down depending on requirements.' },
   { icon: <Truck className="size-5 text-[#C59B27]" />, title: 'Punctual Dispatch', desc: 'Dedicated delivery routes to maintain tight shift schedules.' },
-  { icon: <ShieldCheck className="size-5 text-[#C59B27]" />, title: 'Strict Sanitation', desc: 'FSSAI compliant deep cleaning routines and RO filtered water.' },
+  { icon: <ShieldCheck className="size-5 text-[#C59B27]" />, title: 'Strict Sanitation', desc: 'Deep cleaning routines and RO filtered water.' },
   { icon: <Coins className="size-5 text-[#C59B27]" />, title: 'Transparent Pricing', desc: 'Maximum nutritional value tailored to institutional budgets.' },
 ];
 

@@ -34,14 +34,14 @@ const TIMELINE_ITEMS = [
     icon: ShieldCheck,
     date: 'Today',
     title: 'A Household Culinary Trust',
-    text: 'Over 26 years of continuous service across Ranchi with FSSAI hygiene standards and unmatched customer loyalty.',
+    text: 'Over 26 years of continuous service across Ranchi with a focus on hygiene and home-style cooking.',
   },
 ];
 
 const STATS = [
   { icon: Trophy, value: '26+', label: 'Years Serving Ranchi' },
-  { icon: Utensils, value: '500+', label: 'Daily Meals Served' },
-  { icon: Users, value: '320+', label: 'Verified Reviews' },
+  { icon: Utensils, value: '15', label: 'Ranchi Localities' },
+  { icon: Users, value: '7 Days', label: 'Open Every Week' },
   { icon: Heart, value: '100%', label: 'Home-Style Cooking' },
 ];
 

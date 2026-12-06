@@ -31,9 +31,9 @@ const LEFT_CARDS: AudienceCard[] = [
   {
     icon: <GraduationCap className="size-4 text-emerald-800" />,
     title: 'Students & Exam Aspirants',
-    desc: 'Affordable, wholesome nutrition to power demanding study hours without stomach upsets.',
+    desc: 'Affordable, wholesome nutrition to power demanding study hours without the heaviness of daily restaurant food.',
     href: '/services/student-tiffin-ranchi',
-    cta: 'Student Plans (₹66/Meal)',
+    cta: 'Student Plans (₹70/Meal)',
     image: '/images/serve_students.png',
   },
   {

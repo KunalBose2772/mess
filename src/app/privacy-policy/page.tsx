@@ -39,7 +39,7 @@ export default function PrivacyPolicyPage() {
             <h2>4. Contact Us</h2>
             <p>
               If you have any questions regarding this privacy policy, you may contact our
-              operations team at info@studentsmessranchi.com.
+              operations team at info@studentsmessranchi.in.
             </p>
           </div>
         </div>

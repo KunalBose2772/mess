@@ -11,21 +11,14 @@ import {
 import { ButtonLink } from '@/components/ui/Button';
 import { Container } from '@/components/ui/Container';
 import { GoogleGIcon } from '@/components/ui/GoogleGIcon';
-import { StarRating } from '@/components/ui/StarRating';
+import { SITE_CONFIG } from '@/data/site';
 
 const HERO_FEATURES = [
   { icon: UtensilsCrossed, title: 'Veg & Non-Veg', sub: 'Fresh Daily Options' },
   { icon: Flame, title: 'Cooked Daily', sub: 'Morning & Evening' },
-  { icon: ShieldCheck, title: 'Hygienic Kitchen', sub: 'FSSAI Standards' },
+  { icon: ShieldCheck, title: 'Hygienic Kitchen', sub: 'Daily Sanitisation' },
   { icon: Users, title: 'Bulk Catering', sub: 'Hostels & Corporate' },
-  { icon: Wallet, title: 'From ₹66/Meal', sub: 'Affordable Monthly' },
-];
-
-const AVATARS = [
-  '/images/avatar1.png',
-  '/images/avatar2.png',
-  '/images/avatar3.png',
-  '/images/avatar4.png',
+  { icon: Wallet, title: 'From ₹70/Meal', sub: 'Affordable Monthly' },
 ];
 
 export function HeroSection() {
@@ -91,7 +84,7 @@ export function HeroSection() {
                 size="md"
                 className="h-11 sm:h-12 px-5 sm:px-6 text-xs sm:text-sm font-bold shadow-md hover:shadow-lg"
               >
-                <span>Monthly Plans (₹66/Meal)</span>
+                <span>Monthly Plans (₹70/Meal)</span>
               </ButtonLink>
               <ButtonLink
                 href="/bulk-orders"
@@ -103,31 +96,17 @@ export function HeroSection() {
               </ButtonLink>
             </div>
 
-            {/* Social Proof & Rating Strip */}
-            <div className="mt-6 flex flex-wrap items-center gap-4 pt-4 border-t border-[#E8E2D8]">
-              <div className="flex -space-x-2.5">
-                {AVATARS.map((src, i) => (
-                  <Image
-                    key={src}
-                    src={src}
-                    alt={`Satisfied Student's Mess customer ${i + 1}`}
-                    width={36}
-                    height={36}
-                    className="size-8 sm:size-9 rounded-full border-2 border-white object-cover shadow-xs"
-                  />
-                ))}
-              </div>
-              <div className="text-xs sm:text-sm">
-                <div className="flex items-center gap-1.5 font-bold text-[#0F2B18]">
-                  <StarRating value={5} size={14} className="text-[#C59B27]" />
-                  <span>4.8 / 5 Rating</span>
-                  <span className="text-[#6A756E] font-normal">(320+ Reviews)</span>
-                  <GoogleGIcon size={14} className="ml-1" />
-                </div>
-                <p className="text-[0.6875rem] sm:text-xs text-[#6A756E] mt-0.5">
-                  Trusted by <strong>500+ daily diners</strong> in Lalpur, Morabadi, Kanke &amp; Argora
-                </p>
-              </div>
+            {/* Google reviews link */}
+            <div className="mt-6 pt-4 border-t border-[#E8E2D8]">
+              <a
+                href={SITE_CONFIG.googleReviewsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F2B18] underline-offset-4 hover:underline"
+              >
+                <GoogleGIcon size={16} />
+                <span>Read our reviews on Google</span>
+              </a>
             </div>
           </div>
 

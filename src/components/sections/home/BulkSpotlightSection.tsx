@@ -24,7 +24,7 @@ const BULK_PILLARS = [
   {
     icon: <ShieldCheck className="size-5 text-[#C59B27]" />,
     title: 'Hygienic & Certified',
-    desc: 'Strict FSSAI compliance, RO water, and daily sanitized stations.',
+    desc: 'RO-purified water and daily sanitized stations.',
   },
   {
     icon: <Truck className="size-5 text-[#C59B27]" />,
@@ -94,7 +94,7 @@ export function BulkSpotlightSection() {
               Commercial Kitchen Capacity
             </span>
             <h3 className="font-display text-xl sm:text-2xl font-bold text-white mt-1">
-              Over 500+ Fresh Meals Packaged Daily
+              Fresh Meals Packed Daily for Bulk Orders
             </h3>
             <p className="mt-2 text-xs sm:text-sm text-stone-300 leading-relaxed">
               From hot stainless-steel tiffin containers to eco-friendly sealed meal trays, our Hindpiri central kitchen is equipped with commercial-grade burners, cold storage, and a dedicated delivery dispatch fleet for prompt arrival across Ranchi.

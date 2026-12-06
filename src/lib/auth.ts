@@ -2,8 +2,11 @@ import { SignJWT, jwtVerify } from 'jose';
 import crypto from 'crypto';
 import db from './db';
 
-const JWT_SECRET_STRING = process.env.JWT_SECRET || 'students-mess-ranchi-crm-secret-salt-2026';
-const JWT_SECRET = new TextEncoder().encode(JWT_SECRET_STRING);
+function jwtSecret(): Uint8Array {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) throw new Error('JWT_SECRET environment variable is not set.');
+  return new TextEncoder().encode(secret);
+}
 
 export interface AdminUser {
   id: number;
@@ -15,20 +18,20 @@ export function hashPassword(password: string): string {
   return crypto.pbkdf2Sync(password, 'mess-salt-2026', 1000, 64, 'sha512').toString('hex');
 }
 
-export function seedAdminIfNotExists() {
-  const existing = db.prepare('SELECT COUNT(*) as count FROM admin_users').get() as { count: number };
-  if (existing.count === 0) {
-    const defaultPassword = process.env.ADMIN_PASSWORD || 'RanchiMess@2026';
-    const passwordHash = hashPassword(defaultPassword);
-    db.prepare(`
-      INSERT INTO admin_users (username, password_hash, name, created_at)
-      VALUES (?, ?, ?, ?)
-    `).run('admin', passwordHash, 'Operations Manager', new Date().toISOString());
-  }
+/** Creates the admin user, or updates its password, from ADMIN_PASSWORD. */
+export function syncAdminUser() {
+  const password = process.env.ADMIN_PASSWORD;
+  if (!password) return;
+
+  db.prepare(`
+    INSERT INTO admin_users (username, password_hash, name, created_at)
+    VALUES (?, ?, ?, ?)
+    ON CONFLICT(username) DO UPDATE SET password_hash = excluded.password_hash
+  `).run('admin', hashPassword(password), 'Operations Manager', new Date().toISOString());
 }
 
 export function verifyAdminCredentials(username: string, password: string): AdminUser | null {
-  seedAdminIfNotExists();
+  syncAdminUser();
   const user = db.prepare('SELECT * FROM admin_users WHERE username = ?').get(username) as
     | { id: number; username: string; password_hash: string; name: string }
     | undefined;
@@ -50,12 +53,12 @@ export async function createSessionToken(user: AdminUser): Promise<string> {
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('7d')
-    .sign(JWT_SECRET);
+    .sign(jwtSecret());
 }
 
 export async function verifySessionToken(token: string): Promise<AdminUser | null> {
   try {
-    const { payload } = await jwtVerify(token, JWT_SECRET);
+    const { payload } = await jwtVerify(token, jwtSecret());
     if (!payload.sub || !payload.username) return null;
     return {
       id: Number(payload.sub),

@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
-import { dbService } from '@/lib/db';
 import { appendLeadCsv, cleanInput } from '@/lib/leads';
+import { sendLeadEmail } from '@/lib/mailer';
+import { storeLead } from '@/lib/store-lead';
 
 export async function POST(request: Request) {
   try {
@@ -42,7 +43,7 @@ export async function POST(request: Request) {
     ]);
 
     // Also persist in CRM database
-    dbService.createLead({
+    const stored = await storeLead({
       channel: 'Bulk Quote Form',
       name: name,
       organization: org,
@@ -53,6 +54,29 @@ export async function POST(request: Request) {
       status: 'new',
       notes: `Order Type: ${type}. Message: ${message}`,
     });
+
+    const emailed = await sendLeadEmail({
+      subject: `Bulk quote request from ${name}`,
+      replyTo: email,
+      fields: [
+        ['Name', name],
+        ['Organization', org],
+        ['Phone', phone],
+        ['Email', email],
+        ['Order frequency', type],
+        ['Approx. meals', meals],
+        ['Diet preference', diet],
+        ['Delivery location', location],
+        ['Requirements', message],
+      ],
+    });
+
+    if (!emailed && !stored) {
+      return NextResponse.json(
+        { ok: false, error: 'We could not send your request. Please call or WhatsApp +91 88934 89649.' },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json({ ok: true, redirectTo: '/thank-you' });
   } catch {

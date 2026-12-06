@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Image and icon addresses used by the previous PHP site
+      { source: '/assets/images/:file*', destination: '/images/:file*', permanent: true },
+      { source: '/favicon.ico', destination: '/images/favicon.png', permanent: true },
       {
         source: '/areas/:slug',
         destination: '/mess-and-tiffin-service-in-:slug-ranchi',

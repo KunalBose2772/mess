@@ -34,7 +34,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     iconKey: 'utensils',
     q: "How do I check today's mess menu and daily meal schedule?",
-    a: 'You can check our daily rotating <strong>mess menu</strong> on our website or get today\'s meal schedule directly on WhatsApp at +91 62010 16720. Our rotating weekly menu features seasonal vegetables, nutritious dal, hot rotis, steamed rice, and special non-veg curries.',
+    a: 'You can check our daily rotating <strong>mess menu</strong> on our website or get today\'s meal schedule directly on WhatsApp at +91 88934 89649. Our rotating weekly menu features seasonal vegetables, nutritious dal, hot rotis, steamed rice, and special non-veg curries.',
   },
   {
     iconKey: 'medal',

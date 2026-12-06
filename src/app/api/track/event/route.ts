@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server';
-import { dbService } from '@/lib/db';
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    const { dbService } = await import('@/lib/db');
 
     const eventType = body.eventType || 'unknown';
     const sourcePage = body.sourcePage || '/';
@@ -38,8 +38,8 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error('Error logging tracking event:', err);
-    return NextResponse.json({ ok: false }, { status: 500 });
+    console.warn('Tracking event not saved:', err instanceof Error ? err.message : err);
+    return NextResponse.json({ ok: false });
   }
 }
 

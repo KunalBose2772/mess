@@ -75,7 +75,7 @@ export const BLOG_POSTS: BlogPost[] = [
       <h2>2. Seasonal and Regional Ingredients</h2>
       <p>Vegetables that grow in season have higher nutrient density and require less artificial preservation. We source seasonal produce from local farmers around Ranchi, ensuring farm-fresh taste and high nutritional integrity.</p>
       <h2>3. Mindful Salt, Sugar, and Spice Control</h2>
-      <p>Home-style cooking never masks ingredient quality behind overwhelming chili powder or excessive salt. Mild seasoning allows natural flavors to shine through, keeping blood pressure and digestion balanced over months and years of daily dining.</p>`,
+      <p>Home-style cooking never masks ingredient quality behind overwhelming chili powder or excessive salt. Mild seasoning allows natural flavors to shine through, which many people prefer for everyday dining.</p>`,
   },
 ];
 

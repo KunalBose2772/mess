@@ -1,8 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { jwtVerify } from 'jose';
 
-const JWT_SECRET_STRING = process.env.JWT_SECRET || 'students-mess-ranchi-crm-secret-salt-2026';
-const JWT_SECRET = new TextEncoder().encode(JWT_SECRET_STRING);
+const JWT_SECRET_STRING = process.env.JWT_SECRET;
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -12,9 +11,9 @@ export async function middleware(req: NextRequest) {
     const sessionToken = req.cookies.get('admin_session')?.value;
     let isAuthenticated = false;
 
-    if (sessionToken) {
+    if (sessionToken && JWT_SECRET_STRING) {
       try {
-        await jwtVerify(sessionToken, JWT_SECRET);
+        await jwtVerify(sessionToken, new TextEncoder().encode(JWT_SECRET_STRING));
         isAuthenticated = true;
       } catch {
         isAuthenticated = false;

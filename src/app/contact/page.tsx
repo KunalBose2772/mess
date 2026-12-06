@@ -18,7 +18,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: "Contact Student's Mess Ranchi | Tiffin Service & Lunch Box Near Me",
   description:
-    "Contact Student's Mess in Ranchi. Inquire about monthly tiffin service in Ranchi, mess menu, takeaway lunch box ranchi, or call +91 62010 16720.",
+    "Contact Student's Mess in Ranchi. Inquire about monthly tiffin service in Ranchi, mess menu, takeaway lunch box ranchi, or call +91 88934 89649.",
   keywords:
     'tiffin services near me, mess in ranchi, tiffin service in ranchi, lunch box service, mess menu, lunch box meals near me, lunch box ranchi, lunchbox ranchi, lunch service, best tiffin service ranchi, ranchi mess service',
   path: '/contact',

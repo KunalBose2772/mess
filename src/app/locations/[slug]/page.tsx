@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   return buildMetadata({
     title: `Best Mess & Tiffin Service in ${area.name}, Ranchi | Student's Mess`,
-    description: `Looking for the best mess in ${area.name} Ranchi or top tiffin services near me? Student's Mess offers daily rotating mess menu, hygienic lunch box service, and nutritious lunch box meals near me. Call +91 62010 16720.`,
+    description: `Looking for the best mess in ${area.name} Ranchi or top tiffin services near me? Student's Mess offers daily rotating mess menu, hygienic lunch box service, and nutritious lunch box meals near me. Call +91 88934 89649.`,
     keywords: `mess in ${area.name.toLowerCase()} ranchi, tiffin services near me, mess menu, mess in ranchi, tiffin service in ranchi, lunch box meals near me, lunch box service, lunch service, lunch box ranchi, lunchbox ranchi, best tiffin service ranchi, ranchi mess service, mess khana`,
     path: `/mess-and-tiffin-service-in-${slug}-ranchi`,
   });
@@ -109,7 +109,7 @@ export default async function LocationPage({
         name: `What are the lunch and dinner delivery timings in ${area.name}?`,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Our daily lunch delivery slot runs from 12:00 PM to 1:30 PM, and dinner delivery runs from 7:45 PM to 9:00 PM.',
+          text: 'Our daily lunch delivery slot runs from 12:00 PM to 1:45 PM, and dinner delivery runs from 7:30 PM to 9:15 PM.',
         },
       },
     ],

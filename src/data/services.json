@@ -68,7 +68,7 @@
     ],
     "faqs": [
       {"q": "How large of a hostel can you cater to?", "a": "We have capacity to cook up to 1,000 meals daily in our centralized commercial kitchen and deliver safely using transport trucks."},
-      {"q": "Are you licensed under food safety authorities?", "a": "Yes, Student's Mess is fully FSSAI registered and strictly follows food preparation safety rules."}
+      {"q": "How do you keep the food hygienic?", "a": "We cook fresh daily, use RO-purified water and sanitize the kitchen and utensils every day. You are welcome to visit our Hindpiri kitchen."}
     ]
   },
   "student-tiffin-ranchi": {
@@ -87,7 +87,7 @@
     "faqs": [
       {"q": "Do you deliver individual tiffin subscriptions?", "a": "No. Subscriptions for a single student or person are strictly active on a self-pickup basis from our kitchen counter in Hindpiri. Doorstep delivery requires a minimum of five (5) subscriptions/people at the same building or address, or a bulk catering contract."},
       {"q": "Can I pause my tiffin during vacations or holidays?", "a": "Yes, students can pause meals via WhatsApp with 12 hours' notice, and the billing dates adjust automatically."},
-      {"q": "Is the food spicy or oily?", "a": "No, we use minimal spices and heart-healthy oils so students can eat our food twice a day without stomach issues."}
+      {"q": "Is the food spicy or oily?", "a": "No, we use minimal spices and moderate oil so the food stays comfortable for everyday eating."}
     ]
   },
   "veg-meals-ranchi": {
@@ -153,7 +153,7 @@
     "includes": [
       "Warm chapatis, seasonal curries, and comforting soups/dals.",
       "Available for collection or delivery between 7:30 PM and 9:30 PM.",
-      "Easy digestion meals to promote healthy sleep.",
+      "Light meals suited to the evening.",
       "Fresh salad and curd accompaniments."
     ],
     "faqs": [

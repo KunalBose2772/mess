@@ -23,14 +23,14 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
   'veg-monthly-meal-plan': {
     slug: 'veg-monthly-meal-plan',
     title: 'Standard Vegetarian Monthly Meal Plan',
-    metaTitle: 'Standard Veg Monthly Meal Plan Ranchi | ₹4,000/mo Tiffin Service',
+    metaTitle: 'Standard Veg Monthly Meal Plan Ranchi | ₹4,200/mo Tiffin Service',
     metaDescription:
-      "Subscribe to Ranchi's best vegetarian monthly tiffin service. 2 meals daily (Lunch + Dinner) with daily rotating sabzis, Shahi Paneer, Veg Dum Biryani, and Dal Bhaat Chokha at ₹4,000/mo.",
+      "Subscribe to Ranchi's best vegetarian monthly tiffin service. 2 meals daily (Lunch + Dinner) with daily rotating sabzis, Shahi Paneer, Veg Dum Biryani, and Dal Bhaat Chokha at ₹4,200/mo.",
     targetKeywords:
       'veg tiffin service ranchi, veg mess in ranchi, monthly veg meal plan ranchi, shahi paneer tiffin, veg tiffin near me, lunchbox ranchi',
     badge: 'Most Popular Veg',
-    price: '₹4,000',
-    perMealPrice: '₹66',
+    price: '₹4,200',
+    perMealPrice: '₹70',
     mealsPerDay: '2 Meals Daily (Lunch & Dinner)',
     image: '/images/veg_plan.png',
     imageAlt: 'Vegetarian Monthly Meal Plan Thali Ranchi',
@@ -45,7 +45,7 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
     ],
     features: [
       '2 Freshly Cooked Meals Daily (Midday Lunch + Evening Dinner)',
-      'Just ₹66 per meal — unmatched nutritional value in Ranchi',
+      'Just ₹70 per meal — unmatched nutritional value in Ranchi',
       'Traditional Ranchi R.D.S.B (Rice, Dal, Sabzi, Bhujia) lunch rotation',
       'Rich Veg Substitutions: Shahi Paneer, Royal Veg Biryani, Matar Paneer, Dal Bhaat Chokha',
       '100% RO purified drinking and cooking water used exclusively',
@@ -93,7 +93,7 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
       {
         question: 'What is the price of the Veg Monthly Meal Plan in Ranchi?',
         answer:
-          'The Standard Veg Plan is ₹4,000 per month for 2 meals daily (60 meals a month), working out to approximately ₹66 per meal.',
+          'The Standard Veg Plan is ₹4,200 per month for 2 meals daily (60 meals a month), working out to ₹70 per meal.',
       },
       {
         question: 'What do vegetarians get on non-veg days?',
@@ -112,26 +112,26 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
       },
     ],
     waMessage:
-      "Hi Student's Mess, I want to subscribe to the Standard Veg Monthly Meal Plan (₹4,000/month for 2 Meals Daily).",
+      "Hi Student's Mess, I want to subscribe to the Standard Veg Monthly Meal Plan (₹4,200/month for 2 Meals Daily).",
   },
 
   'non-veg-monthly-meal-plan': {
     slug: 'non-veg-monthly-meal-plan',
     title: 'Standard Non-Vegetarian Monthly Meal Plan',
-    metaTitle: 'Standard Non-Veg Monthly Meal Plan Ranchi | ₹4,200/mo (4x Non-Veg/Wk)',
+    metaTitle: 'Standard Non-Veg Monthly Meal Plan Ranchi | ₹4,500/mo (4x Non-Veg/Wk)',
     metaDescription:
-      "High-protein non-veg mess in Ranchi. 2 meals daily with 4 Non-Veg feasts every week (Chicken, Fish & Eggs) plus daily RDSB veg meals at ₹4,200/month.",
+      "High-protein non-veg mess in Ranchi. 2 meals daily with 4 Non-Veg feasts every week (Chicken, Fish & Eggs) plus daily RDSB veg meals at ₹4,500/month.",
     targetKeywords:
       'non veg tiffin service ranchi, chicken biryani tiffin ranchi, fish curry mess ranchi, non veg mess ranchi, 4x non veg meal plan, student non veg tiffin',
     badge: 'Most Loved High-Protein',
-    price: '₹4,200',
-    perMealPrice: '₹70',
+    price: '₹4,500',
+    perMealPrice: '₹75',
     mealsPerDay: '2 Meals Daily (Lunch & Dinner)',
     image: '/images/nonveg_plan.png',
     imageAlt: 'Non-Vegetarian Monthly Meal Plan Thali Ranchi',
     tagline: 'High-protein home-style meals featuring 4 curated non-veg feasts weekly.',
     overview:
-      "Our Standard Non-Vegetarian Plan is Ranchi's favorite high-protein meal subscription for gym-goers, hostellers, and corporate executives. Priced at just ₹4,200 per month for 2 meals daily (~₹70 per meal), it includes four substantial non-vegetarian meals every week: Wednesday Lunch (Rohu Fish Curry), Friday Lunch (Egg Curry), Friday Dinner (Hyderabadi Chicken Dum Biryani), and Sunday Dinner (Dehati Chicken Curry). The remaining meals feature our nourishing, traditional Ranchi RDSB vegetable thalis.",
+      "Our Standard Non-Vegetarian Plan is Ranchi's favorite high-protein meal subscription for gym-goers, hostellers, and corporate executives. Priced at ₹4,500 per month for 2 meals daily (₹75 per meal), it includes four substantial non-vegetarian meals every week: Wednesday Lunch (Rohu Fish Curry), Friday Lunch (Egg Curry), Friday Dinner (Hyderabadi Chicken Dum Biryani), and Sunday Dinner (Dehati Chicken Curry). The remaining meals feature our nourishing, traditional Ranchi RDSB vegetable thalis.",
     suitableFor: [
       'Fitness enthusiasts and gym-goers needing consistent dietary protein',
       'Hostel students missing rich Sunday chicken curry and Friday biryani',
@@ -144,7 +144,7 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
       'Fresh Rohu river fish & tender chicken sourced daily from certified local vendors',
       'Hygienic prep: 100% separate cutting boards, woks, and cooking stations',
       'Daily balanced RDSB thalis on vegetarian meal shifts',
-      'Priced at just ₹70 per meal for authentic non-veg feasts',
+      'Priced at ₹75 per meal for authentic non-veg feasts',
       'Self-pickup or doorstep delivery for groups of 5+ subscribers',
     ],
     weeklyHighlights: [
@@ -160,7 +160,7 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
       },
       {
         day: 'Wednesday',
-        lunch: 'Special Rohu Fish Curry (2 pcs) in Mustard Gravy + Steamed Basmati Rice + Salad',
+        lunch: 'Special Rohu Fish Curry in Mustard Gravy + Steamed Basmati Rice + Salad',
         dinner: 'Seasonal Sabzi + Yellow Dal Tadka + 4 Fresh Tawa Rotis + Chutney',
       },
       {
@@ -170,8 +170,8 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
       },
       {
         day: 'Friday',
-        lunch: 'Homestyle Egg Curry (2 eggs) in Onion-Tomato Gravy + Steamed Rice + Salad',
-        dinner: 'Hyderabadi Chicken Dum Biryani (tender chicken pcs) + Fresh Raita + Salad',
+        lunch: 'Homestyle Egg Curry in Onion-Tomato Gravy + Steamed Rice + Salad',
+        dinner: 'Hyderabadi Chicken Dum Biryani + Fresh Raita + Salad',
       },
       {
         day: 'Saturday',
@@ -181,7 +181,7 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
       {
         day: 'Sunday',
         lunch: 'Special Mixed Veg (R.D.S.B) + Jeera Pulao + Dal Tadka + Bhujia + Salad',
-        dinner: 'Ranchi Dehati Chicken Curry (3 pcs) + 4 Butter Rotis + Steamed Rice + Sweet',
+        dinner: 'Ranchi Dehati Chicken Curry + 4 Butter Rotis + Steamed Rice + Sweet',
       },
     ],
     faqs: [
@@ -193,7 +193,7 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
       {
         question: 'What is the monthly subscription price for the Non-Veg Plan?',
         answer:
-          'The Non-Veg Plan is ₹4,200 per month for 2 meals daily (60 meals), averaging only ₹70 per meal.',
+          'The Non-Veg Plan is ₹4,500 per month for 2 meals daily (60 meals), averaging ₹75 per meal.',
       },
       {
         question: 'How is hygiene maintained between veg and non-veg food?',
@@ -207,7 +207,7 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
       },
     ],
     waMessage:
-      "Hi Student's Mess, I want to subscribe to the Standard Non-Veg Monthly Meal Plan (₹4,200/month with 4x Non-Veg weekly).",
+      "Hi Student's Mess, I want to subscribe to the Standard Non-Veg Monthly Meal Plan (₹4,500/month with 4x Non-Veg weekly).",
   },
 
   'single-meal-plan': {
@@ -226,7 +226,7 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
     imageAlt: 'Single Meal Daily Subscription Ranchi',
     tagline: 'Flexible, affordable single-meal subscription tailored for busy routines.',
     overview:
-      "Not everyone needs both lunch and dinner from a mess. Many PG accommodations in Lalpur and Morabadi provide night dinner but no midday lunch; many working professionals cook breakfast and dinner at home but need hot, nutritious lunch delivered at work. Our Single Meal Daily Plan provides 30 hot, freshly cooked meals every month at ₹2,200 for Veg and ₹2,400 for Non-Veg.",
+      "Not everyone needs both lunch and dinner from a mess. Many PG accommodations in Lalpur and Morabadi provide night dinner but no midday lunch; many working professionals cook breakfast and dinner at home but need hot, nutritious lunch delivered at work. Our Single Meal Daily Plan provides 30 hot, freshly cooked meals every month at ₹2,200 for Veg and ₹2,500 for Non-Veg.",
     suitableFor: [
       'Corporate staff and shop owners needing dependable midday lunch delivery',
       'PG residents whose hostel only provides dinner or self-cooking options',
@@ -235,7 +235,7 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
     ],
     features: [
       '30 Fresh Meals a Month (Choose 12:00 PM Lunch OR 7:30 PM Dinner)',
-      '₹2,200/month for Pure Veg; ₹2,400/month for Non-Veg rotation',
+      '₹2,200/month for Pure Veg; ₹2,500/month for Non-Veg rotation',
       'Includes signature R.D.S.B or Roti Sabji with dal, rice, salad, and sides',
       'Pause and resume capability with 24 hours advance WhatsApp notice',
       'Self-pickup from central kitchen or group delivery for 5+ colleagues',
@@ -271,24 +271,24 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
       {
         question: 'What is the price of the 1-Meal plan?',
         answer:
-          '₹2,200 per month for Pure Vegetarian and ₹2,400 per month for Non-Vegetarian (including weekly fish, egg, and chicken meals).',
+          '₹2,200 per month for Pure Vegetarian and ₹2,500 per month for Non-Vegetarian (including weekly fish, egg, and chicken meals).',
       },
     ],
     waMessage:
-      "Hi Student's Mess, I want to subscribe to the Single Meal Daily Plan (₹2,200 - ₹2,400/month for 1 Meal Daily).",
+      "Hi Student's Mess, I want to subscribe to the Single Meal Daily Plan (₹2,200 - ₹2,500/month for 1 Meal Daily).",
   },
 
   'full-board-meal-plan': {
     slug: 'full-board-meal-plan',
     title: 'Full Board 3-Meal Daily Subscription',
-    metaTitle: 'Full Board 3-Meal Subscription Ranchi | ₹5,800 - ₹6,000/mo Mess Plan',
+    metaTitle: 'Full Board 3-Meal Subscription Ranchi | ₹6,000 - ₹6,300/mo Mess Plan',
     metaDescription:
-      "Complete 3-meal mess subscription in Ranchi. Morning Breakfast (7:30-10 AM) + Midday Lunch (RDSB) + Evening Dinner at ₹5,800 - ₹6,000/month.",
+      "Complete 3-meal mess subscription in Ranchi. Morning Breakfast (7:30-10 AM) + Midday Lunch (RDSB) + Evening Dinner at ₹6,000 - ₹6,300/month.",
     targetKeywords:
       '3 meals daily mess ranchi, full board tiffin service ranchi, breakfast lunch dinner mess ranchi, hostel meal subscription ranchi',
     badge: 'All-Inclusive Boarding',
-    price: '₹5,800 - ₹6,000',
-    perMealPrice: '₹64',
+    price: '₹6,000 - ₹6,300',
+    perMealPrice: '₹67',
     mealsPerDay: '3 Meals Daily (Breakfast, Lunch & Dinner)',
     image: '/images/veg_plan.png',
     imageAlt: 'Full Board 3-Meal Subscription Ranchi',
@@ -303,7 +303,7 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
     ],
     features: [
       '90 Total Meals a Month (30 Breakfasts + 30 Lunches + 30 Dinners)',
-      '₹5,800/month Veg; ₹6,000/month Non-Veg (includes 4x weekly non-veg feasts)',
+      '₹6,000/month Veg; ₹6,300/month Non-Veg (includes 4x weekly non-veg feasts)',
       'Morning Breakfast: 7:30 AM – 10:00 AM (daily rotating hot specialties)',
       'Midday Lunch: 12:00 PM – 3:30 PM (nutritious RDSB thalis)',
       'Evening Dinner: 7:30 PM – 10:30 PM (light, digestible homestyle feasts)',
@@ -339,11 +339,11 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
       {
         question: 'What is the full board monthly cost?',
         answer:
-          '₹5,800/month for Pure Veg and ₹6,000/month for Non-Veg (90 meals total across 30 days).',
+          '₹6,000/month for Pure Veg and ₹6,300/month for Non-Veg (90 meals total across 30 days).',
       },
     ],
     waMessage:
-      "Hi Student's Mess, I want to subscribe to the Full Board 3-Meal Daily Plan (₹5,800 - ₹6,000/month for Breakfast, Lunch & Dinner).",
+      "Hi Student's Mess, I want to subscribe to the Full Board 3-Meal Daily Plan (₹6,000 - ₹6,300/month for Breakfast, Lunch & Dinner).",
   },
 
   'corporate-group-meal-plan': {

@@ -14,7 +14,7 @@ import {
   Heart,
 } from 'lucide-react';
 import { Container } from '@/components/ui/Container';
-import { WhatsAppIcon, FacebookIcon, InstagramIcon } from '@/components/ui/Icons';
+import { WhatsAppIcon } from '@/components/ui/Icons';
 import { FOOTER_AREAS_LINKS, FOOTER_QUICK_LINKS } from '@/data/navigation';
 import { SITE_CONFIG } from '@/data/site';
 
@@ -93,7 +93,7 @@ export function Footer() {
             <div className="mt-4 flex flex-col gap-2 max-w-sm">
               <div className="inline-flex items-center gap-2 rounded-xl border border-[#C59B27]/30 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-[#F3CF7A]">
                 <ShieldCheck className="size-4 text-[#C59B27] shrink-0" />
-                <span>FSSAI Compliant Food Preparation</span>
+                <span>Hygienic Food Preparation</span>
               </div>
               <div className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-semibold text-stone-300">
                 <CheckCircle2 className="size-4 text-emerald-400 shrink-0" />
@@ -101,24 +101,6 @@ export function Footer() {
               </div>
             </div>
             <ul className="mt-5 flex gap-2.5">
-              <li>
-                <a
-                  href="#"
-                  aria-label="Facebook"
-                  className="inline-flex size-9 items-center justify-center rounded-full bg-white/[0.08] text-white transition-colors hover:bg-[#C59B27] hover:text-[#07170C]"
-                >
-                  <FacebookIcon className="size-4" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#"
-                  aria-label="Instagram"
-                  className="inline-flex size-9 items-center justify-center rounded-full bg-white/[0.08] text-white transition-colors hover:bg-[#C59B27] hover:text-[#07170C]"
-                >
-                  <InstagramIcon className="size-4" />
-                </a>
-              </li>
               <li>
                 <a
                   href={SITE_CONFIG.whatsappDefaultUrl}
