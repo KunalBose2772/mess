@@ -12,7 +12,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: "About Student's Mess Ranchi | Family-Run Tiffin Service Since 1999",
   description:
-    "Student's Mess is a family-run kitchen in Hindpiri, Ranchi, cooking home-style veg and non-veg meals for students, professionals and teams since 1999.",
+    "Student's Mess is a family-run kitchen in Ranchi, cooking home-style veg and non-veg meals for students, professionals and teams since 1999.",
   keywords:
     'mess in ranchi, tiffin service in ranchi, best tiffin service ranchi, tiffin services near me, lunch box service, mess menu, lunch box ranchi, ranchi mess service, mess khana',
   path: '/about-us',
@@ -53,11 +53,11 @@ export default function AboutPage() {
         }
         breadcrumbs={[{ label: 'About Us' }]}
         image="/images/gallery_kitchen.png"
-        imageAlt="The Student's Mess kitchen in Hindpiri, Ranchi"
+        imageAlt="The Student's Mess kitchen in Ranchi"
         subtitle={
           <>
             Home-style <strong>mess khana</strong>, a daily changing <strong>mess menu</strong> and a dependable{' '}
-            <strong>lunch box service</strong>, all from one kitchen in Nizam Nagar, Hindpiri.
+            <strong>lunch box service</strong>, all from one family kitchen in Ranchi.
           </>
         }
       />
@@ -167,7 +167,7 @@ export default function AboutPage() {
             Taste it for yourself, <span>starting tomorrow</span>.
           </>
         }
-        subtitle="Pick a monthly plan, or drop by for a single thali first."
+        subtitle="Pick a monthly plan, or order a single thali first."
         primaryCta={{ href: '/monthly-meal-plans', label: 'See monthly plans' }}
         secondaryCta={{ href: '/contact', label: 'Contact us' }}
       />

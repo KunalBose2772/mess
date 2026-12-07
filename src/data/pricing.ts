@@ -47,8 +47,7 @@ export const POLICY = {
   /** "Before 8 PM for next day's lunch, before 8 AM for dinner" */
   pauseCutoff: 'before 8 PM for the next day’s lunch, or before 8 AM for that day’s dinner',
   maxPauseDaysPerMonth: 5,
-  deliveryMinGroup: 5,
-  pickup: 'Self-pickup from our kitchen in Nizam Nagar, Hindpiri',
+  delivery: 'Doorstep delivery, even for a single subscriber',
 } as const;
 
 export interface Plate {
@@ -63,7 +62,7 @@ export interface Plate {
 type RawPlate = { name: string; price: string; description: string; items: string[]; badge?: string };
 const raw = menuJson as { veg: RawPlate[]; non_veg: RawPlate[] };
 
-/** Per-plate (takeaway / walk-in) menu, cheapest first within each diet. */
+/** Per-plate (takeaway) menu, cheapest first within each diet. */
 export const PLATES: Plate[] = [
   ...raw.veg.map((p) => ({ ...p, price: Number(p.price), diet: 'veg' as const })),
   ...raw.non_veg.map((p) => ({ ...p, price: Number(p.price), diet: 'nonveg' as const })),

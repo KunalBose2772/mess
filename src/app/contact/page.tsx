@@ -12,7 +12,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
   title: "Contact Student's Mess Ranchi | Tiffin Service & Lunch Box Near Me",
-  description: `Call or WhatsApp Student's Mess on ${SITE_CONFIG.phoneDisplay} for monthly tiffin plans, takeaway lunch boxes and bulk orders in Ranchi. Kitchen in Nizam Nagar, Hindpiri.`,
+  description: `Call or WhatsApp Student's Mess on ${SITE_CONFIG.phoneDisplay} for monthly tiffin plans, takeaway lunch boxes and bulk orders in Ranchi. Office in Nizam Nagar, Hindpiri.`,
   keywords:
     'tiffin services near me, mess in ranchi, tiffin service in ranchi, lunch box service, mess menu, lunch box meals near me, lunch box ranchi, lunch service, best tiffin service ranchi, ranchi mess service',
   path: '/contact',

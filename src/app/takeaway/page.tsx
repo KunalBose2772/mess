@@ -1,4 +1,4 @@
-import { ArrowRight, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Phone } from 'lucide-react';
 import { StepCard } from '@/components/ui/Card';
 import { ButtonLink } from '@/components/ui/Button';
 import { CtaBanner } from '@/components/ui/CtaBanner';
@@ -12,7 +12,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
   title: "Takeaway Thali & Lunch Box in Ranchi | Student's Mess",
-  description: `Hot takeaway thalis and lunch boxes in Hindpiri, Ranchi from ${formatInr(LOWEST_PLATE)}: veg thali, paneer thali, dal bhaat chokha, egg, fish and chicken curry, chicken biryani. Order ahead on WhatsApp.`,
+  description: `Hot takeaway thalis and lunch boxes in Ranchi from ${formatInr(LOWEST_PLATE)}: veg thali, paneer thali, dal bhaat chokha, egg, fish and chicken curry, chicken biryani. Order ahead on WhatsApp.`,
   keywords:
     'lunch box ranchi, lunchbox ranchi, lunch box meals near me, takeaway thali ranchi, lunch service, mess khana, tiffin service in ranchi',
   path: '/takeaway',
@@ -65,8 +65,8 @@ export default function TakeawayPage() {
         imageAlt="Packed lunch box with rice, dal and sabzi"
         subtitle={
           <>
-            No subscription needed. Message us what you want, and pick up a freshly packed{' '}
-            <strong>lunch box</strong> from our Hindpiri kitchen.
+            No subscription needed. Message us what you want, and we’ll confirm delivery of your freshly packed{' '}
+            <strong>lunch box</strong>.
           </>
         }
       >
@@ -118,26 +118,22 @@ export default function TakeawayPage() {
       <Section tone="paper">
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-7">
-            <SectionHeader align="left" eyebrow="How it works" title={<>Order ahead, <em>skip the wait</em>.</>} />
+            <SectionHeader align="left" eyebrow="How it works" title={<>Order ahead, <em>eat on time</em>.</>} />
             <div className="grid gap-6 sm:grid-cols-3">
               <StepCard step="01" title="Message or call">
                 Tell us what you’d like and how many.
               </StepCard>
               <StepCard step="02" title="We pack it hot">
-                Sealed in spill-proof boxes, ready for the road.
+                Sealed in spill-proof boxes.
               </StepCard>
-              <StepCard step="03" title="Pick up & pay">
-                Collect from our kitchen. Pay by cash or UPI.
+              <StepCard step="03" title="Delivered to you">
+                We bring it to your address. Pay by cash or UPI.
               </StepCard>
             </div>
           </div>
 
           <aside data-reveal className="on-dark rounded-[1.5rem] bg-brand-900 p-6 sm:p-7 lg:col-span-5">
-            <p className="eyebrow">Pickup counter</p>
-            <p className="mt-3 flex gap-2.5 text-ivory">
-              <MapPin className="mt-1 size-4 shrink-0 text-gold-300" />
-              {SITE_CONFIG.address}
-            </p>
+            <p className="eyebrow">Order timings</p>
             <dl className="mt-5 divide-y divide-white/10 border-y border-white/10 text-[0.9375rem]">
               {(
                 [
@@ -153,8 +149,8 @@ export default function TakeawayPage() {
               ))}
             </dl>
             <p className="mt-3 text-sm text-ivory/60">Open all 7 days.</p>
-            <ButtonLink href={SITE_CONFIG.mapsUrl} variant="outline-light" size="md" block className="mt-5">
-              <MapPin className="size-4" /> Get directions
+            <ButtonLink href={whatsappUrl("Hi Student's Mess, do you deliver to my area?")} variant="outline-light" size="md" block className="mt-5">
+              <WhatsAppIcon className="size-4" /> Check delivery to your area
             </ButtonLink>
           </aside>
         </div>

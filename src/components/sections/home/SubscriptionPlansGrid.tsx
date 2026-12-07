@@ -157,7 +157,7 @@ export function SubscriptionPlansGrid({ compareLink = true }: { compareLink?: bo
             One simple price. <em>Thirty days</em> of home food.
           </>
         }
-        subtitle="Pay once a month, pick up from our Hindpiri kitchen or get doorstep delivery for groups of five or more. Pause up to five days whenever you travel."
+        subtitle="Pay once a month and get doorstep delivery, even for one person. Pause up to five days whenever you travel."
       />
 
       {/* Meals-per-day switch */}
@@ -196,7 +196,7 @@ export function SubscriptionPlansGrid({ compareLink = true }: { compareLink?: bo
           className="group flex items-center justify-between gap-6 rounded-[1.25rem] border border-line bg-white px-5 py-4 sm:px-6 transition-shadow duration-500 hover:shadow-lift"
         >
           <div>
-            <p className="font-display text-xl text-brand-900">Offices, PGs &amp; groups of 5+</p>
+            <p className="font-display text-xl text-brand-900">Offices, PGs &amp; groups</p>
             <p className="mt-1 text-sm text-soft">Doorstep delivery, custom timings and one monthly bill.</p>
           </div>
           <ArrowUpRight className="size-5 shrink-0 text-gold-600 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -218,7 +218,7 @@ export function SubscriptionPlansGrid({ compareLink = true }: { compareLink?: bo
         <span aria-hidden="true" className="hidden size-1 rounded-full bg-sand sm:block" />
         <span>Pause up to 5 days a month</span>
         <span aria-hidden="true" className="hidden size-1 rounded-full bg-sand sm:block" />
-        <span>Self-pickup in Hindpiri · delivery for groups of 5+</span>
+        <span>Doorstep delivery, even for one</span>
         {compareLink && (
           <Link href="/monthly-meal-plans" className="inline-flex min-h-11 items-center gap-1 font-semibold text-brand-900 hover:text-gold-700">
             Compare all plans <ArrowRight className="size-3.5" />

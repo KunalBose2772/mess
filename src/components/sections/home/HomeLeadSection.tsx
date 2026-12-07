@@ -8,7 +8,7 @@ import { SITE_CONFIG } from '@/data/site';
 const CONTACTS = [
   { icon: Phone, label: 'Call the kitchen', value: SITE_CONFIG.phoneDisplay, href: SITE_CONFIG.phoneHref },
   { icon: WhatsAppIcon, label: 'WhatsApp', value: 'Message us any time', href: SITE_CONFIG.whatsappDefaultUrl },
-  { icon: MapPin, label: 'Kitchen & pickup', value: SITE_CONFIG.address },
+  { icon: MapPin, label: 'Office', value: SITE_CONFIG.address },
   { icon: Clock, label: 'Open daily', value: '7:30 AM – 10:30 PM' },
 ];
 

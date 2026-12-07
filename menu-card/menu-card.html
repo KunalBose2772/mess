@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student's Mess — Menu &amp; Meal Plans</title>
+<!-- To edit: change the text below, open this file in Chrome or Edge, then Print > Save as PDF (A4, margins none, background graphics on). -->
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{--g950:#081a10;--g900:#0e2a1a;--g700:#1d4d30;--gold:#c4973a;--gold3:#e2c178;--gold7:#82611a;--ivory:#fbf8f2;--paper:#f4eee2;--line:#e6dfd1;--ink:#13231a;--body:#4a554e;--veg:#1f8a4c;--nonveg:#a8431d}
+  @page{size:A4;margin:0}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-family:Figtree,'Segoe UI',sans-serif;color:var(--body);font-size:10.5pt;line-height:1.45;background:#777}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;color:var(--ink);font-weight:600;letter-spacing:-.01em;line-height:1.15}
+  .page{width:210mm;height:297mm;overflow:hidden;position:relative;background:var(--ivory);display:flex;flex-direction:column;break-after:page}
+  .pad{padding:0 13mm}
+  .eyebrow{font-size:8.5pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold7);display:flex;align-items:center;gap:3mm;justify-content:center}
+  .eyebrow::before,.eyebrow::after{content:"";width:9mm;height:.3mm;background:var(--gold)}
+  .title{text-align:center;margin-bottom:5mm}
+  .title h2{font-size:23pt;margin-top:1.5mm}
+  .title p{margin-top:1.5mm}
+  .dot{display:inline-block;width:3.4mm;height:3.4mm;border:.45mm solid var(--veg);border-radius:.6mm;position:relative;flex:none;vertical-align:-.4mm}
+  .dot::after{content:"";position:absolute;inset:.6mm;border-radius:50%;background:var(--veg)}
+  .dot.nv{border-color:var(--nonveg)}.dot.nv::after{background:var(--nonveg)}
+
+  .foot{margin-top:auto;background:var(--g900);color:#fff;border-top:1mm solid var(--gold);padding:4.5mm 13mm;display:flex;justify-content:space-between;align-items:center;gap:6mm}
+  .foot b{display:block;font-size:13.5pt;color:var(--gold3);font-weight:700}
+  .foot small{font-size:8.5pt;color:#c9d3cc;display:block}
+  .foot .r{text-align:right}
+
+  /* Cover */
+  .cover{background:var(--g900);text-align:center;padding:8mm 13mm 7mm;position:relative}
+  .cover img{width:128mm;height:auto;display:block;margin:0 auto}
+  .cover p{color:var(--gold3);font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:500;font-size:14pt;margin-top:1mm}
+  .photo{height:65mm;background:url('../public/images/hero.png') right 68%/cover;border-top:1mm solid var(--gold);border-bottom:1mm solid var(--gold)}
+  table.plans{width:100%;border-collapse:separate;border-spacing:0;border:.3mm solid var(--line);border-radius:3.5mm;overflow:hidden;background:#fff}
+  .plans th{background:var(--g900);color:#fff;font-size:10pt;font-weight:600;padding:3mm 4mm;text-align:center}
+  .plans th:first-child{text-align:left}
+  .plans th .dot{background:#fff;margin-right:1.5mm}
+  .plans td{padding:3.4mm 4mm;border-top:.3mm solid var(--line);text-align:center}
+  .plans td:first-child{text-align:left;width:44%}
+  .plans h3{font-size:14pt}
+  .plans small{font-size:9pt}
+  .price{font-family:Fraunces,Georgia,serif;font-size:21pt;font-weight:700;color:var(--ink);line-height:1.1}
+  .plans tr.pop td{background:#fbf6e9}
+  .tag{display:inline-block;background:var(--gold);color:var(--g950);font-size:7pt;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border-radius:5mm;padding:.4mm 2.2mm;margin-left:2mm;vertical-align:1mm;font-family:Figtree,sans-serif}
+  .note{text-align:center;font-size:9.5pt;margin-top:3mm}
+  .chips{display:flex;justify-content:center;gap:2.5mm;margin-top:3mm;flex-wrap:wrap}
+  .chips span{border:.3mm solid var(--line);background:var(--paper);border-radius:8mm;padding:1mm 3.5mm;font-size:9pt;font-weight:600;color:var(--ink)}
+
+  /* Weekly menu */
+  .head{background:var(--g900);padding:4mm 13mm;display:flex;justify-content:space-between;align-items:center;border-bottom:1mm solid var(--gold);margin-bottom:6mm}
+  .head img{width:52mm;display:block}
+  .head div{text-align:right;color:#c9d3cc;font-size:9pt}
+  .head b{display:block;color:var(--gold3);font-size:13pt}
+  table.week{width:100%;border-collapse:separate;border-spacing:0;border:.3mm solid var(--line);border-radius:3.5mm;overflow:hidden;background:#fff;table-layout:fixed;font-size:9.6pt;line-height:1.4}
+  .week th{background:var(--g900);color:#fff;text-align:left;padding:2.8mm 3mm;font-size:10pt;font-weight:600;vertical-align:top}
+  .week th small{display:block;color:var(--gold3);font-size:8pt;font-weight:500}
+  .week td{padding:3.75mm 3mm;border-top:.3mm solid var(--line);vertical-align:top}
+  .week tr:nth-child(even) td{background:#fcfaf5}
+  .week td:first-child{background:var(--paper)}
+  .week h3{font-size:11.5pt}
+  .week strong{display:block;margin-bottom:.3mm;color:var(--ink);font-weight:700}
+  .nvbox{display:block;margin-top:1.5mm;border-left:.8mm solid var(--nonveg);background:#fbeee8;color:#7c2f13;padding:1mm 2mm;border-radius:0 1mm 1mm 0}
+  .nvbox b{font-weight:700}
+  .badge{display:inline-block;margin-top:1.5mm;font-size:7pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:5mm;padding:.5mm 2mm;background:#e5f3ea;color:var(--veg)}
+  .badge.nv{background:#fbeee8;color:var(--nonveg)}
+
+  /* Plates & terms */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:5mm}
+  .card{background:#fff;border:.3mm solid var(--line);border-radius:3.5mm;padding:4.5mm 5mm}
+  .card h3{font-size:13.5pt;display:flex;align-items:center;gap:2.5mm;padding-bottom:2.5mm;border-bottom:.5mm solid var(--gold);margin-bottom:1mm}
+  .plate{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;padding:1.9mm 0;border-bottom:.3mm dashed var(--line)}
+  .plate:last-child{border-bottom:0}
+  .plate strong{color:var(--ink);font-size:10.5pt;font-weight:700;display:block}
+  .plate small{font-size:8.6pt;display:block;line-height:1.35}
+  .plate b{font-family:Fraunces,Georgia,serif;font-size:14pt;color:var(--ink)}
+  .terms{margin-top:4.5mm;grid-template-columns:1fr 1fr}
+  .card ul{list-style:none;font-size:9.6pt}
+  .card li{padding:1.3mm 0 1.3mm 4mm;position:relative}
+  .card li::before{content:"";position:absolute;left:0;top:3.3mm;width:1.5mm;height:1.5mm;border-radius:50%;background:var(--gold)}
+  .card li b{color:var(--ink)}
+  .cta{margin:4.5mm 13mm 0;background:var(--g900);border-radius:4mm;padding:5mm 6mm;display:flex;gap:6mm;align-items:center;color:#c9d3cc}
+  .cta .t{flex:1}
+  .cta h2{color:#fff;font-size:19pt}
+  .cta .num{display:block;color:var(--gold3);font-size:18pt;font-weight:700;margin-top:2mm}
+  .qr{background:#fff;border-radius:3mm;padding:3mm;width:33mm;text-align:center;color:var(--ink);font-size:8pt;font-weight:700;line-height:1.25}
+  .qr img{width:27mm;height:27mm;display:block;margin:0 auto 2mm}
+  @media screen{.page{margin:6mm auto}}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: cover and monthly plans -->
+<section class="page">
+  <header class="cover">
+    <img src="logo.png" alt="Student's Mess — Home Style Meals, since 1999">
+    <p>Ghar jaisa khana, cooked fresh in Ranchi every day</p>
+  </header>
+  <div class="photo"></div>
+  <div class="pad" style="margin-top:6mm">
+    <div class="title"><div class="eyebrow">30-day cycle</div><h2>Monthly Meal Plans</h2></div>
+    <table class="plans">
+      <tr><th>Plan</th><th><span class="dot"></span>Pure Veg</th><th><span class="dot nv"></span>Non-Veg</th></tr>
+      <tr><td><h3>1 Meal a Day</h3><small>Lunch or dinner · 30 meals</small></td>
+          <td><div class="price">₹2,200</div><small>₹73 per meal</small></td>
+          <td><div class="price">₹2,500</div><small>₹83 per meal</small></td></tr>
+      <tr class="pop"><td><h3>2 Meals a Day<span class="tag">Popular</span></h3><small>Lunch + dinner · 60 meals</small></td>
+          <td><div class="price">₹4,200</div><small>₹70 per meal</small></td>
+          <td><div class="price">₹4,500</div><small>₹75 per meal</small></td></tr>
+      <tr><td><h3>3 Meals a Day</h3><small>Breakfast, lunch + dinner · 90 meals</small></td>
+          <td><div class="price">₹6,000</div><small>₹67 per meal</small></td>
+          <td><div class="price">₹6,300</div><small>₹70 per meal</small></td></tr>
+    </table>
+    <p class="note">Every lunch and dinner comes with rotating sabzi, dal, steamed rice and 4 fresh chapatis.<br>Non-veg plans include <b>4 non-veg meals a week</b> at no extra charge.</p>
+    <div class="chips"><span>RO-filtered water</span><span>Sunflower oil</span><span>No artificial colour or soda</span><span>Separate veg utensils</span></div>
+  </div>
+  <footer class="foot">
+    <a href="https://wa.me/918893489649"><small>Call or WhatsApp</small><b>+91 88934 89649</b></a>
+    <div class="r"><a href="https://studentsmessranchi.in"><b>studentsmessranchi.in</b></a><small>FSSAI Reg. No. 21121016000390</small></div>
+  </footer>
+</section>
+
+<!-- PAGE 2: weekly menu -->
+<section class="page">
+  <header class="head">
+    <img src="logo.png" alt="Student's Mess">
+    <div><a href="https://wa.me/918893489649"><b>+91 88934 89649</b></a><a href="https://studentsmessranchi.in/todays-menu">studentsmessranchi.in/todays-menu</a></div>
+  </header>
+  <div class="pad">
+    <div class="title"><div class="eyebrow">Monday to Sunday</div><h2>Weekly Rotating Menu</h2></div>
+    <table class="week">
+      <colgroup><col style="width:14%"><col style="width:22%"><col style="width:32%"><col style="width:32%"></colgroup>
+      <tr><th>Day</th><th>Breakfast<small>7:30 – 10:00 AM</small></th><th>Lunch<small>11:30 AM – 3:30 PM</small></th><th>Dinner<small>7:30 – 10:30 PM</small></th></tr>
+      <tr><td><h3>Mon</h3><span class="badge">Veg</span></td>
+        <td><strong>Stuffed Tawa Paratha</strong>Fresh curd, mango pickle</td>
+        <td><strong>Seasonal Sabzi</strong>Arhar dal tadka, 4 phulkas, basmati rice, aloo bhujia, salad, papad</td>
+        <td><strong>Mix Veg Sabzi</strong>Yellow dal fry in desi ghee, 4 tawa rotis, rice, salad, mint chutney</td></tr>
+      <tr><td><h3>Tue</h3><span class="badge">Veg</span></td>
+        <td><strong>Idli Sambar</strong>Coconut chutney</td>
+        <td><strong>Seasonal Sabzi Fry</strong>Chana dal fry, 4 butter rotis, basmati rice, bhujia, boondi raita, papad</td>
+        <td><strong>Kadhai Bhindi / Aloo Shimla Mirch</strong>Moong dal tadka, 4 chapatis, rice, salad, pickle</td></tr>
+      <tr><td><h3>Wed</h3><span class="badge nv">Fish day</span></td>
+        <td><strong>Khasta Kachori</strong>Tangy aloo masala gravy</td>
+        <td><strong>Matar Paneer Masala</strong>Moong-masoor dal, 4 rotis, rice, bhujia, papad<span class="nvbox"><b>Non-veg:</b> Ranchi Rohu Fish Curry</span></td>
+        <td><strong>Aloo Gobi Matar</strong>Panchmel dal tadka, 4 chapatis, rice, kachumber salad, pickle</td></tr>
+      <tr><td><h3>Thu</h3><span class="badge">Veg</span></td>
+        <td><strong>Chole Bhature</strong>Pickled onions, chutney</td>
+        <td><strong>Seasonal Sabzi</strong>Toor dal in desi ghee, 4 chapatis, rice, bhujia, fresh curd, pickle</td>
+        <td><strong>Aloo Parwal / Lauki Chana Dal</strong>Dal tadka, 4 phulkas, rice, salad, mint chutney</td></tr>
+      <tr><td><h3>Fri</h3><span class="badge nv">Egg + biryani</span></td>
+        <td><strong>Poha &amp; Veg Upma</strong>Peanuts, sev</td>
+        <td><strong>Dal Bhaat Chokha</strong>Ghee tadka, rotis, bhujia, papad<span class="nvbox"><b>Non-veg:</b> Homestyle Egg Curry</span></td>
+        <td><strong>Shahi Veg Dum Biryani</strong>Raita, salan<span class="nvbox"><b>Non-veg:</b> Hyderabadi Chicken Dum Biryani</span></td></tr>
+      <tr><td><h3>Sat</h3><span class="badge">Veg</span></td>
+        <td><strong>Dhuska</strong>Black chana ghugni</td>
+        <td><strong>Seasonal Sabzi</strong>Yellow dal fry, 4 chapatis, rice, bhujia, masala onion salad, pickle</td>
+        <td><strong>Aloo Gajar Matar / Seasonal Curry</strong>Masoor dal tadka or ghee khichdi, 4 rotis, rice, papad</td></tr>
+      <tr><td><h3>Sun</h3><span class="badge nv">Special</span></td>
+        <td><strong>Puri Sabji</strong>Sweet sooji halwa</td>
+        <td><strong>Special Seasonal Sabzi</strong>Dal tadka in desi ghee, 4 phulkas, jeera pulao or rice, bhujia, papad</td>
+        <td><strong>Shahi Paneer</strong>4 butter rotis, rice, gulab jamun<span class="nvbox"><b>Non-veg:</b> Dehati Chicken Curry</span></td></tr>
+    </table>
+    <p class="note">Seasonal vegetables may change with market availability. Today's menu is updated on our website.</p>
+  </div>
+  <footer class="foot">
+    <a href="https://studentsmessranchi.in/monthly-meal-plans"><small>See all plans online</small><b>studentsmessranchi.in</b></a>
+    <div class="r"><small>Office: Nizam Nagar, Hindpiri, Ranchi 834001</small><small>Delivering all 7 days</small></div>
+  </footer>
+</section>
+
+<!-- PAGE 3: single plates, terms, contact -->
+<section class="page">
+  <header class="head">
+    <img src="logo.png" alt="Student's Mess">
+    <div><a href="https://wa.me/918893489649"><b>+91 88934 89649</b></a><a href="https://studentsmessranchi.in">studentsmessranchi.in</a></div>
+  </header>
+  <div class="pad">
+    <div class="title"><div class="eyebrow">Try before you subscribe</div><h2>Single Plates</h2></div>
+    <div class="cols">
+      <div class="card"><h3><span class="dot"></span>Pure Veg</h3>
+        <div class="plate"><div><strong>Breakfast Plate</strong><small>Morning dish with sides</small></div><b>₹60</b></div>
+        <div class="plate"><div><strong>Dal Bhaat Chokha</strong><small>Ghee dal, rice, chokha, papad</small></div><b>₹80</b></div>
+        <div class="plate"><div><strong>Standard Veg Thali</strong><small>Rice, 4 rotis, dal, sabzi, bhujia</small></div><b>₹90</b></div>
+        <div class="plate"><div><strong>Veg Dum Biryani</strong><small>With raita and mirchi salan</small></div><b>₹120</b></div>
+        <div class="plate"><div><strong>Paneer Thali</strong><small>Shahi paneer, jeera rice, gulab jamun</small></div><b>₹130</b></div>
+      </div>
+      <div class="card"><h3><span class="dot nv"></span>Non-Veg</h3>
+        <div class="plate"><div><strong>Egg Curry Thali</strong><small>Rice or 4 rotis, dal, sides</small></div><b>₹110</b></div>
+        <div class="plate"><div><strong>Rohu Fish Curry Thali</strong><small>Mustard gravy, rice, bhujia, papad</small></div><b>₹140</b></div>
+        <div class="plate"><div><strong>Chicken Dum Biryani</strong><small>With raita and salan</small></div><b>₹150</b></div>
+        <div class="plate"><div><strong>Dehati Chicken Thali</strong><small>Slow-cooked chicken, rice or rotis, dal</small></div><b>₹150</b></div>
+      </div>
+    </div>
+    <div class="cols terms">
+      <div class="card"><h3>Delivery</h3><ul>
+        <li><b>Doorstep delivery for everyone,</b> even a single subscriber.</li>
+        <li><b>Hostels, PGs and offices:</b> everyone's meals delivered together at an agreed time.</li>
+        <li><b>Bulk and events</b> (50 to 500+ plates): custom quotes across Ranchi.</li>
+      </ul></div>
+      <div class="card"><h3>Payment &amp; Pause</h3><ul>
+        <li><b>100% advance each month:</b> UPI, net banking or cash.</li>
+        <li><b>12 hours' WhatsApp notice:</b> before 8 PM for the next day's lunch, before 8 AM for that day's dinner.</li>
+        <li><b>Pause up to 5 days a month;</b> your plan end date moves forward.</li>
+      </ul></div>
+    </div>
+  </div>
+  <div class="cta">
+    <div class="t">
+      <h2>Start your meal plan</h2>
+      <p>Send us your area and preferred plan on WhatsApp.</p>
+      <a class="num" href="https://wa.me/918893489649">+91 88934 89649</a>
+    </div>
+    <a class="qr" href="https://wa.me/918893489649"><img src="qr-whatsapp.svg" alt="WhatsApp QR code">Scan to WhatsApp</a>
+    <a class="qr" href="https://share.google/LUy3lG1RSVFTSj9K1"><img src="qr-review.svg" alt="Google reviews QR code">Scan to review us</a>
+  </div>
+  <footer class="foot">
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Student%27s+Mess+Nizam+Nagar+Hindpiri+Ranchi"><small>Office</small><b style="font-size:11.5pt">Nizam Nagar, Hindpiri, Ranchi 834001</b></a>
+    <div class="r"><small>info@studentsmessranchi.in</small><small>FSSAI Reg. No. 21121016000390</small></div>
+  </footer>
+</section>
+</body>
+</html>

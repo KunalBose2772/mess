@@ -9,7 +9,7 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { BLOG_POSTS, blogCover, getBlogPostBySlug } from '@/data/blog';
-import { LOWEST_PER_MEAL, POLICY, formatInr } from '@/data/pricing';
+import { LOWEST_PER_MEAL, formatInr } from '@/data/pricing';
 import { SITE_CONFIG, whatsappUrl } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 
@@ -97,8 +97,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <p className="eyebrow">From the kitchen</p>
             <h2 className="mt-1 font-display text-2xl text-ivory">Home food, without the cooking.</h2>
             <p className="mt-2 text-[0.9375rem] leading-relaxed text-ivory/70">
-              Monthly plans from {formatInr(LOWEST_PER_MEAL)} a meal. Pick up from Hindpiri, or get it delivered for
-              groups of {POLICY.deliveryMinGroup}+.
+              Monthly plans from {formatInr(LOWEST_PER_MEAL)} a meal. Delivered to your door, even if you subscribe on your own.
             </p>
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
               <ButtonLink href="/monthly-meal-plans" variant="accent" size="md">

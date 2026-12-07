@@ -37,7 +37,7 @@ export function BulkSpotlightSection() {
             </h2>
             <p className="text-lead mt-4 text-ivory/70">
               Daily lunches for offices, meal supply for hostels and coaching batches, and catering for poojas and
-              family functions — cooked fresh in our Hindpiri kitchen and dispatched hot across Ranchi.
+              family functions — cooked fresh in our kitchen and dispatched hot across Ranchi.
             </p>
 
             <ul className="mt-6 flex flex-wrap gap-2">

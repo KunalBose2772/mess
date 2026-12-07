@@ -30,12 +30,10 @@ const HEADINGS: Record<EnquiryDetail['intent'], { eyebrow: string; title: string
   },
 };
 
-type Mode = 'pickup' | 'delivery';
 
 export function EnquiryModal() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [detail, setDetail] = useState<EnquiryDetail | null>(null);
-  const [mode, setMode] = useState<Mode>('pickup');
   const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
@@ -52,7 +50,6 @@ export function EnquiryModal() {
       setFormError(null);
       setDone(null);
       setSubmitting(false);
-      setMode('pickup');
       const dialog = dialogRef.current;
       if (dialog && !dialog.open) {
         dialog.showModal();
@@ -105,7 +102,6 @@ export function EnquiryModal() {
           area: String(data.get('area') ?? ''),
           subject,
           message: [
-            intent === 'subscribe' ? `Wants: ${mode === 'pickup' ? 'Self-pickup' : 'Group delivery (5+)'}` : '',
             String(data.get('note') ?? ''),
           ]
             .filter(Boolean)
@@ -244,39 +240,6 @@ export function EnquiryModal() {
                     <option value="Other">Somewhere else</option>
                   </select>
                 </Field>
-
-                {intent === 'subscribe' && (
-                  <fieldset>
-                    <legend className="mb-1.5 text-sm font-medium text-brand-900">How will you get your meals?</legend>
-                    <div className="grid grid-cols-2 gap-2">
-                      {(
-                        [
-                          ['pickup', 'Self-pickup', 'Hindpiri kitchen'],
-                          ['delivery', 'Delivery', 'Groups of 5+'],
-                        ] as const
-                      ).map(([value, label, hint]) => (
-                        <label
-                          key={value}
-                          className={cn(
-                            'flex cursor-pointer flex-col rounded-xl border px-3.5 py-2.5 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-gold-500',
-                            mode === value ? 'border-brand-900 bg-brand-900 text-ivory' : 'border-line hover:border-brand-900/40'
-                          )}
-                        >
-                          <input
-                            type="radio"
-                            name="mode"
-                            value={value}
-                            checked={mode === value}
-                            onChange={() => setMode(value)}
-                            className="sr-only"
-                          />
-                          <span className="text-sm font-semibold">{label}</span>
-                          <span className={cn('text-xs', mode === value ? 'text-ivory/65' : 'text-muted')}>{hint}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                )}
 
                 {intent === 'bulk' && (
                   <Field label="People / plates per day, and anything else" htmlFor="enq_note" optional>

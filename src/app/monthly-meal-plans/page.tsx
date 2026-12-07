@@ -49,7 +49,7 @@ const STEPS = [
   {
     num: '02',
     title: 'Confirm on WhatsApp',
-    desc: 'Send your meal times and whether you will pick up in Hindpiri or need group delivery.',
+    desc: 'Send your meal times and your delivery address.',
   },
   {
     num: '03',

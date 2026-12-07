@@ -13,11 +13,11 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: "Customer Reviews | Student's Mess Ranchi",
   description:
-    "Read and write Google reviews for Student's Mess, a family-run mess and tiffin service in Hindpiri, Ranchi, since 1999.",
+    "Read and write Google reviews for Student's Mess, a family-run mess and tiffin service in Ranchi, since 1999.",
   path: '/reviews',
 });
 
-const SHARE_MSG = `I eat at Student's Mess in Hindpiri, Ranchi. Home-style food, monthly plans and takeaway. See their reviews: ${SITE_CONFIG.googleReviewsUrl}`;
+const SHARE_MSG = `I eat at Student's Mess in Ranchi. Home-style food, monthly plans and takeaway. See their reviews: ${SITE_CONFIG.googleReviewsUrl}`;
 
 export default function ReviewsPage() {
   return (

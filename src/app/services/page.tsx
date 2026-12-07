@@ -4,7 +4,7 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
 import { GROUP_SERVICES, PERSONAL_SERVICES } from '@/data/services';
-import { LOWEST_PER_MEAL, POLICY, formatInr } from '@/data/pricing';
+import { LOWEST_PER_MEAL, formatInr } from '@/data/pricing';
 import { whatsappUrl } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 
@@ -28,7 +28,7 @@ export default function ServicesIndexPage() {
           </>
         }
         breadcrumbs={[{ label: 'Services' }]}
-        subtitle={`Daily tiffin for one person, or lunch for a whole office. Monthly plans from ${formatInr(LOWEST_PER_MEAL)} a meal, and custom quotes for groups of ${POLICY.deliveryMinGroup} or more.`}
+        subtitle={`Daily tiffin for one person, or lunch for a whole office. Monthly plans from ${formatInr(LOWEST_PER_MEAL)} a meal, and custom quotes for groups.`}
       />
 
       <Section tone="ivory">
@@ -40,7 +40,7 @@ export default function ServicesIndexPage() {
               Meals for <em>one person</em>.
             </>
           }
-          subtitle="Monthly plans or single plates, with pickup from our Hindpiri kitchen."
+          subtitle="Monthly plans or single plates, delivered to your door."
         />
         <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {PERSONAL_SERVICES.map((s, i) => (
@@ -58,7 +58,7 @@ export default function ServicesIndexPage() {
               Teams, residents and <em>events</em>.
             </>
           }
-          subtitle={`Delivered hot to your address, from ${POLICY.deliveryMinGroup} people upward. Priced on headcount and frequency.`}
+          subtitle={"Delivered hot to your address. Priced on headcount and frequency."}
         />
         <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
           {GROUP_SERVICES.map((s, i) => (

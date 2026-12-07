@@ -4,10 +4,10 @@
     "name": "Hindpiri",
     "landmarks": "Plaza Cinema, Hindpiri Mosque, Guru Nanak School",
     "focus": "Student rooms, local bachelors, family takeaway orders",
-    "intro": "Located near our central kitchen, Hindpiri is one of our primary serving zones. We provide swift delivery of fresh daily lunch and dinner boxes to students, PG residents, and local families who seek authentic, home-cooked food without the hassle of cooking.",
+    "intro": "Hindpiri is home to our office and one of our main delivery areas. We deliver fresh daily lunch and dinner boxes to students, PG residents, and local families who want home-cooked food without the hassle of cooking.",
     "adjacent": ["main-road", "lalpur", "upper-bazar", "doranda"],
-    "faq_q": "What is the delivery charge for tiffin delivery in Hindpiri?",
-    "faq_a": "Hindpiri is right next to our kitchen, so most subscribers here simply walk over and pick up. Delivery is available for groups of 5 or more."
+    "faq_q": "Do you deliver tiffin in Hindpiri?",
+    "faq_a": "Yes, we deliver in Hindpiri, including to single subscribers. Message us your address to start."
   },
   "upper-bazar": {
     "slug": "upper-bazar",
@@ -17,7 +17,7 @@
     "intro": "As the commercial retail hub of Ranchi, Upper Bazar has hundreds of businesses. We serve hot, fresh vegetarian and non-vegetarian lunches to shopkeepers, staff, and wholesale market offices who miss home food during their long working hours.",
     "adjacent": ["hindpiri", "main-road", "ratu-road", "lalpur"],
     "faq_q": "Can you deliver lunch to shops in Upper Bazar?",
-    "faq_a": "Yes, for groups of 5 or more we deliver lunch boxes in Upper Bazar at a fixed time agreed with you."
+    "faq_a": "Yes, we deliver lunch boxes in Upper Bazar at a time agreed with you."
   },
   "lalpur": {
     "slug": "lalpur",
@@ -46,8 +46,8 @@
     "focus": "Showroom staff, bank employees, offices, shoppers",
     "intro": "Running through the heart of Ranchi, Main Road is lined with retail showrooms, banks, and shopping complexes. We deliver freshly prepared, warm lunches daily to retail staffs, corporate branches, and bank workers along Main Road.",
     "adjacent": ["hindpiri", "upper-bazar", "doranda", "lalpur"],
-    "faq_q": "Can showroom staff order takeaway for pickup?",
-    "faq_a": "Yes, our central kitchen is highly accessible from Main Road. Showroom employees can call ahead to place their order and pick it up hot."
+    "faq_q": "Can showroom staff on Main Road order a meal?",
+    "faq_a": "Yes. Call or WhatsApp ahead and we will confirm delivery to your showroom."
   },
   "kokar": {
     "slug": "kokar",
@@ -116,8 +116,8 @@
     "focus": "Travelers, transport workers, bus stand offices, local PGs",
     "intro": "Kantatoli houses Ranchi's largest bus terminus, Khadgarha. We supply daily catering to transport agency offices, business staffs, and quick takeaway meals to travelers passing through Kantatoli.",
     "adjacent": ["kokar", "bariatu", "lowadih", "booty-more"],
-    "faq_q": "Can travelers pre-order food for pickup at Kantatoli bus stand?",
-    "faq_a": "Yes, you can call us 1 hour in advance, and we will keep your takeaway food box ready for pickup as you pass through Kantatoli."
+    "faq_q": "Can travelers pre-order food near Kantatoli bus stand?",
+    "faq_a": "Yes, call us 1 hour in advance and we will confirm delivery of your meal box near Kantatoli."
   },
   "booty-more": {
     "slug": "booty-more",

@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
               <p>When you send an enquiry, request a call back or ask for a quote, we collect:</p>
               <ul>
                 <li>your name and phone number;</li>
-                <li>your area or address, and whether you want pickup or delivery;</li>
+                <li>your area or delivery address;</li>
                 <li>anything you choose to add, such as an email address, organisation name, headcount or a note.</li>
               </ul>
               <p>

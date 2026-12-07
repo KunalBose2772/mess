@@ -40,7 +40,7 @@ export function HeroSection() {
           <div className="lg:col-span-7">
             <p className="eyebrow flex animate-fade-up items-center gap-2.5 !text-gold-300">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-gold-400" />
-              Family kitchen · Hindpiri, Ranchi
+              Family kitchen · Ranchi
             </p>
 
             <h1 className="text-display mt-4 max-w-[15ch] animate-rise text-ivory">

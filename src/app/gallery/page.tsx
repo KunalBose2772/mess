@@ -6,7 +6,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: "Gallery | Food & Kitchen Photos | Student's Mess Ranchi",
   description:
-    "Photos of Student's Mess, Ranchi: veg and non-veg thalis, takeaway lunch boxes, packed bulk orders and our kitchen in Hindpiri.",
+    "Photos of Student's Mess, Ranchi: veg and non-veg thalis, takeaway lunch boxes, packed bulk orders and our kitchen.",
   keywords:
     'lunch box ranchi, lunchbox ranchi, mess in ranchi, tiffin service in ranchi, lunch box service, mess menu, tiffin services near me, best tiffin service ranchi',
   path: '/gallery',

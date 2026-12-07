@@ -13,7 +13,7 @@ const STEPS = [
   },
   {
     title: 'Eat well from tomorrow',
-    body: 'Collect hot from our Hindpiri kitchen, or get it delivered if your building has five or more members.',
+    body: 'Your meals arrive hot at your door, even if you subscribe on your own.',
   },
 ];
 

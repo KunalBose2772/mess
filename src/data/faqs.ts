@@ -4,7 +4,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     iconKey: 'motorcycle',
     q: 'Do you deliver food or is it takeaway/dine-in only?',
-    a: 'Monthly subscriptions for a <strong>single person (1 subscriber) are strictly active on a self-pickup basis</strong> from our kitchen counter in Hindpiri. <strong>Doorstep delivery is only available for a minimum of five (5) subscriptions/people</strong> in the same area or building, or for bulk/institutional contract deliveries.',
+    a: 'Yes, we deliver. Monthly plans come with <strong>doorstep delivery, even for a single subscriber</strong>, as well as for groups, offices and bulk contracts.',
   },
   {
     iconKey: 'briefcase',
@@ -46,7 +46,7 @@ export const HOME_FAQS: FaqItem[] = [
 export const PLANS_FAQS: FaqItem[] = [
   {
     q: 'Do you deliver individual/single tiffin subscriptions?',
-    a: 'No. Monthly tiffin subscriptions for a <strong>single person (1 subscriber) are strictly active on a self-pickup basis</strong> from our kitchen counter in Hindpiri. <strong>Doorstep delivery is only available for a minimum of five (5) subscriptions/people</strong> in the same building/area, or for bulk/corporate catering contracts.',
+    a: 'Yes. We deliver to your door, <strong>even for a single subscription</strong>. Send us your address on WhatsApp to confirm your delivery time.',
   },
   {
     q: 'What is the pause policy? How do I skip meals?',
@@ -54,11 +54,11 @@ export const PLANS_FAQS: FaqItem[] = [
   },
   {
     q: 'When does delivery happen?',
-    a: 'Lunch is served 11:30 AM – 3:30 PM and dinner 7:30 – 10:30 PM. Delivery is for groups of 5 or more, at a fixed time we agree with you; individual plans are picked up from our kitchen.',
+    a: 'Lunch is served 11:30 AM – 3:30 PM and dinner 7:30 – 10:30 PM. We deliver at a time we agree with you.',
   },
   {
     q: 'What is your payment policy? Do you allow post-payments?',
-    a: 'No, we operate on a strict <strong>100% advance payment policy</strong> for all monthly subscription plans. Sourcing fresh ingredients and executing logistics daily requires upfront funding. We accept UPI (GPay, PhonePe, Paytm), Net Banking, or cash at our counter.',
+    a: 'No, we operate on a strict <strong>100% advance payment policy</strong> for all monthly subscription plans. Sourcing fresh ingredients and executing logistics daily requires upfront funding. We accept UPI (GPay, PhonePe, Paytm), Net Banking, or cash.',
   },
   {
     q: 'How do I search for reliable tiffin services near me and lunch box meals near me in Ranchi?',

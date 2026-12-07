@@ -11,7 +11,7 @@ import { JsonLd } from '@/components/ui/JsonLd';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { LOWEST_PER_MEAL, LOWEST_THALI, MEAL_TIMES, POLICY, formatInr } from '@/data/pricing';
+import { LOWEST_PER_MEAL, LOWEST_THALI, MEAL_TIMES, formatInr } from '@/data/pricing';
 import { GROUP_SERVICES, PERSONAL_SERVICES, SERVICES_LIST, getServiceBySlug, isPersonalService } from '@/data/services';
 import { SITE_CONFIG, whatsappUrl } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   return buildMetadata({
     title: `${service.title} | Student's Mess`,
-    description: `${service.description} Family-run kitchen in Hindpiri, Ranchi, since 1999.`,
+    description: `${service.description} Family-run kitchen in Ranchi since 1999.`,
     keywords:
       'tiffin service in ranchi, mess in ranchi, tiffin services near me, lunch box service, mess menu, lunch service, lunch box ranchi, best tiffin service ranchi, ranchi mess service',
     path: `/services/${slug}`,
@@ -49,10 +49,10 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
         ['Single thali', `From ${formatInr(LOWEST_THALI)}`],
         ['Lunch', MEAL_TIMES.lunch],
         ['Dinner', MEAL_TIMES.dinner],
-        ['Pickup', 'Nizam Nagar, Hindpiri'],
+        ['Delivery', 'To your door'],
       ]
     : [
-        ['Minimum', `${POLICY.deliveryMinGroup} people for delivery`],
+        ['Delivery', 'Doorstep, at an agreed time'],
         ['Pricing', 'Quoted on headcount and frequency'],
         ['Meals', 'Breakfast, lunch and/or dinner'],
         ['Payment', 'In advance, billed monthly'],
@@ -183,7 +183,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
             Home food, <span>without the cooking</span>.
           </>
         }
-        subtitle="Family-run in Hindpiri since 1999. Tell us what you need and we'll take it from there."
+        subtitle="Family-run in Ranchi since 1999. Tell us what you need and we'll take it from there."
         primaryCta={personal ? { href: '/monthly-meal-plans', label: 'See monthly plans' } : { href: '/bulk-orders#quote-form', label: 'Get a quote' }}
         secondaryCta={{ href: '/todays-menu', label: 'Today’s menu' }}
       />

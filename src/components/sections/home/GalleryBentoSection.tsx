@@ -21,7 +21,7 @@ export function GalleryBentoSection() {
             Nothing to hide, <em>everything</em> to show.
           </>
         }
-        subtitle="You are always welcome to visit our kitchen in Nizam Nagar, Hindpiri and see how your food is made."
+        subtitle="A look at how your food is prepared and packed."
         action={<ArrowLink href="/gallery">Open the gallery</ArrowLink>}
       />
 

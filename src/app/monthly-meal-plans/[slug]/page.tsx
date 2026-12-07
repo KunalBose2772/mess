@@ -127,11 +127,11 @@ export default async function PlanPage({ params }: Props) {
     ? [
         ['Meals', `${MEAL_LABEL[plan.meals]} · ${mealsPerMonth(plan.meals)} a month`],
         ['Timings', plan.menuMeals.map((m) => `${m[0].toUpperCase()}${m.slice(1)} ${MEAL_TIMES[m]}`).join('\n')],
-        ['Pickup', `${POLICY.pickup}. Delivery for groups of ${POLICY.deliveryMinGroup}+`],
+        ['Delivery', POLICY.delivery],
         ['Payment', `${POLICY.payment}. Pause up to ${POLICY.maxPauseDaysPerMonth} days a month`],
       ]
     : [
-        ['Who', `${POLICY.deliveryMinGroup} or more people at one address`],
+        ['Who', 'Offices, PGs, hostels and teams'],
         ['Meals', 'Breakfast, lunch, dinner or any mix'],
         ['Delivery', 'Doorstep, at the time your team eats'],
         ['Billing', 'One monthly bill, UPI or bank transfer'],
@@ -240,7 +240,7 @@ export default async function PlanPage({ params }: Props) {
               >
                 <div>
                   <p className="font-display text-lg leading-snug text-brand-900">{p.title}</p>
-                  <p className="mt-1 text-sm text-soft">{p.meals ? MEAL_LABEL[p.meals] : `Delivery for ${POLICY.deliveryMinGroup}+`}</p>
+                  <p className="mt-1 text-sm text-soft">{p.meals ? MEAL_LABEL[p.meals] : 'One monthly bill'}</p>
                 </div>
                 <p className="flex items-center justify-between text-[0.9375rem] font-semibold text-heading">
                   {p.meals ? `From ${formatInr(Math.min(...p.diets.map((d) => MONTHLY_PRICES[d][p.meals!])))}/mo` : 'Custom quote'}

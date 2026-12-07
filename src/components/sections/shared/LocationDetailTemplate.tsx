@@ -9,7 +9,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { WhatsAppIcon } from '@/components/ui/Icons';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
-import { MEAL_TIMES, MONTHLY_PRICES, POLICY, formatInr, perMealPrice, type MealsPerDay } from '@/data/pricing';
+import { MEAL_TIMES, MONTHLY_PRICES, formatInr, perMealPrice, type MealsPerDay } from '@/data/pricing';
 import { SITE_CONFIG } from '@/data/site';
 import type { AreaItem, LocationDetail } from '@/types';
 
@@ -145,8 +145,8 @@ export function LocationDetailTemplate({ location, area }: LocationDetailTemplat
             </div>
 
             <p className="mt-3 text-[0.8125rem] leading-relaxed text-ivory/60">
-              Lunch {MEAL_TIMES.lunch} · Dinner {MEAL_TIMES.dinner}. Pickup from Hindpiri, or delivery in {area.name} for
-              groups of {POLICY.deliveryMinGroup}+.
+              Lunch {MEAL_TIMES.lunch} · Dinner {MEAL_TIMES.dinner}. Doorstep delivery in {area.name}, even for a
+              single subscriber.
             </p>
 
             <div className="mt-5 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">

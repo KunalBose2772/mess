@@ -48,7 +48,7 @@ const PAUSE_FAQ = {
 
 const DELIVERY_FAQ = {
   question: 'Is doorstep delivery included?',
-  answer: `Single subscriptions are self-pickup from our kitchen in Nizam Nagar, Hindpiri. Groups of ${POLICY.deliveryMinGroup} or more subscribers at the same address get doorstep delivery.`,
+  answer: `Yes. ${POLICY.delivery}. Send us your address on WhatsApp and we will agree a delivery time.`,
 };
 
 export const DEDICATED_PLANS: Record<string, PlanDetail> = {
@@ -224,24 +224,24 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
 
   'corporate-group-meal-plan': {
     slug: 'corporate-group-meal-plan',
-    title: 'Offices, PGs and groups of 5+',
+    title: 'Offices, PGs and groups',
     name: 'Group & office plan',
-    metaTitle: 'Group & Office Meal Plan Ranchi | Doorstep Tiffin Delivery for 5+',
-    metaDescription: `Doorstep tiffin delivery in Ranchi for offices, PGs, hostels and coaching institutes with ${POLICY.deliveryMinGroup} or more people. Custom timings, one monthly bill.`,
-    badge: `Delivery for ${POLICY.deliveryMinGroup}+`,
+    metaTitle: 'Group & Office Meal Plan Ranchi | Doorstep Tiffin Delivery',
+    metaDescription: `Doorstep tiffin delivery in Ranchi for offices, PGs, hostels and coaching institutes and teams of any size. Custom timings, one monthly bill.`,
+    badge: 'One monthly bill',
     diets: ['veg', 'nonveg'],
     image: '/images/gallery_pack.png',
     imageAlt: 'Sealed meal trays packed for a group order',
     tagline: 'Hot meals delivered to your office, PG or hostel at a time that suits you.',
-    overview: `Individual subscriptions are self-pickup, but any office, flat, PG, hostel or coaching institute with ${POLICY.deliveryMinGroup} or more people at one address gets doorstep delivery. Meals go out in insulated containers so they arrive hot, at the time your team eats.`,
+    overview: `Offices, flats, PGs, hostels and coaching institutes get doorstep delivery on one shared schedule and one bill. Meals go out in insulated containers so they arrive hot, at the time your team eats.`,
     suitableFor: [
       'Offices and startup teams that want daily lunch',
-      `Groups of ${POLICY.deliveryMinGroup}+ roommates or floor-mates in a PG`,
+      'Roommates or floor-mates in a PG',
       'Coaching institutes and hostels outsourcing daily meals',
       'Shops, showrooms and bank branches',
     ],
     features: [
-      `Doorstep delivery for ${POLICY.deliveryMinGroup} or more people at one address`,
+      'Doorstep delivery to one shared address',
       'Delivery time set to your lunch or shift hours',
       'Veg, non-veg or a mix, in any ratio',
       'One monthly bill, payable by UPI or bank transfer',
@@ -250,8 +250,8 @@ export const DEDICATED_PLANS: Record<string, PlanDetail> = {
     menuMeals: ['lunch', 'dinner'],
     faqs: [
       {
-        question: 'What is the minimum group size for delivery?',
-        answer: `${POLICY.deliveryMinGroup} or more subscribers at the same delivery address.`,
+        question: 'Is there a minimum group size for delivery?',
+        answer: 'No. We deliver even to a single subscriber; this plan suits teams that want one bill and a shared delivery time.',
       },
       {
         question: 'How is the price worked out?',

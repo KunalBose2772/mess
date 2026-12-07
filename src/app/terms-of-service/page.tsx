@@ -4,7 +4,7 @@ import { buildMetadata } from '@/lib/seo';
 
 export const metadata = buildMetadata({
   title: "Terms of Service | Student's Mess Ranchi",
-  description: "Terms for Student's Mess monthly meal plans, takeaway and bulk orders in Ranchi: payment, pausing, pickup and delivery.",
+  description: "Terms for Student's Mess monthly meal plans, takeaway and bulk orders in Ranchi: payment, pausing and delivery.",
   path: '/terms-of-service',
 });
 
@@ -16,8 +16,8 @@ export default function TermsPage() {
       summary={
         <p>
           Monthly plans are paid in full in advance and are non-refundable. You can pause up to {POLICY.maxPauseDaysPerMonth} days a month with{' '}
-          {POLICY.pauseNoticeHours} hours&apos; notice. Individual plans are picked up from our Hindpiri kitchen, and
-          delivery is for groups of {POLICY.deliveryMinGroup} or more.
+          {POLICY.pauseNoticeHours} hours&apos; notice. Meals are delivered to your address,
+          including single subscriptions.
         </p>
       }
       sections={[
@@ -27,8 +27,7 @@ export default function TermsPage() {
           body: (
             <>
               <p>
-                Monthly plans are paid 100% in advance, before the plan starts. We accept UPI, bank transfer or cash at
-                our counter. The prices on this website are current. If they change, the new price applies from your
+                Monthly plans are paid 100% in advance, before the plan starts. We accept UPI, bank transfer or cash. The prices on this website are current. If they change, the new price applies from your
                 next renewal, never in the middle of a paid month.
               </p>
               <p>A plan runs for one month from its start date, plus any days you have paused.</p>
@@ -47,16 +46,16 @@ export default function TermsPage() {
           ),
         },
         {
-          id: 'pickup',
-          title: 'Pickup & delivery',
+          id: 'delivery',
+          title: 'Delivery',
           body: (
             <>
               <p>
-                Individual plans and takeaway orders are collected from our kitchen in Nizam Nagar, Hindpiri. Lunch is
+                We deliver monthly plans and takeaway orders to your address. Lunch is
                 served {MEAL_TIMES.lunch} and dinner {MEAL_TIMES.dinner}, all seven days.
               </p>
               <p>
-                Delivery is available for {POLICY.deliveryMinGroup} or more people at the same address, at a time agreed
+                Delivery is available even for a single subscriber, at a time agreed
                 with us. We deliver to the agreed point, such as a PG entrance, office reception or security desk. If
                 we can&apos;t reach anyone there, the meal counts as served.
               </p>
@@ -92,7 +91,7 @@ export default function TermsPage() {
             <>
               <p>
                 All payments, for monthly plans, takeaway and bulk orders, are final. We don&apos;t offer refunds,
-                including for meals that are missed, not collected or cancelled.
+                including for meals that are missed, not received or cancelled.
               </p>
               <p>
                 If you can&apos;t eat with us for a few days, pause instead: up to {POLICY.maxPauseDaysPerMonth} days a

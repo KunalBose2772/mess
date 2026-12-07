@@ -91,7 +91,7 @@
       },
       {
         "q": "How do you keep the food hygienic?",
-        "a": "We cook fresh every day with RO-filtered water and keep separate counters and utensils for non-veg. You're welcome to visit our Hindpiri kitchen."
+        "a": "We cook fresh every day with RO-filtered water and keep separate counters and utensils for non-veg."
       }
     ]
   },
@@ -105,13 +105,13 @@
     "includes": [
       "Monthly plans for 1, 2 or 3 meals a day.",
       "Pause up to 5 days a month for exams or trips home.",
-      "Self-pickup from our Hindpiri kitchen (delivery for groups of 5 or more).",
+      "Doorstep delivery, including for a single subscriber.",
       "Simple food that tastes like home."
     ],
     "faqs": [
       {
         "q": "Do you deliver to a single student?",
-        "a": "No. Individual plans are self-pickup from our kitchen in Hindpiri. Delivery is available when 5 or more people at the same address subscribe together."
+        "a": "Yes. We deliver to your door, even if you are the only subscriber at your address."
       },
       {
         "q": "Can I pause my tiffin when I go home?",
@@ -182,12 +182,12 @@
       "Lunch served 11:30 AM – 3:30 PM, all 7 days.",
       "Sabzi, dal, rice and roti, changing every day.",
       "Monthly plans from ₹2,200, or single plates from ₹80.",
-      "Pickup from our kitchen, or delivery for groups of 5+."
+      "Doorstep delivery for one meal or many."
     ],
     "faqs": [
       {
         "q": "What time is lunch ready?",
-        "a": "Lunch is served from 11:30 AM to 3:30 PM every day at our Hindpiri kitchen."
+        "a": "Lunch is served from 11:30 AM to 3:30 PM every day."
       }
     ]
   },
@@ -202,7 +202,7 @@
       "Dinner served 7:30 – 10:30 PM, all 7 days.",
       "Roti, rice, dal and a seasonal sabzi.",
       "Chicken biryani on Friday and chicken curry on Sunday for non-veg plans.",
-      "Pickup from our kitchen, or delivery for groups of 5+."
+      "Doorstep delivery for one meal or many."
     ],
     "faqs": [
       {

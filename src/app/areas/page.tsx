@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowUpRight, MapPin, Store, Truck } from 'lucide-react';
+import { ArrowUpRight, MapPin, Home, Truck } from 'lucide-react';
 import { CtaBanner } from '@/components/ui/CtaBanner';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
@@ -12,7 +12,7 @@ import { buildMetadata } from '@/lib/seo';
 export const metadata = buildMetadata({
   title: "Areas We Serve Across Ranchi | Student's Mess",
   description:
-    'Home-style mess and tiffin service across 15 Ranchi localities, including Lalpur, Kanke, Doranda, Morabadi, Bariatu and Hindpiri. Pickup from Hindpiri or delivery for groups of 5+.',
+    'Home-style mess and tiffin service across 15 Ranchi localities, including Lalpur, Kanke, Doranda, Morabadi, Bariatu and Hindpiri. Doorstep delivery, even for a single subscriber.',
   keywords:
     'tiffin service in ranchi areas, mess in ranchi locations, tiffin service lalpur, tiffin service kanke, tiffin service doranda, mess near me ranchi',
   path: '/areas',
@@ -31,18 +31,18 @@ export default function AreasIndexPage() {
           </>
         }
         breadcrumbs={[{ label: 'Areas We Serve' }]}
-        subtitle="Pick up from our Hindpiri kitchen, or get it delivered to your hostel, PG, office or society when five or more of you sign up together."
+        subtitle="Doorstep delivery to your home, hostel, PG, office or society, even if you are subscribing on your own."
       />
 
       <Section tone="ivory">
         <div className="mb-8 grid gap-3 sm:grid-cols-2 lg:mb-10">
           <div className="flex gap-4 rounded-[1.25rem] border border-line bg-white p-4 sm:p-5">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-gold-500/10 text-gold-600">
-              <Store className="size-5" />
+              <Home className="size-5" />
             </span>
             <div>
-              <h2 className="font-display text-lg text-brand-900">Pickup, for anyone</h2>
-              <p className="mt-1 text-sm leading-snug text-soft">{POLICY.pickup}. Individual plans and takeaway.</p>
+              <h2 className="font-display text-lg text-brand-900">Delivery for one</h2>
+              <p className="mt-1 text-sm leading-snug text-soft">{POLICY.delivery}. Monthly plans and takeaway.</p>
             </div>
           </div>
           <div className="flex gap-4 rounded-[1.25rem] border border-line bg-white p-4 sm:p-5">
@@ -50,9 +50,9 @@ export default function AreasIndexPage() {
               <Truck className="size-5" />
             </span>
             <div>
-              <h2 className="font-display text-lg text-brand-900">Delivery, for groups of {POLICY.deliveryMinGroup}+</h2>
+              <h2 className="font-display text-lg text-brand-900">Delivery for groups</h2>
               <p className="mt-1 text-sm leading-snug text-soft">
-                Same building or office? Sign up together and we deliver at a fixed time.
+                Same building or office? We deliver everyone’s meals together at a fixed time.
               </p>
             </div>
           </div>
@@ -105,7 +105,7 @@ export default function AreasIndexPage() {
             Don&apos;t see your area? <span>Just ask</span>.
           </>
         }
-        subtitle="Pickup works from anywhere in Ranchi, and we often add delivery for new groups."
+        subtitle="Send us your address and we’ll tell you whether we can deliver there."
         primaryCta={{
           href: whatsappUrl("Hi, I'd like to check if you deliver to my area in Ranchi."),
           label: 'Check my area on WhatsApp',

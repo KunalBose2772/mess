@@ -66,7 +66,7 @@ export function Footer() {
               <Image src="/images/logo.png" alt="Student's Mess" width={600} height={240} sizes="180px" className="h-14 w-auto" />
             </Link>
             <p className="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-ivory/60">
-              A family-run kitchen in Hindpiri, Ranchi, cooking fresh home-style meals for students, professionals, hostels
+              A family-run kitchen in Ranchi, cooking fresh home-style meals for students, professionals, hostels
               and offices since 1999.
             </p>
             <address className="mt-4 text-[0.9375rem] leading-relaxed text-ivory/75">

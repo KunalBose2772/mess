@@ -23,9 +23,9 @@ const GALLERY_ITEMS = [
   },
   {
     image: '/images/gallery_kitchen.png',
-    alt: "Cooking stations in the Student's Mess kitchen, Hindpiri",
+    alt: "Cooking stations in the Student's Mess kitchen",
     title: 'Our kitchen',
-    caption: 'Nizam Nagar, Hindpiri, since 1999.',
+    caption: 'Our family kitchen, since 1999.',
     span: '',
   },
   {
@@ -53,7 +53,7 @@ const GALLERY_ITEMS = [
     image: '/images/takeaway.png',
     alt: 'Takeaway lunch box with rice, dal and sabzi',
     title: 'Takeaway lunch box',
-    caption: 'Packed hot for pickup.',
+    caption: 'Packed hot for delivery.',
     span: '',
   },
   {

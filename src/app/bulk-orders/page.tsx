@@ -17,7 +17,6 @@ import { WhatsAppIcon } from '@/components/ui/Icons';
 import { PageHero } from '@/components/ui/PageHero';
 import { Section } from '@/components/ui/Section';
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { POLICY } from '@/data/pricing';
 import { SITE_CONFIG, whatsappUrl } from '@/data/site';
 import { buildMetadata } from '@/lib/seo';
 
@@ -43,7 +42,7 @@ const SEGMENTS = [
 
 const WHY = [
   { title: 'Cooking since 1999', desc: 'Feeding Ranchi from the same family kitchen for more than 25 years.' },
-  { title: 'Same food, any size', desc: `From ${POLICY.deliveryMinGroup} people to large groups, it comes out of the same pots and recipes.` },
+  { title: 'Same food, any size', desc: 'From a small team to a large gathering, it comes out of the same pots and recipes.' },
   { title: 'Your menu, your timing', desc: 'Veg, non-veg or a mix, with delivery set to when your people eat.' },
   { title: 'Clean, separate prep', desc: 'RO-filtered water, sunflower oil and separate counters for non-veg.' },
 ];
@@ -95,7 +94,7 @@ export default function BulkOrdersPage() {
               Daily meals or a <em>one-off</em> order.
             </>
           }
-          subtitle="Regular contracts and single events, for any group from five people upward."
+          subtitle="Regular contracts and single events, for groups of any size."
         />
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
           {SEGMENTS.map(({ icon: Icon, title, desc }, i) => (
